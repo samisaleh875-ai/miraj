@@ -1,0 +1,65 @@
+{
+ "name": "مِعراج — مكتبة عربية للقراءة والتحميل",
+ "short_name": "مِعراج",
+ "description": "مكتبة عربية مجانية للقراءة والتحميل: تراث وأدب وفكر وعلوم وكتب أطفال، كلها متاحة قانونيًا.",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "display_override": [
+  "standalone",
+  "minimal-ui"
+ ],
+ "orientation": "portrait",
+ "background_color": "#0f2a2e",
+ "theme_color": "#0f2a2e",
+ "categories": [
+  "books",
+  "education"
+ ],
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "كتب الأطفال",
+   "short_name": "أطفال",
+   "url": "./#/cat/kids"
+  },
+  {
+   "name": "المكتبات",
+   "short_name": "المكتبات",
+   "url": "./#/libraries"
+  }
+ ]
+}
