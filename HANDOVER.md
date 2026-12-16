@@ -37,3 +37,8 @@
 python3 scripts/verify-live.py ./site                 # يقارن كل ملف قابل للخدمة بالدومين الحيّ
 node scripts/worker_check_local.mjs ./site 20         # يشغّل الـworker على الشجرة ويقارن صفحات الكتب بالإنتاج
 ```
+
+## تنبيه نشر (٢٠٢٦-١٢-١٧)
+`_routes.json` لازم يكون فيه `/book/*` مع `/api/*`:
+`{"version":1,"include":["/book/*","/api/*"],"exclude":[]}`.
+لو النشر اتعمل بـ`wrangler pages deploy` بملف فيه `/api/*` بس، صفحات `/book/<id>` كلها ترجع 404 لأن المسار بيخرج من الـworker ويتقدّم كأصل ثابت مش موجود. حصلت فعلًا واتصلحت.
