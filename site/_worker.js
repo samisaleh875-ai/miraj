@@ -231,6 +231,16 @@ async function handle(request, env) {
     if (Object.prototype.hasOwnProperty.call(REDIRECT_301, id)) {
       return new Response(null, { status: 301, headers: { location: '/book/' + encodeURIComponent(REDIRECT_301[id]) } });
     }
+    // ١٨ ديسمبر: نقدّم الصفحة الثابتة المولّدة (فيها بلوك «اقرأ كمان»)، والسجل fallback.
+    try {
+      const st = await env.ASSETS.fetch(new Request(assetUrl(origin, '/book/' + encodeURIComponent(id) + '.html'), { headers: { accept: 'text/html' } }));
+      if (st.ok) {
+        const ct = st.headers.get('content-type') || '';
+        if (ct.indexOf('text/html') === 0) {
+          return new Response(st.body, { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=300' } });
+        }
+      }
+    } catch (e) {}
     const lookup = recordLookup(id);
     const [shard, shell] = await Promise.all([
       getText(env, origin, BOOK_ASSETS + lookup.file),

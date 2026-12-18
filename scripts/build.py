@@ -53,22 +53,27 @@ FOOTER = ('<p class="sami-sites" style="max-width:900px;margin:26px auto 10px;te
 
 # ---------- صفحة كتاب ----------
 author_books = collections.Counter(x.get('a') for x in VIS)
+BYAUTHOR = collections.defaultdict(list)
+BYCAT = collections.defaultdict(list)
+for _x in VIS:
+    BYAUTHOR[_x.get('a')].append(_x)
+    BYCAT[_x.get('c')].append(_x)
 
 def related(x):
-    """RULES §4: مؤلف مجهول/كتاب واحد → مفيش قسم. وإلا نفس المؤلف، بعدين نفس القسم والمصدر، بحد ٥."""
+    """RULES §4 (قرار ١٨ ديسمبر النهائي): البلوك يظهر دايمًا. لو المؤلف مالوش كتابين،
+    نتخطى خطوة «نفس المؤلف» ونكمّل بخطوة «نفس القسم» — البلوك الفاضي مرفوض."""
     a = x.get('a') or ''
-    if a in UNKNOWN or author_books.get(a, 0) < 2:
-        return []
     seen = {x.get('t')}
     out = []
-    for r in VIS:
-        if r is x or r.get('a') != a: continue
-        if r.get('t') in seen: continue
-        seen.add(r.get('t')); out.append(r)
-        if len(out) >= 5: break
+    if a not in UNKNOWN and author_books.get(a, 0) >= 2:
+        for r in BYAUTHOR.get(a, ()):
+            if r is x or r.get('a') != a: continue
+            if r.get('t') in seen: continue
+            seen.add(r.get('t')); out.append(r)
+            if len(out) >= 5: break
     if len(out) < 5:
-        for r in VIS:
-            if r is x or r.get('c') != x.get('c'): continue
+        for r in BYCAT.get(x.get('c'), ()):
+            if r is x: continue
             if r.get('t') in seen: continue
             seen.add(r.get('t')); out.append(r)
             if len(out) >= 5: break
