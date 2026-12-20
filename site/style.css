@@ -680,3 +680,31 @@ h2.sec{color:#f1e9dc;margin-top:32px}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* MIRAJ DIGITAL KNOWLEDGE PORTAL — EXPERIENCE LAYER */
+.hero{position:relative;overflow:hidden}
+.portal-kicker{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 18px;color:#e6c995;font-size:.88rem;font-weight:700;letter-spacing:.04em}
+.portal-orbit{width:9px;height:9px;border:1px solid #e5c992;border-radius:50%;box-shadow:0 0 0 5px rgba(229,201,146,.1),0 0 18px rgba(229,201,146,.7)}
+.portal-live-dot{width:6px;height:6px;border-radius:50%;background:#9dc9ad;box-shadow:0 0 0 4px rgba(157,201,173,.12);margin-inline-start:4px}
+.portal-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:24px 0 8px;position:relative;z-index:1}
+.portal-action{display:flex;align-items:center;gap:11px;min-width:0;padding:13px 14px;border:1px solid rgba(230,205,158,.22);border-radius:15px;background:rgba(9,20,30,.54);color:#f0e8d9;text-decoration:none;backdrop-filter:blur(12px);transition:transform .25s ease,border-color .25s ease,background .25s ease,box-shadow .25s ease}
+.portal-action:hover,.portal-action:focus-visible{transform:translateY(-3px);border-color:rgba(230,205,158,.65);background:rgba(34,48,56,.82);box-shadow:0 12px 28px rgba(0,0,0,.2)}
+.portal-action.portal-primary{background:linear-gradient(130deg,rgba(214,185,128,.2),rgba(10,26,38,.7));border-color:rgba(230,205,158,.42)}
+.portal-action-icon{display:grid;place-items:center;flex:0 0 39px;width:39px;height:39px;border-radius:12px;background:rgba(223,195,143,.12);color:#e8ca91;font-size:23px}
+.portal-action b,.portal-action small{display:block}
+.portal-action b{font-size:.94rem;line-height:1.4}
+.portal-action small{font-size:.75rem;color:#c4bdae;line-height:1.5;margin-top:3px}
+.portal-arrow{margin-inline-start:auto;color:#dfc18c;font-size:1.1rem;transition:transform .25s ease}
+.portal-action:hover .portal-arrow{transform:translateX(-4px)}
+.hero .note{background:rgba(7,18,27,.42);border-color:rgba(230,205,158,.16);color:#d6cfc2}
+.hero .note a{color:#ead19f}
+.cats{gap:13px}
+.cat{min-height:120px;padding:19px}
+.cat b{font-size:1.08rem}
+.sec{display:flex;align-items:center;gap:12px}
+.sec:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,rgba(220,190,137,.3))}
+#home-books{scroll-margin-top:120px}
+@media(max-width:820px){.portal-actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.portal-actions{gap:8px}.portal-action{padding:11px 9px;gap:8px}.portal-action-icon{flex-basis:34px;width:34px;height:34px}.portal-action b{font-size:.86rem}.portal-action small{font-size:.69rem}}
+@media(prefers-reduced-motion:no-preference){.hero h1,.portal-kicker,.hero>p,.portal-actions{animation:portal-rise .65s both}.portal-kicker{animation-delay:.03s}.hero h1{animation-delay:.09s}.hero>p{animation-delay:.15s}.portal-actions{animation-delay:.22s}@keyframes portal-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}}
