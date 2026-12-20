@@ -316,7 +316,23 @@ function home(){
   if(LANG==='ar')h+='<h2 class="sec">صفحة مؤلف</h2><div class="cats"><a class="cat" href="/khaled-mohamed-khaled"><b>خالد محمد خالد</b><span>٣٠ عنوانًا وأماكن شرائها القانونية — الحقوق محفوظة</span></a></div>';
   main.innerHTML=h;
   var _mlForm=document.getElementById('mirajGuide');
-  if(_mlForm)_mlForm.onsubmit=function(e){e.preventDefault();var _i=document.getElementById('mirajIntent'),_term=(_i&&_i.value||'').trim();if(_term)go('#/search/'+encodeURIComponent(_term))};
+  if(_mlForm)_mlForm.onsubmit=function(e){
+    e.preventDefault();var _i=document.getElementById('mirajIntent'),_term=(_i&&_i.value||'').trim();if(!_term)return;
+    var _q=norm(_term),_intent=[
+      ['hist',['تاريخ','تاريخي','حضاره','الحضاره','تراجم','سيره']],
+      ['phil',['فلسفه','فلسفي','تفكير','منطق','افكار']],
+      ['sci',['علوم','علم','فضاء','فلك','فيزياء','طبيعه','تقنيه']],
+      ['novel',['روايه','روايات','قصه','قصص','خيال','ادب']],
+      ['heritage',['تراث','مخطوط','مخطوطات','قديم','اسلامي']],
+      ['kids',['اطفال','طفل','ناشئه','تعليم','تعلم للاطفال']],
+      ['lang',['لغه','عربيه','نحو','صرف','بلاغه']],
+      ['tafsir',['قران','تفسير','تدبر']],
+      ['fiqh',['فقه','احكام','عبادات']]
+    ],_match=null;
+    for(var _x=0;_x<_intent.length&&!_match;_x++)for(var _y=0;_y<_intent[_x][1].length;_y++)if(_q.indexOf(_intent[_x][1][_y])>=0){_match=_intent[_x][0];break}
+    if(_match){var _chip=main.querySelector('[data-ml-cat="'+_match+'"]');if(_chip){_chip.click();return}}
+    go('#/search/'+encodeURIComponent(_term))
+  };
   main.querySelectorAll('[data-ml-cat]').forEach(function(btn){btn.onclick=function(){
     var _id=btn.getAttribute('data-ml-cat'),_topic=_liveTopics.filter(function(x){return x[0]===_id})[0],_name=_topic?_topic[1]:CN(_id);
     var _items=_livePool.filter(function(b){return b.c===_id}).sort(function(x,y){return ((COV&&COV[y.id])?1:0)-((COV&&COV[x.id])?1:0)}).slice(0,3);
