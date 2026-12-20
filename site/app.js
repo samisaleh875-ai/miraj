@@ -1641,7 +1641,10 @@ function readChrome(){try{if(document.querySelector('.rdtop'))return;
   document.documentElement.classList.add('rdmin');
   bar.appendChild(a1);main.insertBefore(bar,main.firstChild);
   var fab=document.createElement('a');fab.className='backfab';fab.href='#';fab.textContent='\u21a9 \u0631\u062c\u0648\u0639';fab.onclick=function(e){e.preventDefault();goBack()};
-  document.body.appendChild(fab);}catch(e){}}
+  document.body.appendChild(fab);
+  var hf=document.createElement('a');hf.className='homefab';hf.href='#';hf.textContent='\u2302 \u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629';hf.style.cssText='position:fixed;inset-block-end:18px;inset-inline-end:18px;z-index:2147483000;background:#123a34;color:#fff;text-decoration:none;padding:0 18px;min-height:52px;display:inline-flex;align-items:center;border-radius:26px;font-weight:800;box-shadow:0 4px 16px #0006';hf.onclick=function(e){e.preventDefault();go('#/')};document.body.appendChild(hf);}catch(e){}}
+/* فتح الرئيسية دايماً: رابط قديم على كتاب/قارئ يتحوّل للرئيسية مع زرار «أكمل من حيث وقفت» */
+try{if(/^#\/(book|read)\//.test(location.hash||'')){window._resume=location.hash;history.replaceState(null,'',location.pathname+location.search+'#/');}}catch(e){}
 function render(){
   if(stopBookAudio){stopBookAudio();stopBookAudio=null}
   if((location.hash||'').indexOf('#/read/')!==0){document.documentElement.classList.remove('rdfull');document.documentElement.classList.remove('rdmin');}
@@ -1653,6 +1656,7 @@ function render(){
   if(k===''){if(window._ssrHome){if(document.getElementById('ssr')){nav('home');setTitle('')}else if(window._ssrHTML){main.innerHTML=window._ssrHTML;nav('home');setTitle('');try{bindHomeMore(document.getElementById('ssr'))}catch(e){}}else home()}else home()}else if(k==='cat')catView(a);else if(k==='search')search(a);else if(k==='book')book(a);
   else if(k==='read'){readView(a);readChrome()}else if(k==='authors')authorsIndex(a);else if(k==='author')authorView(a);else if(k==='discover')discoverView();else if(k==='install')installView();else if(k==='shelf')shelfView();else if(k==='libraries')libraries();else if(k==='sections')sections();else if(k==='other')otherView();else if(k==='rights')rights();else if(k==='about')about();else if(k==='report')report(a);else notFound();
   if(!window._keepScroll)window.scrollTo(0,0);
+  if(k===''&&window._resume){try{var _rb=document.createElement('a');_rb.href=window._resume;_rb.textContent='\u25B6 \u0623\u0643\u0645\u0644 \u0645\u0646 \u062D\u064A\u062B \u0648\u0642\u0641\u062A';_rb.style.cssText='display:block;margin:10px auto 16px;max-width:340px;text-align:center;padding:14px 18px;border-radius:14px;background:#c9a227;color:#141414;font-weight:800;text-decoration:none';main.insertBefore(_rb,main.firstChild);}catch(e){}}
 }
 window.addEventListener('pagehide',function(){if(stopBookAudio){stopBookAudio();stopBookAudio=null}});
 window.addEventListener('hashchange',function(){window._headHome=0;var b=null;try{b=JSON.parse(sessionStorage.getItem('mback')||'null')}catch(e){}if(b&&b.h===location.hash){listState.n=b.n||PAGE;window._keepScroll=true;render();setTimeout(function(){window.scrollTo(0,b.y||0);window._keepScroll=false},30);return}listState.n=PAGE;render()});
