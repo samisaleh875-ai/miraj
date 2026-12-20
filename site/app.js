@@ -1677,7 +1677,7 @@ try{if(document.getElementById('ssr')){window._ssrHome=1;window._ssrHTML=main.in
 var _HEADP=null;try{_HEADP=getJSON('books-head.json?v='+BUILD).catch(function(){return null})}catch(e){_HEADP=null}
 getJSON('i18n/langs.json').then(function(l){LANGS=l;return setLang(pickLang())})
  .then(function(){return (_COVP||Promise.resolve(null)).then(function(a){COV={};(a||[]).forEach(function(i){COV[i]=1})}).catch(function(){COV={}}).then(function(){try{window.COVN=Object.keys(COV).length}catch(e){}try{if(BOOKS.length)render()}catch(e){}})})
- .then(function(){if(BOOKS.length||!_HEADP)return null;return _HEADP.then(function(h){if(!h||!h.books||!h.books.length)return;HS=h.stats||null;HCAT=h.cat||{};HEAD=expandIndex(h.books);HEAD.forEach(function(b){BYID[b.id]=b});if(!BOOKS.length)try{render()}catch(e){}}).catch(function(){})})
+ .then(function(){if(BOOKS.length||!_HEADP)return null;return _HEADP.then(function(h){if(!h||!h.books||!h.books.length)return;HS=h.stats||null;HCAT=h.cat||{};HEAD=expandIndex(h.books);HEAD.forEach(function(b){BYID[b.id]=b});if(!BOOKS.length)try{window._ssrHome=0;render()}catch(e){}}).catch(function(){})})
  .then(function(){return _IDXP||loadIndex()}).then(function(d){BOOKS=d;d.forEach(function(b){BYID[b.id]=b});buildGroups();
   (function(){
     var KEY='mhid_130',TTL=5*60*1000,now=Date.now(),cached=null,done=false;
@@ -1685,7 +1685,7 @@ getJSON('i18n/langs.json').then(function(l){LANGS=l;return setLang(pickLang())})
       HIDDEN={ia_a128192:1,"ia_AAlexandrina-128192":1};
       if(a&&a.length){a.forEach(function(i){HIDDEN[i]=1})}
       /* لو الرئيسية اترسمت من الملف الصغير، سيبها زي ما هي عشان مفيش قفزة — الفهرس الكبير جاهز للتنقل */
-      if(window._headHome&&(location.hash||'')===''){try{refreshCatalog()}catch(e){}}else{render();refreshCatalog()}
+      if(window._headHome&&(location.hash||'')===''){try{refreshCatalog()}catch(e){}}else{window._ssrHome=0;render();refreshCatalog()}
       try{var _rh=location.hash||'';if(_rh.indexOf('#/read/')===0&&!document.getElementById('pdfv')){var _rid=decodeURIComponent(_rh.replace(/^#\/read\//,'').split('?')[0]);if(_rid)readView(_rid)}}catch(e){}
     }
     try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);if(o&&o.t&&now-o.t<TTL&&Array.isArray(o.v))cached=o.v}}catch(e){}
