@@ -1509,3 +1509,198 @@ html body .miraj-boot-line{width:min(220px,55vw);height:2px;overflow:hidden;bord
 html body .miraj-boot-line:after{content:"";position:absolute;inset:0 auto 0 0;width:42%;background:linear-gradient(90deg,transparent,#70d4d0,transparent);animation:mirajBoot 1.6s ease-in-out infinite}
 @keyframes mirajBoot{from{transform:translateX(-120%)}to{transform:translateX(340%)}}
 @media(prefers-reduced-motion:reduce){html body .miraj-boot-line:after{animation:none;transform:none;width:100%;background:#70d4d0}}
+
+
+/* MIRAJ LIBRARY IDENTITY — cosmic architecture with unmistakable book-library cues.
+   Presentation only: catalogue data, search, routes, reading and downloads stay untouched. */
+html body .mx-cosmos{
+  --mx-gold:#e8c995;
+  background:
+    radial-gradient(ellipse at 76% 34%,rgba(34,137,157,.18),transparent 34%),
+    radial-gradient(ellipse at 18% 90%,rgba(185,135,71,.12),transparent 32%),
+    linear-gradient(118deg,#050e1a 0%,#091d2b 48%,#071522 100%)!important;
+}
+html body .mx-cosmos:after{
+  content:"";
+  position:absolute;z-index:-1;inset:0;pointer-events:none;
+  opacity:.2;
+  background:
+    repeating-linear-gradient(90deg,transparent 0 79px,rgba(220,190,137,.08) 80px,transparent 81px),
+    linear-gradient(180deg,transparent 0 78%,rgba(213,174,108,.12) 78.2%,transparent 78.6%);
+}
+html body .mx-cosmos-art{
+  min-height:470px;
+  filter:drop-shadow(0 25px 35px rgba(0,0,0,.22));
+}
+html body .mx-cosmos-art:before{
+  content:"";
+  position:absolute;
+  width:min(62%,310px);height:76%;
+  top:9%;left:50%;transform:translateX(-50%);
+  border:1px solid rgba(232,201,149,.48);
+  border-bottom:0;
+  border-radius:170px 170px 0 0;
+  box-shadow:0 0 0 9px rgba(232,201,149,.035),0 0 50px rgba(75,190,190,.1),inset 0 0 35px rgba(75,190,190,.08);
+  background:
+    linear-gradient(90deg,transparent 0 15%,rgba(232,201,149,.1) 15.3% 15.7%,transparent 16% 84%,rgba(232,201,149,.1) 84.3% 84.7%,transparent 85%),
+    linear-gradient(180deg,rgba(30,107,126,.12),rgba(4,17,29,.18));
+  pointer-events:none;
+}
+html body .mx-cosmos-art:after{
+  content:"";
+  position:absolute;z-index:1;
+  width:min(82%,410px);height:2px;bottom:12%;
+  left:50%;transform:translateX(-50%);
+  background:linear-gradient(90deg,transparent,rgba(232,201,149,.7),rgba(115,222,220,.5),rgba(232,201,149,.7),transparent);
+  box-shadow:0 0 22px rgba(232,201,149,.22);
+}
+html body .mx-cosmos-sun{
+  width:clamp(150px,18vw,218px);
+  height:clamp(190px,23vw,270px);
+  aspect-ratio:auto;
+  border:1px solid rgba(241,214,164,.72);
+  border-radius:110px 110px 13px 13px;
+  background:
+    linear-gradient(90deg,rgba(3,13,24,.82),transparent 18% 82%,rgba(3,13,24,.82)),
+    repeating-linear-gradient(0deg,transparent 0 34px,rgba(232,201,149,.23) 35px 37px,transparent 38px 43px),
+    repeating-linear-gradient(90deg,rgba(232,201,149,.16) 0 7px,transparent 7px 18px),
+    radial-gradient(ellipse at 50% 25%,rgba(109,222,218,.55),rgba(20,103,132,.35) 42%,#091b2b 80%);
+  box-shadow:0 0 0 8px rgba(232,201,149,.06),0 0 0 17px rgba(115,222,220,.035),0 0 85px rgba(44,178,192,.25),inset 0 0 32px rgba(232,201,149,.18);
+}
+html body .mx-cosmos-sun:before{
+  content:"";
+  position:absolute;left:12%;right:12%;bottom:16%;height:44%;
+  border:1px solid rgba(240,213,155,.48);
+  border-radius:5px 5px 2px 2px;
+  background:
+    repeating-linear-gradient(90deg,rgba(232,201,149,.7) 0 5px,transparent 5px 13px),
+    repeating-linear-gradient(0deg,transparent 0 24px,rgba(232,201,149,.45) 25px 27px,transparent 28px 32px),
+    linear-gradient(180deg,rgba(4,19,31,.2),rgba(4,19,31,.78));
+  box-shadow:0 0 20px rgba(115,222,220,.12);
+}
+html body .mx-cosmos-sun:after{
+  content:"";
+  position:absolute;left:25%;right:25%;bottom:8%;height:5px;
+  border-radius:5px;
+  background:linear-gradient(90deg,#9c7440,#f0dba9,#9c7440);
+  box-shadow:0 0 18px rgba(232,201,149,.42);
+}
+html body .mx-cosmos-wordmark{z-index:4}
+html body .mx-cosmos-wordmark span{
+  border-radius:12px 12px 4px 4px;
+  background:linear-gradient(145deg,#214c5b,#0a1d2c);
+  box-shadow:0 0 0 3px rgba(232,201,149,.08),0 0 28px rgba(83,199,213,.28);
+}
+html body .mx-cosmos-wordmark b{
+  letter-spacing:6px;
+  text-shadow:0 2px 20px #020914;
+}
+html body .mx-cosmos-orbit{border-color:rgba(232,201,149,.24)}
+html body .mx-cosmos-orbit.mx-orbit-b{border-color:rgba(115,222,220,.22)}
+html body .mx-cosmos-tag{
+  border-color:rgba(232,201,149,.3);
+  background:rgba(5,19,32,.82);
+  color:#e8d3a9;
+}
+html body .mx-cosmos-bottom{
+  border-top:1px solid rgba(232,201,149,.23);
+  background:linear-gradient(180deg,rgba(10,31,43,.12),transparent);
+}
+html body .mx-sector{
+  min-height:76px;
+  border-radius:8px;
+  border-color:rgba(232,201,149,.2);
+  background:linear-gradient(145deg,rgba(20,54,66,.66),rgba(5,19,31,.72));
+}
+html body .mx-sector-symbol{
+  border-radius:5px;
+  border:1px solid rgba(232,201,149,.24);
+  background:linear-gradient(145deg,rgba(232,201,149,.13),rgba(115,222,220,.08));
+}
+html body .mx-sector:hover{
+  border-color:rgba(232,201,149,.65);
+  box-shadow:0 12px 28px rgba(0,0,0,.28),0 0 22px rgba(115,222,220,.08);
+}
+html body .mx-cosmos-feature{
+  padding:18px 0;
+  border-color:rgba(232,201,149,.2);
+}
+html body .mx-cosmos-feature #mxDiscoveryCard .cover{
+  border:1px solid rgba(232,201,149,.7);
+  box-shadow:5px 5px 0 rgba(7,20,31,.9),7px 7px 0 rgba(232,201,149,.22),0 10px 25px #0008;
+}
+html body .mx-cosmos-feature #mxDiscoveryCard .cinfo h3{color:#f5e8cc}
+html body .mx-cosmos-journey{
+  padding:19px 0 3px;
+  border-top:1px solid rgba(232,201,149,.12);
+}
+html body .live-shelf{position:relative;margin-block:36px 44px}
+html body .live-shelf .shelf-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+html body .live-shelf .shelf-controls button{
+  width:42px;height:42px;border-radius:50%;
+  border:1px solid rgba(232,201,149,.35);
+  background:rgba(11,35,49,.75);color:#f0d59b;
+}
+html body .live-shelf .shelf-viewport{
+  position:relative;padding:0 0 13px;
+  border-bottom:2px solid rgba(190,148,86,.48);
+}
+html body .live-shelf .shelf-viewport:after{
+  content:"";position:absolute;bottom:-5px;left:3%;right:3%;height:3px;
+  background:linear-gradient(90deg,transparent,rgba(232,201,149,.2),transparent);
+  pointer-events:none;
+}
+html body .live-shelf .shelf-track .card{
+  border-radius:7px;
+  border-color:rgba(232,201,149,.2);
+  background:linear-gradient(160deg,#102838,#091a28);
+  box-shadow:0 13px 28px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.05);
+  transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease;
+}
+html body .live-shelf .shelf-track .card:hover{
+  transform:translateY(-6px);
+  border-color:rgba(232,201,149,.55);
+  box-shadow:0 20px 36px rgba(0,0,0,.3),0 0 20px rgba(115,222,220,.08);
+}
+html body .live-shelf .cover{
+  border-radius:3px 7px 7px 3px;
+  border-inline-start:4px solid rgba(8,19,29,.58);
+  box-shadow:5px 7px 15px rgba(0,0,0,.28),inset 1px 0 rgba(255,255,255,.18);
+}
+html body .live-shelf .cover:before{
+  inset:7px;
+  border:1px solid rgba(245,220,171,.54);
+  border-radius:3px;
+}
+html body .live-shelf .cinfo{background:linear-gradient(180deg,rgba(14,39,53,.96),rgba(7,23,35,.98))}
+html body .live-shelf .cinfo h3{color:#f1e7d5}
+html body .live-shelf .cinfo .a{color:#a9c0c8}
+html body .live-shelf .tag{background:rgba(232,201,149,.13);color:#e9d4a9;border:1px solid rgba(232,201,149,.15)}
+html body .mx-cosmos .mx-command{
+  border-color:rgba(232,201,149,.42);
+  box-shadow:0 18px 55px rgba(0,0,0,.3),0 0 24px rgba(115,222,220,.06),inset 0 1px rgba(255,255,255,.06);
+}
+html body .mx-cosmos .mx-command button{
+  background:linear-gradient(135deg,#f4e5c5,#c69a5b);
+  box-shadow:0 7px 20px rgba(190,146,87,.22);
+}
+@media(max-width:760px){
+  html body .mx-cosmos-art{min-height:340px}
+  html body .mx-cosmos-art:before{height:75%;width:66%}
+  html body .mx-cosmos-sun{width:142px;height:184px}
+  html body .mx-cosmos-art:after{bottom:9%}
+  html body .mx-cosmos-feature{gap:10px}
+}
+@media(max-width:560px){
+  html body .mx-cosmos-art{min-height:285px}
+  html body .mx-cosmos-art:before{height:78%;width:67%;top:5%}
+  html body .mx-cosmos-sun{width:112px;height:150px}
+  html body .mx-cosmos-sun:before{bottom:16%;height:42%}
+  html body .mx-cosmos-wordmark span{width:40px;height:40px}
+  html body .mx-cosmos-wordmark b{font-size:14px;letter-spacing:4px}
+  html body .mx-cosmos-art:after{bottom:7%}
+  html body .live-shelf{margin-block:28px 34px}
+}
+@media(prefers-reduced-motion:reduce){
+  html body .mx-cosmos-art:before,html body .mx-cosmos-sun,html body .live-shelf .shelf-track .card{transition:none!important;animation:none!important}
+}
