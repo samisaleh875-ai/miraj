@@ -80,12 +80,12 @@ function applyChrome(){buildSites();
   if(!sel.options.length){LANGS.forEach(function(l){var o=document.createElement('option');o.value=l.code;o.textContent=l.name;sel.appendChild(o)});}
   sel.value=LANG;sel.setAttribute('aria-label',tr('langl'));
   var ib=document.getElementById('instblk');
-  if(ib){ib.hidden=false;ib.innerHTML='<h2 class="insth">'+esc(tr('instt'))+'</h2><p class="instp">'+esc(tr('instp'))+'</p><p class="instrow"><a class="rbtn rtxt" href="#/install">'+esc(tr('inst_steps'))+'</a> <a class="rbtn rtxt" href="'+API+'/api/apk" rel="nofollow">'+esc(tr('fapk'))+'</a></p><p class="instp">'+esc(tr('apknote'))+'</p>'}
+  if(ib){ib.hidden=false;ib.innerHTML='<h2 class="insth">'+esc(tr('instt'))+'</h2><p class="instp">'+esc(tr('instp'))+'</p><p class="instrow"><a class="rbtn rtxt" href="#/install">'+esc(tr('inst_steps'))+'</a> <a class="rbtn rtxt" href="'+API+'/download/latest.apk" rel="nofollow">'+esc(tr('fapk'))+'</a></p><p class="instp">'+esc(tr('apknote'))+'</p>'}
   document.getElementById('foot').innerHTML=
    '<p class="fbrand">'+esc(tr('ftag'))+'</p><p class="fl"><a href="#/rights">'+esc(tr('fr'))+'</a> · <a href="#/libraries">'+esc(tr('fl'))+'</a> · <a href="#/about">'+esc(tr('fa'))+'</a> · <a href="#/authors">'+esc(tr('auts'))+'</a> · <a href="/sources">'+esc(tr('fsrc'))+'</a> · <a href="/khaled-mohamed-khaled">خالد محمد خالد</a> · <a href="#/report">'+esc(tr('frp'))+'</a></p>'+
    '<p class="fs">'+esc(tr('fsrc'))+' <a href="https://www.gutenberg.org/" rel="noopener" target="_blank">Project Gutenberg</a> · <a href="https://archive.org/" rel="noopener" target="_blank">Internet Archive</a> '+esc(tr('fsrc2'))+' · <a href="https://ar.wikisource.org/" rel="noopener" target="_blank">Wikisource</a></p>'+
 
-   '<p class="fs fico-wrap"><a class="fico" href="https://sami-links.pages.dev/?lang=ar" target="_blank" rel="noopener" aria-label="'+esc(tr('fhub'))+'" title="'+esc(tr('fhub'))+'"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.2 1.2"/><path d="M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.2-1.2"/></svg><span class="flbl">'+esc(tr('flinks'))+'</span></a></p>'+'<p class="fs">'+esc(tr('fver'))+'</p><p class="fs fcnt" id="cntline"></p>';
+   '<p class="fs fico-wrap"><a class="fico" href="https://rawabti.pages.dev/?lang=ar" target="_blank" rel="noopener" aria-label="'+esc(tr('fhub'))+'" title="'+esc(tr('fhub'))+'"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.2 1.2"/><path d="M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.2-1.2"/></svg><span class="flbl">'+esc(tr('flinks'))+'</span></a></p>'+'<p class="fs">'+esc(tr('fver'))+'</p><p class="fs fcnt" id="cntline"></p>';
   // hreflang + canonical
   document.querySelectorAll('link[data-hl]').forEach(function(n){n.remove()});
   LANGS.forEach(function(l){var a=document.createElement('link');a.rel='alternate';a.hreflang=l.code;a.href=ORIGIN+'?lang='+l.code;a.setAttribute('data-hl','1');document.head.appendChild(a)});
@@ -267,6 +267,7 @@ function home(){
   var S=HM?(HS||null):null;
   var _copies=HM?((S&&S.copies)||HEAD.length):vis().length,_works=HM?((S&&S.works)||worksCount(HEAD)):worksCount(vis()),_other=HM?((S&&S.other)||0):(vis().length-v.length),_cats=HM?((S&&S.cats)||0):Object.keys(m).length,_uniq=HM?((S&&S.uniqTitles)||0):uniqT(v),_arabic=HM?((S&&S.arabic)||v.length):v.length;
   var h='<section class="hero">'+'<h1>'+esc(tr('hpre'))+' <span>'+esc(tr('bname'))+'</span></h1><p>'+esc(LANG==='ar'?'مِعراج: مكتبة عربية مجانية للقراءة والتحميل. مصدر القراءة والتحميل مذكور في صفحة كل كتاب. راجع شروط المصدر قبل إعادة النشر':tr('hp'))+'</p>'+
+  (LANG==='ar'?'<p class="apkline"><a class="btn" href="/download/latest.apk" download rel="nofollow">حمّل التطبيق (APK) · الإصدار ١٫٤١ · ٣٫٤ ميجا</a></p>':'<p class="apkline"><a class="btn" href="/download/latest.apk" download rel="nofollow">'+esc(tr('fapk'))+' · 1.40 · 2.9 MB</a></p>')+
   '<div class="stats">'+
   '<span class="stmain"><b>'+fmt(_copies)+'</b> '+(LANG==='ar'?'نسخة في المكتبة':'copies in the library')+'</span>'+
   '<span class="stworks"><b>'+fmt(_works)+'</b> '+(LANG==='ar'?'عمل مختلف':'distinct works')+'</span>'+
@@ -350,6 +351,7 @@ function search(qs){
 }
 var LICN={ 'nd':tr('licnd'), 'pd-us':tr('licpd'), 'hindawi':tr('lichw'), 'wikisource':tr('licws'), 'cc-by-nc-nd-4.0':'CC BY-NC-ND 4.0' };
 var SRCLIC={ ia:'pd-us', pg:'pd-us', hw:'hindawi', ws:'wikisource', ext:'cc-by-nc-nd-4.0' };
+window.RMAP={};try{fetch('/rights-map.json').then(function(r){return r.json()}).then(function(d){window.RMAP=d;try{if(/#\/book\//.test(location.hash))render()}catch(e){}}).catch(function(){})}catch(e){}
 function hindawiRights(id){
   var ar=LANG==='ar';
   if(id==='hw80696186')return ar?'ترجمة عربية منشورة بإذن، بحسب صفحة الحقوق. الحقوق محفوظة، والقراءة والتحميل من موقع الناشر.':'The copyright page credits an authorized Arabic translation. Rights are reserved. Read or download from the publisher.';
@@ -440,6 +442,7 @@ function book(id){
   var insite=(b.s==='hw'||b.s==='ia');
   var readhref=insite?'#/read/'+b.id:(b.s==='aco'?b.d:b.r);
   var dlbtn=(b.s==='ws'||b.s==='ext'||b.c==='makhtutat'||b.c==='lawhat')?'':'<a class="btn alt" href="'+esc(b.d)+'" target="_blank" rel="noopener">'+esc(tr('dl',{f:b.df}))+(b.sz?' ('+fmt(b.sz)+' '+esc(tr('mb'))+')':'')+'</a>';
+  var _rmr=(window.RMAP||{})[b.id];if(_rmr){rights='حالة الحقوق: '+_rmr[0];}else if(Object.keys(window.RMAP||{}).length){rights='حالة الحقوق: حقوق النسخة غير محددة بالأدلة المتاحة';}
   var h='<div class="crumb"><a href="#/">'+esc(tr('home'))+'</a> › <a href="#/cat/'+b.c+'">'+esc(CN(b.c))+'</a></div><div class="book detailbook"><div class="detailart">'+cover(b,false)+'</div><div class="detailtext">'+
   '<h1 class="'+(en?'en':'')+'">'+titleHTML(b.t)+'</h1>'+(b.tv?'<p class="tvnote">'+esc(b.tv)+'</p>':'')+'<div class="byl">'+((b.c==='lawhat'&&b.a&&String(b.t).indexOf(b.a)>=0)?'':(b.a&&b.a!=='-'?'<a href="#/author/'+encodeURIComponent(b.a)+'">'+esc(aSplit(b.a).n)+'</a>'+aYrs(b):'<span class="unauth">'+esc(tr('unauth'))+'</span>')+(b.ae&&b.l!=='ar'?' <span dir="ltr">('+esc(b.ae)+')</span>':'')+'')+'</div>'+
   (function(){var _p=progGet(b.id);return _p>1?('<p class="rdnote">'+esc(tr('contp',{n:fmt(_p)}))+'</p>'+'<p><a class="btn alt" href="'+esc('#/read/'+b.id)+'">'+esc(tr('contbtn',{n:fmt(_p)}))+'</a></p>'):''})()+'<div class="acts"><a class="btn" id="rdlink" href="'+esc(readhref)+'"'+(insite?'':' target="_blank" rel="noopener"')+'>'+esc(tr(insite?'read_here':'read'))+'</a>'+dlbtn+(b.p?'<a class="btn ghost" href="'+esc(b.p)+'" target="_blank" rel="noopener">'+esc(tr('srcp'))+'</a>':'')+'<a class="btn ghost" href="#/discover">'+esc(tr('disc'))+'</a>'+
@@ -450,7 +453,7 @@ function book(id){
     '<a class="btn ghost" href="https://openlibrary.org/search?q='+encodeURIComponent(b.t+' '+(b.a||''))+'" target="_blank" rel="noopener">Open Library</a>'+
   '</div></details>'+
   '<button class="btn ghost" data-rep="'+b.id+'">'+esc(tr('repb'))+'</button></div>'+shBox(b.id)+
-  '<dl class="meta"><dt>'+esc(tr('mcat'))+'</dt><dd>'+esc(CN(b.c))+'</dd><dt>'+esc(tr('mlang'))+'</dt><dd>'+esc(LN(b.l))+esc(tr('mnote'))+'</dd>'+(b.y?'<dt>'+esc((b.c==='makhtutat'||b.c==='lawhat')?tr('myear_ap'):tr('myear'))+'</dt><dd>'+fmt(b.y).replace(/[,٬ .]/g,'')+'</dd>':'')+(b.v?'<dt>'+esc(tr('mvol'))+'</dt><dd>'+esc(b.v)+'</dd>':'')+(b.np?'<dt>'+esc(tr('mpages'))+'</dt><dd>'+fmt(b.np)+'</dd>':'')+(b.pb?'<dt>'+esc(tr('mpub'))+'</dt><dd>'+esc(b.pb)+'</dd>':'')+(TRMAP[b.id]?'<dt>'+esc(tr('mtr'))+'</dt><dd>'+esc(TRMAP[b.id])+'</dd>':'')+'<dt>'+esc(tr('mfmt'))+'</dt><dd>'+esc(df)+'</dd>'+(function(){var _l=b.lic||SRCLIC[b.s];if(!_l)return '';var _n=_l==='pd-us'?tr('licpd'):_l==='nd'?tr('licnd'):_l==='hindawi'?hindawiLic(b.id):_l==='wikisource'?tr('licws'):_l==='aco-pd'?tr('licaco'):_l;return '<dt>'+esc(tr('msrc_lic'))+'</dt><dd>'+esc(srcName)+' — '+esc(_n)+'</dd>'})()+'</dl>'+
+  '<dl class="meta"><dt>'+esc(tr('mcat'))+'</dt><dd>'+esc(CN(b.c))+'</dd><dt>'+esc(tr('mlang'))+'</dt><dd>'+esc(LN(b.l))+esc(tr('mnote'))+'</dd>'+(b.y?'<dt>'+esc((b.c==='makhtutat'||b.c==='lawhat')?tr('myear_ap'):tr('myear'))+'</dt><dd>'+fmt(b.y).replace(/[,٬ .]/g,'')+'</dd>':'')+(b.v?'<dt>'+esc(tr('mvol'))+'</dt><dd>'+esc(b.v)+'</dd>':'')+(b.np?'<dt>'+esc(tr('mpages'))+'</dt><dd>'+fmt(b.np)+'</dd>':'')+(b.pb?'<dt>'+esc(tr('mpub'))+'</dt><dd>'+esc(b.pb)+'</dd>':'')+(TRMAP[b.id]?'<dt>'+esc(tr('mtr'))+'</dt><dd>'+esc(TRMAP[b.id])+'</dd>':'')+'<dt>'+esc(tr('mfmt'))+'</dt><dd>'+esc(df)+'</dd>'+(function(){var _rm=(window.RMAP||{})[b.id];var _UNK='حقوق النسخة غير محددة بالأدلة المتاحة';if(_rm)return '<dt>'+esc(tr('msrc_lic'))+'</dt><dd>'+esc(srcName)+' — '+esc(_rm[0])+' <a href="'+esc(_rm[1])+'" target="_blank" rel="noopener">'+esc(tr('rdet'))+'</a></dd>';if(Object.keys(window.RMAP||{}).length)return '<dt>'+esc(tr('msrc_lic'))+'</dt><dd>'+esc(srcName)+' — '+esc(_UNK)+' <a href="#/rights">'+esc(tr('rdet'))+'</a></dd>';var _l=b.lic||SRCLIC[b.s];if(!_l)return '';var _n=_l==='pd-us'?tr('licpd'):_l==='nd'?tr('licnd'):_l==='hindawi'?hindawiLic(b.id):_l==='wikisource'?tr('licws'):_l==='aco-pd'?tr('licaco'):_l;return '<dt>'+esc(tr('msrc_lic'))+'</dt><dd>'+esc(srcName)+' — '+esc(_n)+'</dd>'})()+'</dl>'+
   '<div class="src"><b>'+esc(tr('srcl'))+'</b> '+esc(srcName)+'<br><a href="'+esc(b.p)+'" target="_blank" rel="noopener">'+esc(tr('srcp'))+'</a><br><span class="rt">'+esc(rights)+' <a href="#/rights">'+esc(tr('rdet'))+'</a></span></div>'+
   '</div></div><section class="abplayer rdnote" id="ab-slot" hidden></section><div id="altbox"></div>';
   if(GSIB[b.id]&&GSIB[b.id].length>1){
@@ -1078,34 +1081,110 @@ function readerView(b){
 function archiveView(b){
   markRecent(b.id);setTitle(b.t);
   var m=(b.r||'').match(/archive\.org\/(?:details|download)\/([^\/?#]+)/);
-  var aid=m?m[1]:(b.id.indexOf('ia_')===0?b.id.slice(3):'');
+  var aid=m?m[1]:(b.id.indexOf('ia_')===0?b.id.slice(3):b.id);
   if(!aid)return notFound();
-  main.innerHTML='<div class="crumb"><a href="#/">'+esc(tr('home'))+'</a> \u203a <a href="#/cat/'+b.c+'">'+esc(CN(b.c))+'</a> \u203a <a href="#/book/'+b.id+'">'+esc(b.t)+'</a></div>'+
-   '<h1 class="rdt">'+tHTML(b.t)+'</h1>'+
-   '<div class="acts">'+
-     (b.d&&b.c!=='makhtutat'&&b.c!=='lawhat'?'<a class="btn" href="'+esc(b.d)+'" target="_blank" rel="noopener">'+esc(tr('dl',{f:b.df||'PDF'}))+(b.sz?' ('+fmt(b.sz)+' '+esc(tr('mb'))+')':'')+'</a>':'')+
-     '<a class="btn ghost" href="'+esc(b.p||b.r)+'" target="_blank" rel="noopener">'+esc(tr('srcp'))+'</a>'+
-     '<a class="btn ghost" href="https://archive.org/details/'+encodeURIComponent(aid)+'" target="_blank" rel="noopener">'+esc(tr('rdopen'))+'</a>'+
-   '</div>'+
-   '<div class="arcbar" id="arcbar"><label for="arcpg">'+esc(tr('arc_goto'))+'</label> <input id="arcpg" type="number" min="1" inputmode="numeric" value="'+(progGet(b.id)>1?progGet(b.id):'')+'"> <button type="button" class="btn ghost" id="arcsave">'+esc(tr('arc_save'))+'</button> <span class="arcmsg" id="arcmsg" role="status"></span></div>'+
-   '<div class="arcwrap"><iframe id="arcif" src="https://archive.org/embed/'+encodeURIComponent(aid)+(progGet(b.id)>1?'/page/n'+Math.max(0,progGet(b.id)-1):'')+'" title="'+esc(b.t)+'" allowfullscreen loading="lazy" referrerpolicy="no-referrer"></iframe>'+
-   '<div class="arcload" id="arcload"><p class="arcloadmsg">جارٍ فتح الكتاب…</p><div class="arcloadacts"><a class="btn" href="https://archive.org/details/'+encodeURIComponent(aid)+'" target="_blank" rel="noopener">افتح في تبويب جديد</a>'+((b.d&&b.c!=='makhtutat'&&b.c!=='lawhat')?'<a class="btn alt" href="'+esc(b.d)+'" target="_blank" rel="noopener">تحميل PDF</a>':'')+'</div></div></div>'+
-   '<p class="rdnote">'+esc(tr('arcnote'))+'</p>';
-  try{readChrome()}catch(e){}
-  (function(){var f=document.getElementById('arcif'),ld=document.getElementById('arcload');
-    if(!f||!ld)return;
-    var done=function(){ld.classList.add('ok');setTimeout(function(){ld.style.display='none'},1200)};
-    f.addEventListener('load',done);
-    setTimeout(function(){if(!ld.classList.contains('ok'))ld.classList.add('slow')},9000);
-  })();
+  var count=0,cur=progGet(b.id)>1?progGet(b.id)-1:0,first=true;
+  function imgURL(n,w){return 'https://iiif.archive.org/iiif/'+encodeURIComponent(aid)+'$'+n+'/full/'+(w||800)+',/0/default.jpg'}
+  function imgFallback(n){return 'https://archive.org/download/'+encodeURIComponent(aid)+'/page/n'+n+'_w800.jpg'}
+  function ard(x){return String(x).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.charAt(+d)})}
+  function nf(n){return ard(fmt(n+1))}
+  main.innerHTML='<style>'
+   +'.arcstage{position:relative;width:100%;min-height:62vh;display:flex;align-items:center;justify-content:center;background:#0e1113;border-radius:12px;overflow:hidden}'
+   +'.arcstage img{max-width:100%;height:auto;display:block;transition:opacity .18s}'
+   +'.arcstage img.ld{opacity:.3}'
+   +'.arcspin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;text-align:center;padding:22px;z-index:2}'
+   +'.arcspin .sp{width:42px;height:42px;border:4px solid rgba(255,255,255,.22);border-top-color:#d8c98f;border-radius:50%;animation:arcsp 1s linear infinite}'
+   +'@keyframes arcsp{to{transform:rotate(360deg)}}'
+   +'.arcspin p{margin:0;font-size:1.06rem;line-height:1.9}'
+   +'.arcspin .hint{font-size:.94rem;opacity:.86;display:none;max-width:34em}'
+   +'.arcspin.slow .hint{display:block}'
+   +'.arcspin.err .sp{display:none}'
+   +'.arcnav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:12px auto}'
+   +'.arcnav button{min-width:48px;min-height:46px;border-radius:12px;border:1px solid #b9c6cc;background:#fff;font-size:16px;font-weight:700;padding:8px 16px}'
+   +'.arcnav button:disabled{opacity:.45}'
+   +'.arcnum{font-weight:700;min-width:130px;text-align:center}'
+   +'</style>'
+   +'<div class="crumb"><a href="#/">'+esc(tr('home'))+'</a> \u203a <a href="#/cat/'+b.c+'">'+esc(CN(b.c))+'</a> \u203a <a href="#/book/'+b.id+'">'+esc(b.t)+'</a></div>'
+   +'<h1 class="rdt">'+tHTML(b.t)+'</h1>'
+   +'<div class="acts">'
+   +'<a class="btn ghost" href="https://archive.org/details/'+encodeURIComponent(aid)+'" target="_blank" rel="noopener">'+esc(tr('rdopen'))+'</a>'
+   +'<button type="button" class="btn alt" id="arcfull">القارئ الكامل (زوم وبحث)</button>'
+   +((b.d&&b.c!=='makhtutat'&&b.c!=='lawhat')?'<a class="btn" href="'+esc(b.d)+'" target="_blank" rel="noopener">'+esc(tr('dl',{f:b.df||'PDF'}))+(b.sz?' ('+fmt(b.sz)+' '+esc(tr('mb'))+')':'')+'</a>':'')
+   +'<a class="btn ghost" href="'+esc(b.p||b.r)+'" target="_blank" rel="noopener">'+esc(tr('srcp'))+'</a>'
+   +'</div>'
+   +'<div class="arcbar" id="arcbar"><label for="arcpg">'+esc(tr('arc_goto'))+'</label> <input id="arcpg" type="number" min="1" inputmode="numeric" value="'+(cur+1)+'"> <button type="button" class="btn ghost" id="arcsave">'+esc(tr('arc_save'))+'</button> <span class="arcmsg" id="arcmsg" role="status"></span></div>'
+   +'<div class="arcstage" id="arcstage">'
+   +'<div class="arcspin" id="arcspin" role="status" aria-live="polite"><div class="sp" aria-hidden="true"></div><p id="arcspintxt">بنجهّز الكتاب…</p><p class="hint" id="arcspinhi">التحميل بياخد وقت على الشبكة البطيئة. الصفحة هتظهر أول ما تجهز، وتقدر تفتح الكتاب في تاب جديد من الزرار اللي فوق.</p></div>'
+   +'<img id="arcimg" alt="" style="display:none">'
+   +'</div>'
+   +'<div class="arcnav"><button type="button" id="arcprev">\u2039 السابقة</button><span class="arcnum" id="arcnum">'+nf(cur)+'</span><button type="button" id="arcnext">التالية \u203a</button></div>'
+   +'<p class="rdnote">'+esc(tr('arcnote'))+'</p>'
+   +'<div id="arcembed"></div>';
+  var img=document.getElementById('arcimg'),spin=document.getElementById('arcspin'),spinTxt=document.getElementById('arcspintxt'),
+      numEl=document.getElementById('arcnum'),prev=document.getElementById('arcprev'),next=document.getElementById('arcnext'),
+      pgIn=document.getElementById('arcpg');
+  var slowT=setTimeout(function(){if(spin)spin.classList.add('slow')},6000);
+  function drawNum(){
+    if(numEl)numEl.textContent=(count?nf(cur)+' / '+ard(fmt(count)):nf(cur));
+    if(prev)prev.disabled=(cur<=0);
+    if(next)next.disabled=!!(count&&cur>=count-1);
+  }
+  function show(n){
+    if(n<0)return;
+    cur=n;drawNum();
+    if(pgIn)pgIn.value=cur+1;
+    var pageNo=cur,got=false,fails=0;
+    if(first){spin.style.display='';spin.classList.remove('err');spinTxt.textContent='بنجهّز الكتاب…'}
+    else if(img){img.classList.add('ld')}
+    function ok(src){
+      if(got||pageNo!==cur)return;
+      got=true;first=false;
+      clearTimeout(slowT);
+      if(spin)spin.style.display='none';
+      if(img){img.src=src;img.style.display='block';img.classList.remove('ld');img.alt=b.t+' — صفحة '+(pageNo+1)}
+      progSet(b.id,pageNo+1);
+    }
+    function fail(){
+      if(got||pageNo!==cur)return;
+      if(++fails<2)return;
+      if(img)img.classList.remove('ld');
+      if(spin){spin.style.display='';spin.classList.add('err');spinTxt.textContent='الصفحة دي مش بتفتح. جرّب الصفحة اللي بعدها، أو افتح القارئ الكامل.'}
+    }
+    var im=new Image(),tries=0;
+    im.onload=function(){ok(im.src)};
+    im.onerror=function(){if(tries++===0){im.src=imgFallback(pageNo);return}fail()};
+    im.src=imgURL(pageNo,800);
+  }
+  try{
+    fetch('https://archive.org/metadata/'+encodeURIComponent(aid)+'/metadata').then(function(r){return r.json()}).then(function(j){
+      var n=parseInt(j&&j.result&&j.result.imagecount,10);
+      if(n>0&&n<100000){count=n;drawNum()}
+    }).catch(function(){});
+  }catch(e){}
+  if(prev)prev.onclick=function(){if(cur>0)show(cur-1)};
+  if(next)next.onclick=function(){if(!count||cur<count-1)show(cur+1)};
   var _sv=document.getElementById('arcsave');
   if(_sv)_sv.onclick=function(){
-    var el=document.getElementById('arcpg'),v=el?el.valueAsNumber:NaN,msg=document.getElementById('arcmsg');
+    var v=pgIn?pgIn.valueAsNumber:NaN,msg=document.getElementById('arcmsg');
     if(!Number.isInteger(v)||v<1||v>=100000){if(msg)msg.textContent=tr('arc_bad');return}
-    progSet(b.id,v);
-    var f=document.getElementById('arcif');if(f)f.src='https://archive.org/embed/'+encodeURIComponent(aid)+'/page/n'+Math.max(0,v-1);
     if(msg)msg.textContent=tr('arc_saved');
+    show(v-1);
   };
+  var _fu=document.getElementById('arcfull');
+  if(_fu)_fu.onclick=function(){
+    var host=document.getElementById('arcembed');
+    if(!host)return;
+    if(host.firstChild){host.innerHTML='';return}
+    host.innerHTML='<div class="arcwrap"><iframe id="arcif" src="https://archive.org/embed/'+encodeURIComponent(aid)+(cur>0?'/page/n'+cur:'')+'" title="'+esc(b.t)+'" allowfullscreen loading="lazy" referrerpolicy="no-referrer"></iframe></div>';
+    host.scrollIntoView({behavior:'smooth',block:'start'});
+  };
+  if(!window.__arcKeys){window.__arcKeys=1;document.addEventListener('keydown',function(e){
+    if(!document.getElementById('arcstage'))return;
+    if((location.hash||'').indexOf('#/read/')!==0)return;
+    if(e.target&&/input|textarea|select/i.test(e.target.tagName))return;
+    if(e.key==='ArrowLeft'&&document.getElementById('arcnext'))document.getElementById('arcnext').click();
+    if(e.key==='ArrowRight'&&document.getElementById('arcprev'))document.getElementById('arcprev').click();
+  })}
   if(!window.__arcHook){window.__arcHook=1;window.addEventListener('message',function(e){
     try{
       var f=document.getElementById('arcif');
@@ -1121,9 +1200,9 @@ function archiveView(b){
       var rid=decodeURIComponent(h.replace(/^#\/read\//,'').split('?')[0]);if(!rid)return;
       if(progGet(rid)===n)return;
       progSet(rid,n);
-      var el2=document.getElementById('arcpg');if(el2&&!el2.value)el2.value=n;
     }catch(x){}
   })}
+  show(cur);
 }
 
 /* ---------- نص مستخرج آليًا (OCR) ---------- */
@@ -1343,7 +1422,7 @@ function report(id){
     var payload={title:f.title.value,id:f.id.value,reason:f.reason.value,contact:f.contact.value};
     fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'content-type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'695ce5bd-52db-42c7-b87f-fabe3eceebf1',subject:'بلاغ من مِعراج: '+payload.title,from_name:'مِعراج',botcheck:'',title:payload.title,book_id:payload.id,message:payload.reason,contact:payload.contact,link:location.href})})
     .then(function(r){return r.json()}).then(function(j){
-      if(j&&j.success){m.className='msg ok';m.textContent=tr('rpok');f.reason.value='';try{fetch(API+'/api/report',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)})}catch(e){}}
+      if(j&&j.success){m.className='msg ok';m.textContent=tr('rpok');f.reason.value=''}
       else{m.className='msg er';m.textContent=tr('rpfail')}
       btn.disabled=false}).catch(function(){m.className='msg er';m.textContent=tr('rpnet');btn.disabled=false});
   };
@@ -1399,9 +1478,9 @@ document.addEventListener('click',function(e){
 });
 document.addEventListener('change',function(e){if(e.target.id==='shi'){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!d||typeof d!=='object'||Array.isArray(d))throw 0;var o=shGet(),c={};Object.keys(d).forEach(function(i){var v=d[i];if(BYID[i]&&v&&typeof v==='object')c[i]={read:!!v.read,done:!!v.done,fav:!!v.fav,page:parseInt(v.page,10)||undefined,ts:+v.ts||Date.now()}});for(var i in c)o[i]=c[i];shSet(o);shelfView()}catch(x){alert(tr('sh_bad'))}};r.readAsText(f)}});
 /* unified sites bar */
-var SITES=[];function buildSites(){var el=document.getElementById('sites');if(!el||!SITES.length)return;el.innerHTML=SITES.map(function(s){return s.id==='miraj'?'<span class="cur" aria-current="page">'+esc(s.n)+'</span>':'<a href="'+s.u+'" rel="noopener"'+(s.t?' title="'+esc(s.t)+'"':'')+'>'+esc(s.n)+'</a>'}).join('')}
+var SITES=[];function buildSites(){var el=document.getElementById('sites');if(el){el.hidden=true;el.innerHTML='';el.style.display='none';}return;el.innerHTML=SITES.map(function(s){return s.id==='miraj'?'<span class="cur" aria-current="page">'+esc(s.n)+'</span>':'<a href="'+s.u+'" rel="noopener"'+(s.t?' title="'+esc(s.t)+'"':'')+'>'+esc(s.n)+'</a>'}).join('')}
 if(NATIVE){var _ib=document.getElementById('inst');if(_ib)_ib.hidden=true;}
-getJSON('sites.json').then(function(a){SITES=a;buildSites()}).catch(function(){});
+
 function refreshCatalog(){
   if(!NATIVE||!BOOKS.length)return;
   try{
@@ -1426,7 +1505,7 @@ function loadIndex(){
   function fetchList(){return retryJSON('books-index.json?v='+BUILD,2).then(function(x){return (Array.isArray(x)&&x.length&&Array.isArray(x[0]))?expandIndex(x):x}).then(function(l){idbPut('idx:'+BUILD,l);return l})}
   return new Promise(function(res){idbGet('idx:'+BUILD,function(c){res(c&&c.length?c:null)})}).then(function(c){
     if(c){fetchList().catch(function(){});return withTr(c)}
-    return fetchList().then(withTr).catch(function(){return getJSON('books.json')});
+    return fetchList().then(withTr).catch(function(){return retryJSON('books-index.json?v='+BUILD,4).then(function(x){return (Array.isArray(x)&&x.length&&Array.isArray(x[0]))?expandIndex(x):x}).then(withTr)});
   });
 }
 var USH={};
@@ -1514,7 +1593,7 @@ function render(){
   if((location.hash||'').indexOf('#/read/')!==0){document.documentElement.classList.remove('rdfull');document.documentElement.classList.remove('rdmin');}
   var _hk=((location.hash||'').replace(/^#\/?/,'').split('/')[0]||'');
   var _headMode=!BOOKS.length&&HEAD.length>0&&(_hk===''||_hk==='book'||_hk==='read');
-  if((!BOOKS.length&&!_headMode)||!(DICT.ttl||EN.ttl)){/* سيب نسخة السيرفر (ssr) ظاهرة بدل ما نمسحها برسالة تحميل */if(!document.getElementById('ssr'))main.innerHTML='<div class="empty">'+esc(tr('load'))+'</div>';return}
+  if((!BOOKS.length&&!_headMode)||!(DICT.ttl||EN.ttl)){if(!document.getElementById('ssr'))main.innerHTML='<div class="empty">جارٍ التحميل…</div>';if(!window._rq){window._rq=1;var _tryN=0;(function again(){_tryN++;if(BOOKS.length&&(DICT.ttl||EN.ttl)){window._rq=0;try{render()}catch(e){}return}if(_tryN<60){setTimeout(again,300)}else{window._rq=0}})()}return}
   var h=location.hash||'#/',p=h.replace(/^#\/?/,'').split('/'),k=p[0]||'',a=decodeURIComponent(p.slice(1).join('/')||'');
   if(k==='book'||k==='read'){var _bb=BYID[a];if(_bb&&!_bb.d&&!_bb.r){ensureUrls(a,function(){render()});return}}
   if(k===''){if(window._ssrHome){if(document.getElementById('ssr')){nav('home');setTitle('')}else if(window._ssrHTML){main.innerHTML=window._ssrHTML;nav('home');setTitle('');try{bindHomeMore(document.getElementById('ssr'))}catch(e){}}else home()}else home()}else if(k==='cat')catView(a);else if(k==='search')search(a);else if(k==='book')book(a);
@@ -1650,7 +1729,11 @@ if(!NATIVE&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js
     document.getElementById('shfb').href='https://www.facebook.com/sharer/sharer.php?u='+u;
     document.getElementById('shx2').href='https://twitter.com/intent/tweet?url='+u+'&text='+x;
   }
-  function open(){fill();sheet.hidden=false}
+  function closeOthers(){
+    var cp=document.getElementById('sc-colorpanel');if(cp)cp.classList.remove('on');
+    var ix=document.querySelector('.si-sheet .si-x');if(ix)ix.click();
+  }
+  function open(){closeOthers();fill();sheet.hidden=false}
   window.addEventListener('miraj:lang',function(){if(!sheet.hidden)fill()});
   function close(){sheet.hidden=true}
   function copy(){
@@ -1675,8 +1758,66 @@ if(!NATIVE&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js
   ['shwa','shtg','shfb','shx2'].forEach(function(id){
     document.getElementById(id).addEventListener('click',function(){setTimeout(close,150)});
   });
+  /* لوحة واحدة في المرة: ألوان الموقع أو التثبيت تقفل شيت المشاركة */
+  (function watchPanels(){
+    var cp=document.getElementById('sc-colorpanel');
+    if(cp){new MutationObserver(function(){if(cp.classList.contains('on')&&!sheet.hidden)close()}).observe(cp,{attributes:true,attributeFilter:['class']});return}
+    setTimeout(watchPanels,400);
+  })();
+  new MutationObserver(function(){
+    if(!sheet.hidden&&document.querySelector('.si-sheet'))close();
+  }).observe(document.body,{childList:true});
 })();
 
 
 
 
+
+/* === reader gestures + word lookup (preview) === */
+(function(){
+  function inReader(){return !!document.getElementById('rpnum')}
+  function nav(dir){var b=document.getElementById(dir>0?'rnext':'rprev');if(b&&!b.disabled){b.click();return true}return false}
+  document.addEventListener('keydown',function(e){
+    if(!inReader())return;
+    if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+    if(e.key==='ArrowLeft'){nav(1)}
+    else if(e.key==='ArrowRight'){nav(-1)}
+    else if(e.key==='PageDown'){nav(1)}
+    else if(e.key==='PageUp'){nav(-1)}
+  });
+  var sx=null,sy=null;
+  document.addEventListener('touchstart',function(e){
+    if(!inReader()||e.touches.length!==1)return;
+    sx=e.touches[0].clientX;sy=e.touches[0].clientY;
+  },{passive:true});
+  document.addEventListener('touchend',function(e){
+    if(sx===null||!inReader())return;
+    var dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy;
+    sx=null;
+    if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.5){nav(dx<0?1:-1)}
+  },{passive:true});
+  document.addEventListener('click',function(e){
+    if(!inReader())return;
+    var a=e.target.closest&&e.target.closest('#pdfv, .pdfv, iframe'); if(!a)return;
+    var r=a.getBoundingClientRect(); var x=e.clientX-r.left;
+    if(x>r.width*0.72){nav(1)} else if(x<r.width*0.28){nav(-1)}
+  },true);
+  var btn=null;
+  function hideBtn(){if(btn){btn.remove();btn=null}}
+  document.addEventListener('selectionchange',function(){
+    if(!inReader()){hideBtn();return}
+    var sel=window.getSelection();var t=sel&&sel.toString?sel.toString().trim():'';
+    if(!t||t.length>60){hideBtn();return}
+    if(btn)return;
+    btn=document.createElement('button');
+    btn.type='button';btn.textContent='معنى الكلمة';
+    btn.style.cssText='position:fixed;z-index:9999;inset-inline-start:50%;transform:translateX(-50%);bottom:14px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid rgba(0,0,0,.15);background:#123c4a;color:#fff;font:inherit;font-size:15px;cursor:pointer';
+    btn.onclick=function(){
+      var q=encodeURIComponent('معنى كلمة '+t);
+      window.open('https://www.google.com/search?q='+q,'_blank','noopener');
+      hideBtn();
+    };
+    document.body.appendChild(btn);
+    setTimeout(hideBtn,9000);
+  });
+})();

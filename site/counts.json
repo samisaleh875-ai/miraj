@@ -1,1 +1,53 @@
-{"records": 19117, "visible": 16281, "hidden": 2836, "arabic_visible": 15434, "works": 15336, "arabic_works": 14491, "other_language_visible": 848, "unique_arabic_titles": 13692, "categories": 18, "built_at": "2026-12-16T08:16:00Z", "note": "أُضيف كتابان (الأصمعي: ثلاث كتب في الأضداد، وجدي: دائرة معارف القرن العشرين) بعد بوابة الحقوق؛ كل عدّاد زاد ٢. ثم ٥٢ لوحة خط نُقلت من «مخطوطات» إلى قسم جديد «لوحات خط» — عدد الكتب الظاهرة ما اتغيرش."}
+{
+ "records": 19117,
+ "hidden": 2923,
+ "hidden_ids_stale": 0,
+ "visible": 16194,
+ "arabic_visible": 15347,
+ "other_language_visible": 847,
+ "languages": {
+  "en": 776,
+  "ar": 15347,
+  "fr": 40,
+  "es": 8,
+  "de": 19,
+  "it": 2,
+  "pt": 2
+ },
+ "works": 14768,
+ "works_arabic": 13929,
+ "unique_arabic_titles": 13567,
+ "categories": 18,
+ "category_counts": {
+  "heritage": 4528,
+  "adab": 3502,
+  "hist": 1555,
+  "novel": 795,
+  "rel": 760,
+  "phil": 635,
+  "kids": 626,
+  "fiqh": 621,
+  "sci": 611,
+  "lit": 424,
+  "soc": 424,
+  "lang": 391,
+  "tafsir": 382,
+  "dawriyat": 350,
+  "qanun": 343,
+  "makhtutat": 122,
+  "biz": 73,
+  "lawhat": 52
+ },
+ "built_at": "2026-12-20T00:27:11Z",
+ "source": "books-index.json minus hidden.json (single source; regenerated on every deploy)",
+ "definitions": {
+  "records": "كل السجلات في الفهرس",
+  "hidden": "سجلات في hidden.json وموجودة فعلاً في الفهرس",
+  "hidden_ids_stale": "معرّفات في hidden.json مش موجودة في الفهرس",
+  "visible": "records - hidden",
+  "arabic_visible": "السجلات اللي لغتها ar",
+  "other_language_visible": "السجلات اللي لغتها مش ar",
+  "works": "عدد (عنوان، مؤلف) المختلفين بعد توحيد الهمزات والتشكيل",
+  "unique_arabic_titles": "عدد العناوين العربية المختلفة بعد التوحيد"
+ }
+}
