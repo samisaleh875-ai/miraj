@@ -948,3 +948,31 @@ main.wrap>p.mut,.d .mut{color:#aeb8c0;line-height:2}
  .mdlist,.alist{padding-inline-start:30px}
  .d{padding:20px 14px 55px}
 }
+
+/* MIRAJ-HEADER-HERO-BALANCE-20261220 */
+/* Keep the compact mobile header on one line without sacrificing the search field. */
+@media(max-width:560px){
+  .bar{
+    flex-wrap:nowrap !important;
+    gap:5px;
+    padding-inline-start:8px !important;
+    padding-inline-end:44px !important;
+    min-width:0;
+  }
+  .brand{order:1;margin:0 !important;gap:5px;flex:0 0 auto;min-width:0}
+  .bname{font-size:1.08rem;white-space:nowrap}
+  .sbox{order:2;flex:1 1 48px !important;min-width:44px;width:auto}
+  #q{font-size:.88rem;padding:8px 7px;min-width:0}
+  .lang{order:3;flex:0 0 auto;height:34px;max-width:48px}
+  .lang svg{width:15px;height:15px;margin-inline-start:4px}
+  .lang select{width:27px;max-width:27px;padding:2px 1px;font-size:.72rem}
+  .bar>.fsz{order:4;flex:0 0 34px;width:34px;height:34px;padding:2px;display:inline-flex;align-items:center;justify-content:center}
+  .bar>.fsz-slot{order:5;flex:0 0 auto;min-width:0}
+}
+/* A calmer desktop composition: constrain the hero panel so it doesn't sprawl
+   across the full content width with all copy anchored to one edge. */
+@media(min-width:900px){
+  main>.hero{width:min(100%,1040px);margin-inline:auto;margin-bottom:24px;padding:34px 38px}
+  main>.hero h1{max-width:22ch}
+  main>.hero>p:not(.statsnote):not(.note){max-width:52em}
+}
