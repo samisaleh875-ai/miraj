@@ -267,7 +267,6 @@ function home(){
   var S=HM?(HS||null):null;
   var _copies=HM?((S&&S.copies)||HEAD.length):vis().length,_works=HM?((S&&S.works)||worksCount(HEAD)):worksCount(vis()),_other=HM?((S&&S.other)||0):(vis().length-v.length),_cats=HM?((S&&S.cats)||0):Object.keys(m).length,_uniq=HM?((S&&S.uniqTitles)||0):uniqT(v),_arabic=HM?((S&&S.arabic)||v.length):v.length;
   var h='<section class="hero">'+'<h1>'+esc(tr('hpre'))+' <span>'+esc(tr('bname'))+'</span></h1><p>'+esc(LANG==='ar'?'مِعراج: مكتبة عربية مجانية للقراءة والتحميل. مصدر القراءة والتحميل مذكور في صفحة كل كتاب. راجع شروط المصدر قبل إعادة النشر':tr('hp'))+'</p>'+
-  (LANG==='ar'?'<p class="apkline"><a class="btn" href="/download/latest.apk" download rel="nofollow">حمّل التطبيق (APK) · الإصدار ١٫٤١ · ٣٫٤ ميجا</a></p>':'<p class="apkline"><a class="btn" href="/download/latest.apk" download rel="nofollow">'+esc(tr('fapk'))+' · 1.40 · 2.9 MB</a></p>')+
   '<div class="stats">'+
   '<span class="stmain"><b>'+fmt(_copies)+'</b> '+(LANG==='ar'?'نسخة في المكتبة':'copies in the library')+'</span>'+
   '<span class="stworks"><b>'+fmt(_works)+'</b> '+(LANG==='ar'?'عمل مختلف':'distinct works')+'</span>'+
