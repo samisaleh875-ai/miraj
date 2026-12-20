@@ -1144,3 +1144,21 @@ main.wrap>p.mut,.d .mut{color:#aeb8c0;line-height:2}
  .shelf-track.grid>.card{flex-basis:min(72vw,230px);width:min(72vw,230px)}
 }
 @media(prefers-reduced-motion:reduce){.shelf-track.grid>.card,.shelf-controls button{transition:none}}
+
+
+/* MIRAJ PHASE 5 — Arabic reading journey */
+.reading-journey{position:relative;margin:38px 0 46px;padding:clamp(17px,2.5vw,27px);border:1px solid rgba(211,188,145,.17);border-radius:22px;background:radial-gradient(ellipse at 90% 0,rgba(40,112,124,.13),transparent 40%),linear-gradient(135deg,rgba(15,31,44,.78),rgba(7,17,27,.66));box-shadow:0 18px 44px rgba(0,0,0,.16)}
+.reading-journey-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:14px}
+.rj-kicker{display:block;margin-bottom:5px;color:#d9bd86;font-size:.78rem;font-weight:800;letter-spacing:.02em}
+.reading-journey-head .sec{margin:0;padding:0;border:0}
+.reading-journey-head p{margin:6px 0 0;color:var(--muted,#aebdc2);font-size:.86rem;line-height:1.8}
+.rj-mark{display:grid;place-items:center;flex:0 0 43px;width:43px;height:43px;border:1px solid rgba(218,190,136,.25);border-radius:50%;color:#dfc18a;background:rgba(218,190,136,.08);font-size:1.2rem}
+.reading-journey .grid{gap:15px}
+.reading-journey .rcc{min-width:0;padding:12px;border:1px solid rgba(174,190,189,.13);border-radius:15px;background:rgba(3,13,22,.34)}
+.rj-progress{height:5px;margin:12px 0 5px;overflow:hidden;border-radius:99px;background:rgba(181,196,197,.14)}
+.rj-progress span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#4c9f9c,#d9bd86);box-shadow:0 0 12px rgba(100,192,177,.28);transition:width .5s ease}
+.rj-percent{margin:0 0 11px;color:#aebfc0;font-size:.73rem}
+.reading-journey .rcc>.btn{width:100%;text-align:center}
+@media(max-width:600px){.reading-journey{margin:28px 0 34px;padding:15px 12px;border-radius:17px}.reading-journey .grid{grid-template-columns:1fr 1fr;gap:9px}.reading-journey .rcc{padding:8px}.reading-journey-head p{font-size:.78rem}}
+@media(max-width:360px){.reading-journey .grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.rj-progress span{transition:none}}
