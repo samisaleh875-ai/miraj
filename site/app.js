@@ -266,14 +266,6 @@ function home(){
   nav('home');setTitle('');var HM=!BOOKS.length&&HEAD.length>0;try{window._headHome=HM?1:0}catch(e){}var v=HM?HEAD.filter(function(b){return !isOther(b)}):visAr(),m=HM?null:counts();
   var S=HM?(HS||null):null;
   var _copies=HM?((S&&S.copies)||HEAD.length):vis().length,_works=HM?((S&&S.works)||worksCount(HEAD)):worksCount(vis()),_other=HM?((S&&S.other)||0):(vis().length-v.length),_cats=HM?((S&&S.cats)||0):Object.keys(m).length,_uniq=HM?((S&&S.uniqTitles)||0):uniqT(v),_arabic=HM?((S&&S.arabic)||v.length):v.length;
-  var _hero='<section class="hero miraj-home-hero">'+
-  '<div class="mh-copy"><div class="mh-eyebrow"><i></i> مكتبة مِعراج الرقمية</div>'+
-  '<h1>'+(LANG==='ar'?'عالمٌ من المعرفة، ':'A world of knowledge, ')+'<span>'+(LANG==='ar'?'بين يديك':'within reach')+'</span></h1>'+
-  '<p>'+(LANG==='ar'?'اكتشف آلاف الكتب العربية والعالمية، واقرأ مباشرة أو انتقل إلى مصدر الكتاب. ابدأ بما تحب، واترك للمعرفة أن تقودك.':tr('hp'))+'</p>'+
-  '<form class="mh-search" id="hs" role="search"><input id="hq" type="search" maxlength="160" placeholder="'+(LANG==='ar'?'ابحث باسم كتاب أو مؤلف أو موضوع…':'Search books, authors or topics…')+'" aria-label="'+(LANG==='ar'?'ابحث في المكتبة':'Search the library')+'"><button type="submit">'+(LANG==='ar'?'ابدأ البحث':'Search')+' <span>←</span></button></form>'+
-  '<div class="mh-shortcuts"><a href="#/sections">تصفّح الأقسام</a><a href="#/discover">اكتشف كتابًا</a><a href="#/shelf">رفوف المكتبة</a></div>'+
-  '<div class="mh-stats"><span><b>'+fmt(_copies)+'</b> نسخة</span><span><b>'+fmt(_works)+'</b> عملًا</span><span><b>'+fmt(_arabic)+'</b> كتابًا بالعربية</span></div></div>'+
-  '<div class="mh-art" aria-hidden="true"><div class="mh-arch"><div class="mh-sky"></div><div class="mh-rays"></div><div class="mh-book"><i></i><i></i><b></b></div><div class="mh-plinth"></div></div><div class="mh-orbit mh-orbit-a"></div><div class="mh-orbit mh-orbit-b"></div><span class="mh-art-caption">اقرأ · اكتشف · تعلّم</span></div></section>';
   var h='';
   /* MIRAJ INTELLIGENCE DECK — interactive local command surface */
   var _liveRecent=recentList().map(function(x){return BYID[x.id]}).filter(function(b){return b&&!HIDDEN[b.id]&&hasCov(b)});
@@ -297,7 +289,6 @@ function home(){
     '<aside class="mx-discovery"><div class="mx-section-head"><div><span>02 / اقتراح مِعراج</span><h3>إشارة إلى كتاب</h3></div><span class="mx-signal">✦</span></div><div id="mxDiscoveryCard">'+(_liveBook?cardC(_liveBook):'<p class="mx-empty">لا توجد اقتراحات متاحة الآن.</p>')+'</div><div class="mx-discovery-actions"><button type="button" id="mxSurprise">اكتشف كتابًا آخر <b>↻</b></button><a href="#/discover">صفحة الاكتشاف ↗</a></div></aside></div>'+
     '<div class="mx-deck-bottom"><div class="mx-bottom-copy"><span class="mx-bottom-kicker">YOUR READING JOURNEY</span><b>'+(_deckRecent?'رحلتك لم تنتهِ بعد':'ابدأ رحلتك الأولى')+'</b><small>'+(_deckRecent?'يمكنك العودة إلى آخر كتاب فتحته ومتابعة القراءة.':'اختر مجالًا، واكتشف أول كتاب في رحلتك.')+'</small></div><a class="mx-resume" href="'+(_deckRecent?'#/read/'+esc(_deckRecent.id):'#/sections')+'">'+(_deckRecent?'تابع القراءة':'تصفّح المكتبة')+' <b>←</b></a></div>'+
     '<div class="mx-result" id="mxResult" hidden aria-live="polite"></div></section>';
-  h+=_hero;
   var _d=new Date(),_k=Math.floor(Date.UTC(_d.getFullYear(),_d.getMonth(),_d.getDate())/86400000);var mixed=mixByCat(v,_k),_bot=(function(){var a=v.slice();a.sort(function(x,y){return ((COV&&COV[y.id])?1:0)-((COV&&COV[x.id])?1:0)});return a.length?a[_k%Math.max(1,Math.min(a.length,800))]:null})();
   if(_bot){h+='<h2 class="sec">'+esc(tr('bot'))+'<a href="#/discover">'+esc(tr('disc'))+'</a></h2>'+botd(_bot);
     if(!_bot.d&&!_bot.r){ensureUrls(_bot.id,function(){var _b=BYID[_bot.id];if(_b&&_b.d){var _h=(location.hash||'').replace(/^#\/?/,'');if(_h==='')render()}})}}
