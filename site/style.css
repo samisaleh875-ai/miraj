@@ -1047,3 +1047,22 @@ main.wrap>p.mut,.d .mut{color:#aeb8c0;line-height:2}
  .ml-feature-book .cover{height:132px;min-height:132px}
 }
 @media(prefers-reduced-motion:reduce){.ml-orbit i{animation:none}.ml-guide button,.ml-topics button{transition:none}}
+
+
+/* MIRAJ PHASE 2 — guided reading pathways */
+.ml-topics button.is-active{background:linear-gradient(135deg,rgba(211,177,119,.24),rgba(77,145,151,.2));border-color:rgba(220,190,136,.72);color:#f4dfb5;box-shadow:0 0 20px rgba(213,179,119,.1)}
+.ml-path{margin-top:25px;padding:22px;border:1px solid rgba(218,190,136,.22);border-radius:17px;background:linear-gradient(120deg,rgba(7,17,28,.82),rgba(24,43,53,.72));animation:mlPathIn .35s ease both}
+@keyframes mlPathIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.ml-path-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:17px}
+.ml-path-head>div>span{color:#d9bd86;font-size:.76rem;font-weight:800}
+.ml-path-head h3{margin:5px 0;color:#f5ead7;font-size:1.35rem}
+.ml-path-head p{margin:0;color:#9fb0b6;font-size:.84rem;line-height:1.8}
+.ml-path-head>a{color:#e3c58b;text-decoration:none;font-size:.82rem;white-space:nowrap}
+.ml-path-books{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.ml-path-step{position:relative;min-width:0;padding:12px;border:1px solid rgba(164,187,185,.15);border-radius:13px;background:rgba(4,13,22,.45)}
+.ml-step-no{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;margin-bottom:8px;border-radius:50%;background:rgba(218,190,136,.13);color:#e4c88f;font-size:.72rem;font-weight:800}
+.ml-path-step .card{min-width:0}
+.ml-path-step .cover{max-height:175px}
+.ml-path-empty{color:#c3cdd0;line-height:1.9}
+@media(max-width:760px){.ml-path{padding:15px}.ml-path-head{align-items:flex-start;flex-direction:column}.ml-path-books{grid-template-columns:1fr}.ml-path-step{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px}.ml-step-no{grid-row:1}.ml-path-step .card{grid-column:2}}
+@media(prefers-reduced-motion:reduce){.ml-path{animation:none}}
