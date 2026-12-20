@@ -116,3 +116,48 @@ h2.sec a{color:#397d89;text-decoration:none}
 @media(prefers-reduced-motion:reduce){
   #main>.grid>.card{scroll-behavior:auto}
 }
+
+
+/* MIRAJ USABILITY PASS — clearer touch targets, calmer motion, easier scanning.
+   CSS only: all content, catalogue data, routes and application behavior remain untouched. */
+#main{scroll-margin-top:18px}
+#main a:focus-visible,#main button:focus-visible,#main select:focus-visible,
+.top a:focus-visible,.top button:focus-visible,.top input:focus-visible{
+  outline:3px solid #d9bb82;outline-offset:3px
+}
+#main>.tools select{min-height:46px}
+#main>.more{width:min(100%,360px);min-height:50px;padding:10px 18px}
+#main>.grid>.card{height:100%;min-width:0}
+#main>.grid>.card .cover{min-height:0;aspect-ratio:3/4}
+#main>.grid>.card .cinfo{min-width:0}
+#main>.grid>.card .cinfo .a{overflow-wrap:anywhere}
+#main>.grid>.card .crow a,#main>.grid>.card .crow button{
+  min-width:0;min-height:46px;line-height:1.35
+}
+#main>.grid>.card .crow .go{font-weight:800}
+#main>.empty{line-height:1.9}
+.live-shelf .shelf-track{scroll-snap-type:x proximity;overscroll-behavior-inline:contain}
+.live-shelf .shelf-track .card{scroll-snap-align:start}
+.detailbook .detailtext{min-width:0;overflow-wrap:anywhere}
+.detailbook .acts .btn{min-height:48px}
+@media(hover:hover) and (pointer:fine){
+  #main>.grid>.card:hover{transform:translateY(-2px)}
+}
+@media(hover:none){
+  #main>.grid>.card:hover{transform:none;box-shadow:0 9px 22px rgba(8,35,48,.13)}
+  .live-shelf .shelf-track .card:hover{transform:none}
+}
+@media(max-width:420px){
+  #main>.tools select{flex:1 1 100%;width:100%}
+  #main>.grid:not(.shelf-track){gap:9px}
+  #main>.grid>.card .cover{padding:15px 10px}
+  #main>.grid>.card .cover .ct{font-size:.9rem;line-height:1.42}
+  #main>.grid>.card .crow{gap:4px}
+  #main>.grid>.card .crow a,#main>.grid>.card .crow button{font-size:.75rem;padding-inline:2px}
+  .detailbook{gap:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  #main *,#main *:before,#main *:after,.live-shelf *,.live-shelf *:before,.live-shelf *:after{
+    scroll-behavior:auto!important;transition:none!important;animation:none!important
+  }
+}
