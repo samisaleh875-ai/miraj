@@ -1,0 +1,89 @@
+/* MIRAJ CINEMATIC EDITORIAL PAGES — visual layer only */
+:root{color-scheme:dark}
+html{background:#06131f}
+body{
+ margin:0!important;min-height:100vh;color:#e8eef1!important;
+ background:
+  radial-gradient(ellipse at 82% 6%,rgba(38,125,145,.22),transparent 34rem),
+  radial-gradient(ellipse at 8% 60%,rgba(183,139,72,.1),transparent 30rem),
+  linear-gradient(155deg,#06131f 0%,#0a1c2a 54%,#06131e 100%)!important;
+ background-attachment:fixed!important
+}
+.d{
+ position:relative;isolation:isolate;max-width:960px!important;
+ margin:clamp(18px,5vw,54px) auto!important;
+ padding:clamp(22px,5vw,54px)!important;
+ border:1px solid rgba(214,185,130,.28)!important;border-radius:28px!important;
+ background:linear-gradient(145deg,rgba(13,35,50,.96),rgba(7,22,34,.97) 68%,rgba(10,31,43,.96))!important;
+ box-shadow:0 28px 85px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.055)!important;
+ overflow:hidden
+}
+.d:before{
+ content:"";position:absolute;z-index:-1;pointer-events:none;inset:12px;
+ border:1px solid rgba(214,185,130,.12);border-radius:19px;
+ background:radial-gradient(ellipse at 92% 9%,rgba(63,147,158,.12),transparent 34%);
+}
+.d:after{
+ content:"";position:absolute;z-index:-1;pointer-events:none;
+ width:340px;height:340px;right:-190px;top:130px;border-radius:50%;
+ border:1px solid rgba(222,190,130,.12);
+ box-shadow:0 0 0 25px rgba(222,190,130,.025),0 0 0 52px rgba(222,190,130,.018)
+}
+.d>a:first-child{
+ display:inline-flex;align-items:center;gap:9px;margin-bottom:22px;
+ color:#e4c991!important;text-decoration:none!important;font-size:.9rem!important;
+ border:1px solid rgba(218,190,139,.24);border-radius:999px;padding:7px 14px;
+ background:rgba(3,15,25,.4);transition:background .2s,border-color .2s
+}
+.d>a:first-child:hover{background:rgba(218,190,139,.1);border-color:rgba(218,190,139,.55)}
+.d h1{
+ margin:0 0 15px!important;color:#f3e7cc!important;
+ font-family:Georgia,"Noto Naskh Arabic",serif;font-size:clamp(2rem,5vw,3.2rem)!important;
+ line-height:1.45!important;letter-spacing:-.025em;
+ text-shadow:0 8px 32px rgba(0,0,0,.35)
+}
+.d h1:after{
+ content:"";display:block;width:86px;height:3px;margin-top:15px;border-radius:3px;
+ background:linear-gradient(90deg,#e9d19d,rgba(233,209,157,0))
+}
+.d h2{
+ display:flex;align-items:center;gap:12px;margin:30px 0 10px!important;
+ color:#e8d1a2!important;font-size:1.2rem!important;line-height:1.6
+}
+.d h2:before{content:"";width:4px;height:23px;flex:0 0 4px;border-radius:5px;background:linear-gradient(#f0d9a6,#98703f);box-shadow:0 0 15px rgba(218,184,119,.22)}
+.d p{
+ color:#c5d1d7!important;font-size:1rem!important;line-height:2.05!important;
+ margin:0 0 13px!important
+}
+.d li{color:#c5d1d7!important;font-size:.96rem!important;line-height:2!important}
+.d ul{padding-inline-start:24px;margin:5px 0 17px}
+.d li::marker{color:#d9bb82}
+.d a:not(:first-child){color:#e7ca91;text-decoration-color:rgba(231,202,145,.4);text-underline-offset:4px}
+.d a:not(:first-child):hover{color:#fff0c9;text-decoration-color:#fff0c9}
+.d .box{
+ position:relative;margin:22px 0!important;padding:20px 22px!important;
+ border:1px solid rgba(218,190,139,.25)!important;border-radius:18px!important;
+ background:linear-gradient(120deg,rgba(5,19,30,.84),rgba(18,49,64,.66))!important;
+ box-shadow:inset 0 1px rgba(255,255,255,.04),0 12px 30px rgba(0,0,0,.14)
+}
+.d .box p{margin:0!important;color:#e1d6be!important}
+.d .mut{color:#91a7b3!important;font-size:.84rem!important}
+.d .sadaqa{
+ margin:34px 0 12px!important;padding:16px 18px;
+ text-align:center;color:#e8d1a2!important;
+ border-block:1px solid rgba(218,190,139,.2);
+ background:linear-gradient(90deg,transparent,rgba(218,190,139,.055),transparent)
+}
+.d .fcopy,.d .legal{color:#91a7b3!important}
+.d .fcopy{margin:18px auto 6px!important}
+.d .legal a{color:#b8c9d0!important}
+.d b{color:#f0d8a6}
+@media(max-width:640px){
+ .d{margin:12px!important;padding:24px 17px!important;border-radius:21px!important}
+ .d:before{inset:8px;border-radius:15px}
+ .d h1{font-size:1.9rem!important}
+ .d h2{margin-top:25px!important;font-size:1.08rem!important}
+ .d p{font-size:.94rem!important}
+ .d .box{padding:16px!important;border-radius:15px!important}
+}
+@media(prefers-reduced-motion:reduce){.d *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
