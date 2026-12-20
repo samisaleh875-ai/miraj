@@ -308,7 +308,7 @@ function home(){
   function row(t,l,a){var shown=0;
     var cards=a.map(function(b){var c=cardC(b);if(!c)return '';if(homeRemaining>0){homeRemaining--;shown++;return c}
       return c.replace('<article ','<article hidden ').replace(/(<img\b[^>]*?) src="/,'$1 data-home-src="');}).join('');
-    return cards?'<div data-home-group'+(shown?'':' hidden')+'><h2 class="sec">'+esc(t)+'<a href="'+l+'">'+esc(tr('all'))+'</a></h2><div class="grid" data-home-grid>'+cards+'</div></div>':'';
+    return cards?'<section class="live-shelf" data-home-group'+(shown?'':' hidden')+'><div class="shelf-heading"><h2 class="sec">'+esc(t)+'<a href="'+l+'">'+esc(tr('all'))+'</a></h2><div class="shelf-controls"><button type="button" data-shelf-move="-1" aria-label="حرّك الرف للخلف">‹</button><button type="button" data-shelf-move="1" aria-label="حرّك الرف للأمام">›</button></div></div><div class="shelf-viewport"><div class="grid shelf-track" data-home-grid tabindex="0" aria-label="'+esc(t)+'">'+cards+'</div></div></section>':'';
   }
   var secH='';if(LANG==='ar'){secH='<h2 class="sec">الأقسام<a href="#/sections">'+esc(tr('all'))+'</a></h2><div class="cats">';[['books','كتب عربية',['adab','hist','sci','phil','soc','biz','lang']],['novels','روايات وترجمات',['novel','lit']],['magazines','مجلات قديمة',['dawriyat']],['heritage','تراث إسلامي',['heritage','tafsir','fiqh','rel','makhtutat','lawhat']],['kids','أطفال وتعليم',['kids']],['audio','صوتية',[]],['academic','أكاديمي',[]],['other','كتب بلغات أخرى',[]]].forEach(function(x){var oth=x[0]==='other';secH+='<a class="cat" href="'+(oth?'#/other':'#/sections')+'"'+(oth?'':' data-sec="'+x[0]+'"')+'><b>'+esc(x[1])+'</b><span>'+(oth?esc(tr('nb',{n:fmt(vis().filter(isOther).length)})):(x[2].length?esc(tr('nb',{n:fmt(secCount(x[2]))})):'مصادر موثقة'))+'</span></a>'});secH+='</div><p class="note" style="max-width:900px;margin:10px auto 0;line-height:2;font-size:15px">الأقسام متداخلة — الكتاب ممكن يظهر في أكتر من قسم، فمجموعها أكبر من عدد كتب المكتبة.</p>'}
   h+=secH+row(tr('rh_novel'),'#/cat/novel',nov)+row(tr('rh_her'),'#/cat/heritage',ar)+row(tr('rh_lit'),'#/cat/lit',lit)+row(tr('rh_kids'),'#/cat/kids',kids)+'<div class="home-more-row"><button class="btn ghost" type="button" data-home-more>'+esc(LANG==='ar'?'شوف المزيد':'Show more')+'</button><span class="home-more-status" data-home-status role="status" aria-live="polite"></span></div>'+catsHtml;
@@ -346,6 +346,15 @@ function home(){
   if(_mlFeature)_mlFeature.onclick=function(e){if(!e.target.closest('#mirajNext'))return;var _pool=_livePool.length?_livePool:v;if(!_pool.length)return;var _choices=_pool.filter(function(b){return b.id!==_liveBook.id});_liveBook=_choices[Math.floor(Math.random()*Math.max(1,_choices.length))]||_pool[0];_mlFeature.innerHTML='<div class="ml-feature-top"><span>اقتراح جديد</span><span class="ml-pulse">● مباشر</span></div><div class="ml-feature-book">'+cardC(_liveBook)+'</div><button type="button" class="ml-next" id="mirajNext">اقترح كتابًا آخر <span>↻</span></button>'};
   var mb=main.querySelector('[data-home-more]');if(mb&&!main.querySelector('[data-home-grid] .card[hidden]'))mb.hidden=true;
   bindHomeMore(main);
+  main.querySelectorAll('.live-shelf').forEach(function(shelf){
+    var track=shelf.querySelector('.shelf-track');
+    shelf.querySelectorAll('[data-shelf-move]').forEach(function(btn){btn.onclick=function(){
+      if(!track)return;var dir=parseInt(btn.getAttribute('data-shelf-move'),10)||1;
+      track.scrollBy({left:dir* Math.max(240,Math.round(track.clientWidth*.78)),behavior:'smooth'});
+    }});
+    function shelfState(){var controls=shelf.querySelector('.shelf-controls');if(controls&&track)controls.hidden=track.scrollWidth<=track.clientWidth+8}
+    if(track){track.addEventListener('scroll',shelfState,{passive:true});if(window.ResizeObserver){var ro=new ResizeObserver(shelfState);ro.observe(track)}else window.addEventListener('resize',shelfState);shelfState()}
+  });
   var _hs=document.getElementById('hs');
   if(_hs)_hs.onsubmit=function(e){e.preventDefault();var _q=document.getElementById('hq');if(_q)go('#/search/'+encodeURIComponent(_q.value))};
 }
