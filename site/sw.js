@@ -1,8 +1,8 @@
 // sw.js — خدمة العمل دون اتصال لمِعراج
 // ملاحظة: V لازم يتغيّر مع كل نشر عشان الكاش القديم يتمسح.
-const BUILD = '20261220-no-orbit1';
+const BUILD = '20261220-cosmos3';
 const V = 'miraj-v' + BUILD;
-const SHELL = ['./', 'index.html', 'style.css?v=' + BUILD, 'app.js?v=20261220-no-orbit1', 'sites.json', 'sections.json', 'counts.json', 'install-app.css', 'install-app.js', 'icon.svg', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest'];
+const SHELL = ['./', 'index.html', 'style.css?v=' + BUILD, 'app.js?v=20261220-cosmos3', 'sites.json', 'sections.json', 'counts.json', 'install-app.css', 'install-app.js', 'icon.svg', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest'];
 
 self.addEventListener('install', e => {
   e.waitUntil(
