@@ -972,7 +972,7 @@ main.wrap>p.mut,.d .mut{color:#aeb8c0;line-height:2}
 /* A calmer desktop composition: constrain the hero panel so it doesn't sprawl
    across the full content width with all copy anchored to one edge. */
 @media(min-width:900px){
-  main>.hero{width:min(100%,1040px);margin-inline:auto;margin-bottom:24px;padding:34px 38px}
-  main>.hero h1{max-width:22ch}
-  main>.hero>p:not(.statsnote):not(.note){max-width:52em}
+  main .hero{width:min(100%,1040px);margin-inline:auto;margin-bottom:24px;padding:34px 38px}
+  main .hero h1{max-width:22ch}
+  main .hero>p:not(.statsnote):not(.note){max-width:52em}
 }
