@@ -248,3 +248,82 @@
 }
 @media(max-width:380px){.mx-deck-intro h2{font-size:37px}}
 /* instinct-deploy-test: d1 */
+
+
+/* MIRAJ HERO RECOMPOSITION — visible structural change, presentation only.
+   Desktop: balanced two-column composition, with the illustrated portal on the
+   left and the complete discovery/search content on the right. */
+.mx-cosmos-hero{
+  display:grid;
+  grid-template-columns:minmax(300px,.92fr) minmax(0,1.08fr);
+  align-items:center;
+  gap:clamp(22px,4vw,64px);
+  min-height:480px;
+  padding:42px clamp(14px,3vw,42px);
+  direction:ltr;
+  border-bottom:1px solid rgba(123,204,211,.17);
+}
+.mx-cosmos-hero>.mx-cosmos-art{
+  grid-column:1;
+  grid-row:1;
+  width:100%;
+  max-width:560px;
+  height:450px;
+  min-width:0;
+  margin:0 auto;
+}
+.mx-cosmos-hero>.mx-deck-intro{
+  grid-column:2;
+  grid-row:1;
+  width:100%;
+  max-width:none;
+  direction:rtl;
+  text-align:right;
+  padding:clamp(18px,2.5vw,36px);
+  border:1px solid rgba(121,211,215,.2);
+  border-radius:26px;
+  background:linear-gradient(145deg,rgba(13,54,73,.56),rgba(4,22,36,.48));
+  box-shadow:0 22px 55px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.045);
+  backdrop-filter:blur(5px);
+}
+.mx-deck-intro h2{
+  max-width:12ch;
+  margin:18px 0 16px;
+  font-size:clamp(44px,5vw,68px);
+  line-height:1.22;
+}
+.mx-deck-intro>p{max-width:54ch;font-size:clamp(15px,1.25vw,17px)}
+.mx-command{max-width:none}
+.mx-cosmos-art:before{
+  content:"";
+  position:absolute;
+  inset:9% 5%;
+  border:1px solid rgba(116,218,220,.14);
+  border-radius:48% 52% 44% 56%;
+  transform:rotate(-18deg);
+  box-shadow:0 0 70px rgba(39,175,187,.11),inset 0 0 55px rgba(39,175,187,.06);
+  pointer-events:none;
+}
+.mx-cosmos-sun{box-shadow:0 0 0 10px rgba(63,187,195,.075),0 0 0 26px rgba(63,187,195,.035),0 0 85px rgba(44,190,199,.2),0 24px 75px rgba(0,0,0,.38),inset 0 0 45px rgba(104,224,220,.2)}
+.mx-cosmos-bottom{margin-top:4px}
+.mx-cosmos-sectors{gap:14px}
+.mx-sector{min-height:98px;padding:16px 18px;border-radius:18px}
+.mx-sector-symbol{width:50px;height:50px;flex-basis:50px}
+@media(max-width:900px){
+  .mx-cosmos-hero{grid-template-columns:minmax(220px,.82fr) minmax(0,1.18fr);gap:18px;min-height:420px;padding:28px 8px}
+  .mx-cosmos-hero>.mx-cosmos-art{height:350px;margin:0}
+  .mx-cosmos-hero>.mx-deck-intro{padding:18px}
+  .mx-deck-intro h2{font-size:clamp(36px,5vw,52px)}
+}
+@media(max-width:640px){
+  .mx-cosmos-hero{display:flex;flex-direction:column;gap:8px;min-height:0;padding:18px 0 22px;direction:rtl}
+  .mx-cosmos-hero>.mx-deck-intro{order:1;width:100%;padding:18px 14px;border-radius:19px}
+  .mx-cosmos-hero>.mx-cosmos-art{order:2;width:100%;height:265px;max-width:360px;margin:0 auto}
+  .mx-deck-intro h2{max-width:none;font-size:clamp(36px,10vw,44px);line-height:1.3}
+  .mx-cosmos-art:before{inset:7% 8%}
+  .mx-cosmos-sectors{gap:8px}
+  .mx-sector{min-height:78px;padding:9px}
+}
+@media(prefers-reduced-motion:reduce){
+  .mx-cosmos-art:before{transform:none}
+}
