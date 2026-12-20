@@ -266,15 +266,14 @@ function home(){
   nav('home');setTitle('');var HM=!BOOKS.length&&HEAD.length>0;try{window._headHome=HM?1:0}catch(e){}var v=HM?HEAD.filter(function(b){return !isOther(b)}):visAr(),m=HM?null:counts();
   var S=HM?(HS||null):null;
   var _copies=HM?((S&&S.copies)||HEAD.length):vis().length,_works=HM?((S&&S.works)||worksCount(HEAD)):worksCount(vis()),_other=HM?((S&&S.other)||0):(vis().length-v.length),_cats=HM?((S&&S.cats)||0):Object.keys(m).length,_uniq=HM?((S&&S.uniqTitles)||0):uniqT(v),_arabic=HM?((S&&S.arabic)||v.length):v.length;
-  var h='<section class="hero">'+'<h1>'+esc(tr('hpre'))+' <span>'+esc(tr('bname'))+'</span></h1><p>'+esc(LANG==='ar'?'مِعراج: مكتبة عربية مجانية للقراءة والتحميل. مصدر القراءة والتحميل مذكور في صفحة كل كتاب. راجع شروط المصدر قبل إعادة النشر':tr('hp'))+'</p>'+
-  '<div class="stats">'+
-  '<span class="stmain"><b>'+fmt(_copies)+'</b> '+(LANG==='ar'?'نسخة في المكتبة':'copies in the library')+'</span>'+
-  '<span class="stworks"><b>'+fmt(_works)+'</b> '+(LANG==='ar'?'عمل مختلف':'distinct works')+'</span>'+
-  '<span><b>'+fmt(_arabic)+'</b> '+(LANG==='ar'?'بالعربي':'Arabic')+'</span>'+
-  '<span><b>'+fmt(_other)+'</b> '+(LANG==='ar'?'بلغات تانية':'other languages')+'</span>'+
-  '<span><b>'+fmt(_cats)+'</b> '+(LANG==='ar'?'قسمًا':'categories')+'</span>'+
-  '<span><b>'+fmt(_uniq)+'</b> '+(LANG==='ar'?'عنوان فريد':'unique titles')+'</span>'+'</div>'+
-  '<p class="statsnote">'+(LANG==='ar'?'النسخ المتعددة للكتاب الواحد بتظهر في كارت واحد.':'Multiple copies of the same book appear as one card.')+'</p></section>';
+  var h='<section class="hero miraj-home-hero">'+
+  '<div class="mh-copy"><div class="mh-eyebrow"><i></i> مكتبة مِعراج الرقمية</div>'+
+  '<h1>'+(LANG==='ar'?'عالمٌ من المعرفة، ':'A world of knowledge, ')+'<span>'+(LANG==='ar'?'بين يديك':'within reach')+'</span></h1>'+
+  '<p>'+(LANG==='ar'?'اكتشف آلاف الكتب العربية والعالمية، واقرأ مباشرة أو انتقل إلى مصدر الكتاب. ابدأ بما تحب، واترك للمعرفة أن تقودك.':tr('hp'))+'</p>'+
+  '<form class="mh-search" id="hs" role="search"><input id="hq" type="search" maxlength="160" placeholder="'+(LANG==='ar'?'ابحث باسم كتاب أو مؤلف أو موضوع…':'Search books, authors or topics…')+'" aria-label="'+(LANG==='ar'?'ابحث في المكتبة':'Search the library')+'"><button type="submit">'+(LANG==='ar'?'ابدأ البحث':'Search')+' <span>←</span></button></form>'+
+  '<div class="mh-shortcuts"><a href="#/sections">تصفّح الأقسام</a><a href="#/discover">اكتشف كتابًا</a><a href="#/shelf">رفوف المكتبة</a></div>'+
+  '<div class="mh-stats"><span><b>'+fmt(_copies)+'</b> نسخة</span><span><b>'+fmt(_works)+'</b> عملًا</span><span><b>'+fmt(_arabic)+'</b> كتابًا بالعربية</span></div></div>'+
+  '<div class="mh-art" aria-hidden="true"><div class="mh-arch"><div class="mh-sky"></div><div class="mh-rays"></div><div class="mh-book"><i></i><i></i><b></b></div><div class="mh-plinth"></div></div><div class="mh-orbit mh-orbit-a"></div><div class="mh-orbit mh-orbit-b"></div><span class="mh-art-caption">اقرأ · اكتشف · تعلّم</span></div></section>';
   /* MIRAJ LIVE DISCOVERY — local catalogue intelligence, no external service */
   var _liveTopics=[['novel','الروايات'],['hist','التاريخ'],['phil','الفلسفة'],['sci','العلوم'],['heritage','التراث'],['kids','الأطفال']];
   var _liveRecent=recentList().map(function(x){return BYID[x.id]}).filter(function(b){return b&&!HIDDEN[b.id]&&hasCov(b)});
