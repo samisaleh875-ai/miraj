@@ -1,6 +1,6 @@
 // sw.js — خدمة العمل دون اتصال لمِعراج
 // ملاحظة: V لازم يتغيّر مع كل نشر عشان الكاش القديم يتمسح.
-const BUILD = '20261220-library2';
+const BUILD = '20261220-library3';
 const V = 'miraj-v' + BUILD;
 const SHELL = ['./', 'index.html', 'style.css?v=' + BUILD, 'app.js?v=20261220-obsidian1', 'sites.json', 'sections.json', 'counts.json', 'install-app.css', 'install-app.js', 'icon.svg', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest', 'miraj-cosmos.css?v=20261220-cosmos2', 'miraj-library.css?v=20261220-library2'];
 
