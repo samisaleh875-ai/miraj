@@ -1117,3 +1117,30 @@ main.wrap>p.mut,.d .mut{color:#aeb8c0;line-height:2}
  .hero .stats b{font-size:1.05rem}
 }
 @media(prefers-reduced-motion:reduce){.hero:before,.hero:after{animation:none}}
+
+
+/* MIRAJ PHASE 4 — horizontal living book shelves */
+.live-shelf{position:relative;margin:30px 0 42px;padding:18px 18px 20px;border:1px solid rgba(210,190,151,.13);border-radius:20px;background:linear-gradient(115deg,rgba(15,32,45,.78),rgba(7,17,27,.56));box-shadow:0 18px 42px rgba(0,0,0,.15);overflow:hidden}
+.live-shelf:before{content:"";position:absolute;inset:0 auto 0 0;width:2px;background:linear-gradient(transparent,rgba(213,181,123,.5),transparent);pointer-events:none}
+.shelf-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.shelf-heading .sec{flex:1;margin:0;padding:0;border:0}
+.shelf-controls{display:flex;gap:7px}
+.shelf-controls[hidden]{display:none}
+.shelf-controls button{display:grid;place-items:center;width:36px;height:36px;border:1px solid rgba(216,190,139,.25);border-radius:50%;background:rgba(216,190,139,.08);color:#e6d1a7;font-size:1.35rem;line-height:1;cursor:pointer;transition:background .2s,transform .2s,border-color .2s}
+.shelf-controls button:hover{background:rgba(216,190,139,.18);border-color:rgba(216,190,139,.55);transform:scale(1.06)}
+.shelf-viewport{position:relative;overflow:hidden}
+.shelf-track.grid{display:flex!important;flex-wrap:nowrap!important;align-items:stretch;gap:15px;padding:5px 2px 14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:rgba(216,190,139,.42) transparent;overscroll-behavior-inline:contain}
+.shelf-track.grid>.card{flex:0 0 clamp(190px,20vw,245px);width:clamp(190px,20vw,245px);min-width:0;scroll-snap-align:start;scroll-snap-stop:normal;transition:transform .25s,box-shadow .25s}
+.shelf-track.grid>.card:hover{transform:translateY(-5px);box-shadow:0 16px 32px rgba(0,0,0,.24)}
+.shelf-track.grid>.card[hidden]{display:none!important}
+.shelf-track:focus-visible{outline:2px solid rgba(216,190,139,.7);outline-offset:3px;border-radius:12px}
+.shelf-track.grid::-webkit-scrollbar{height:5px}
+.shelf-track.grid::-webkit-scrollbar-thumb{background:rgba(216,190,139,.35);border-radius:99px}
+@media(max-width:760px){
+ .live-shelf{margin:24px -2px 32px;padding:14px 11px 15px;border-radius:16px}
+ .shelf-heading{margin-bottom:8px}
+ .shelf-controls button{width:32px;height:32px}
+ .shelf-track.grid{gap:11px;padding-bottom:12px}
+ .shelf-track.grid>.card{flex-basis:min(72vw,230px);width:min(72vw,230px)}
+}
+@media(prefers-reduced-motion:reduce){.shelf-track.grid>.card,.shelf-controls button{transition:none}}
