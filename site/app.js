@@ -291,7 +291,8 @@ function home(){
     '<div class="ml-topics" aria-label="مجالات الاستكشاف">'+_liveTopics.map(function(x){return '<button type="button" data-ml-cat="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div></div>'+
     '<div class="ml-feature" id="mirajFeature"><div class="ml-feature-top"><span>اقتراح لك</span><span class="ml-pulse">● مباشر</span></div>'+
     '<div class="ml-feature-book">'+cardC(_liveBook)+'</div><button type="button" class="ml-next" id="mirajNext">اقترح كتابًا آخر <span>↻</span></button></div></div>'+
-    '<div class="ml-foot"><span>مِعراج يربطك بالكتاب التالي، لا بمجرد صفحة أخرى.</span><a href="#/sections">استكشف كل المجالات <b>←</b></a></div></section>';
+    '<div class="ml-foot"><span>مِعراج يربطك بالكتاب التالي، لا بمجرد صفحة أخرى.</span><a href="#/sections">استكشف كل المجالات <b>←</b></a></div>'+
+    '<div class="ml-path" id="mirajPath" hidden aria-live="polite"></div></section>';
   var _d=new Date(),_k=Math.floor(Date.UTC(_d.getFullYear(),_d.getMonth(),_d.getDate())/86400000);var mixed=mixByCat(v,_k),_bot=(function(){var a=v.slice();a.sort(function(x,y){return ((COV&&COV[y.id])?1:0)-((COV&&COV[x.id])?1:0)});return a.length?a[_k%Math.max(1,Math.min(a.length,800))]:null})();
   if(_bot){h+='<h2 class="sec">'+esc(tr('bot'))+'<a href="#/discover">'+esc(tr('disc'))+'</a></h2>'+botd(_bot);
     if(!_bot.d&&!_bot.r){ensureUrls(_bot.id,function(){var _b=BYID[_bot.id];if(_b&&_b.d){var _h=(location.hash||'').replace(/^#\/?/,'');if(_h==='')render()}})}}
@@ -316,7 +317,16 @@ function home(){
   main.innerHTML=h;
   var _mlForm=document.getElementById('mirajGuide');
   if(_mlForm)_mlForm.onsubmit=function(e){e.preventDefault();var _i=document.getElementById('mirajIntent'),_term=(_i&&_i.value||'').trim();if(_term)go('#/search/'+encodeURIComponent(_term))};
-  main.querySelectorAll('[data-ml-cat]').forEach(function(btn){btn.onclick=function(){go('#/cat/'+btn.getAttribute('data-ml-cat'))}});
+  main.querySelectorAll('[data-ml-cat]').forEach(function(btn){btn.onclick=function(){
+    var _id=btn.getAttribute('data-ml-cat'),_topic=_liveTopics.filter(function(x){return x[0]===_id})[0],_name=_topic?_topic[1]:CN(_id);
+    var _items=_livePool.filter(function(b){return b.c===_id}).sort(function(x,y){return ((COV&&COV[y.id])?1:0)-((COV&&COV[x.id])?1:0)}).slice(0,3);
+    var _path=document.getElementById('mirajPath');if(!_path)return;
+    _path.hidden=false;
+    _path.innerHTML='<div class="ml-path-head"><div><span>مسار معرفي مقترح</span><h3>رحلتك في '+esc(_name)+'</h3><p>ثلاث محطات من مكتبة مِعراج، اختر منها نقطة البداية.</p></div><a href="#/cat/'+esc(_id)+'">كل كتب المجال ←</a></div>'+
+      (_items.length?'<div class="ml-path-books">'+_items.map(function(b,i){return '<div class="ml-path-step"><span class="ml-step-no">0'+(i+1)+'</span>'+cardC(b)+'</div>'}).join('')+'</div>':'<p class="ml-path-empty">لا توجد كتب متاحة في هذا المجال حاليًا. تصفح بقية الأقسام.</p>');
+    main.querySelectorAll('[data-ml-cat]').forEach(function(x){x.classList.toggle('is-active',x===btn)});
+    _path.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }};
   var _mlFeature=document.getElementById('mirajFeature');
   if(_mlFeature)_mlFeature.onclick=function(e){if(!e.target.closest('#mirajNext'))return;var _pool=_livePool.length?_livePool:v;if(!_pool.length)return;var _choices=_pool.filter(function(b){return b.id!==_liveBook.id});_liveBook=_choices[Math.floor(Math.random()*Math.max(1,_choices.length))]||_pool[0];_mlFeature.innerHTML='<div class="ml-feature-top"><span>اقتراح جديد</span><span class="ml-pulse">● مباشر</span></div><div class="ml-feature-book">'+cardC(_liveBook)+'</div><button type="button" class="ml-next" id="mirajNext">اقترح كتابًا آخر <span>↻</span></button>'};
   var mb=main.querySelector('[data-home-more]');if(mb&&!main.querySelector('[data-home-grid] .card[hidden]'))mb.hidden=true;
