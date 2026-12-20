@@ -164,5 +164,5 @@ main.wrap{width:min(100% - 32px,1480px);max-width:1480px;padding-inline:16px}
   header.top .bar .lang select{width:96px!important;min-width:96px!important;max-width:96px!important;font-size:13px!important;padding:0!important;color:inherit!important;opacity:1!important;background:transparent!important;border:0!important;text-overflow:clip!important}
   header.top .bar button.fsz{order:4!important;flex:0 0 auto!important;width:34px!important;height:34px!important;padding:0!important}
   header.top .bar .fsz-slot{order:5!important;flex:0 0 auto!important;width:34px!important;height:34px!important;overflow:visible!important}
-  sami-a11y{position:fixed!important;top:104px!important;left:10px!important;right:auto!important;bottom:auto!important;margin:0!important;z-index:40!important}
+  sami-a11y{position:fixed!important;top:auto!important;bottom:16px!important;left:10px!important;right:auto!important;margin:0!important;z-index:40!important}
 }
