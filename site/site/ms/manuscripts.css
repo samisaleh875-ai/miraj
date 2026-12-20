@@ -1,0 +1,112 @@
+/* قسم المخطوطات — أنماط مستقلة (كل الأصناف مسبوقة بـ ms- حتى لا تتعارض مع أنماط الموقع) */
+:root{
+  --ms-bg:var(--bg,#fbfaf7);
+  --ms-card:var(--card,#ffffff);
+  --ms-ink:var(--ink,#1f2328);
+  --ms-muted:var(--mut,#6b7280);
+  --ms-line:var(--line,#e6e2d8);
+  --ms-accent:var(--deep,#0f766e);
+  --ms-accent-soft:rgba(0,0,0,.05);
+  --ms-radius:14px;
+}
+.ms-wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.ms-viewer[hidden],.ms-more[hidden],.ms-empty[hidden],.ms-meta [hidden]{display:none!important}
+body{margin:0;background:var(--bg,var(--ms-bg));color:var(--ms-ink);
+  font-family:"Noto Naskh Arabic","Amiri","Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.7}
+
+.ms-head{background:linear-gradient(180deg,var(--card,#fff),var(--bg,#f6f4ee));border-bottom:1px solid var(--ms-line);padding:26px 0 18px}
+.ms-head h1{margin:0 0 4px;font-size:1.9rem;letter-spacing:0}
+.ms-sub{margin:0 0 16px;color:var(--ms-muted);font-size:.98rem}
+.ms-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ms-tools input[type=search]{flex:1 1 320px;min-width:220px;padding:11px 14px;border:1px solid var(--ms-line);
+  border-radius:var(--ms-radius);background:#fff;font:inherit;color:inherit}
+.ms-tools select{padding:11px 12px;border:1px solid var(--ms-line);border-radius:var(--ms-radius);background:#fff;font:inherit}
+.ms-tools input:focus,.ms-tools select:focus{outline:2px solid var(--ms-accent-soft);border-color:var(--ms-accent)}
+.ms-count{color:var(--ms-muted);font-size:.9rem;margin-inline-start:auto}
+
+.ms-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px;padding:26px 0 10px}
+.ms-card{margin:0;background:var(--ms-card);border:1px solid var(--ms-line);border-radius:var(--ms-radius);overflow:hidden;
+  cursor:pointer;transition:transform .12s ease,box-shadow .12s ease;display:flex;flex-direction:column}
+.ms-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,23,42,.08)}
+.ms-thumb{aspect-ratio:3/4;max-height:260px;background:#efece4;display:block;width:100%;object-fit:cover;object-position:center top}
+.ms-card-body{padding:10px 12px 12px}
+.ms-card-title{font-size:1rem;margin:0 0 2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ms-card-sub{color:var(--ms-muted);font-size:.82rem;margin:0;direction:ltr;text-align:right}
+.ms-card-cote{color:var(--ms-accent);font-size:.8rem;margin-top:4px;display:block}
+
+.ms-empty{text-align:center;color:var(--ms-muted);padding:48px 0}
+.ms-more{display:block;margin:10px auto 40px;padding:11px 22px;border:1px solid var(--ms-line);border-radius:999px;
+  background:#fff;font:inherit;cursor:pointer}
+.ms-more:hover{border-color:var(--ms-accent);color:var(--ms-accent)}
+
+.ms-viewer{position:fixed;inset:0;background:rgba(15,23,42,.72);z-index:1000;display:flex;flex-direction:column}
+.ms-viewer-bar{display:flex;gap:10px;align-items:center;padding:10px 14px;background:#fff;border-bottom:1px solid var(--ms-line)}
+.ms-spacer{flex:1}
+.ms-btn{border:1px solid var(--ms-line);background:#fff;border-radius:10px;padding:7px 14px;font:inherit;cursor:pointer}
+.ms-btn:hover{border-color:var(--ms-accent);color:var(--ms-accent)}
+.ms-pageinfo{color:var(--ms-muted);font-size:.9rem}
+.ms-viewer-body{flex:1;display:flex;gap:0;min-height:0;background:#f3f1ea}
+.ms-imgbox{flex:1;display:flex;align-items:center;justify-content:center;overflow:auto;padding:12px}
+.ms-imgbox img{max-width:100%;max-height:100%;box-shadow:0 6px 24px rgba(0,0,0,.25);background:#fff}
+.ms-meta{width:340px;max-width:42vw;background:#fff;border-inline-start:1px solid var(--ms-line);
+  padding:16px 18px;overflow:auto}
+.ms-meta h2{font-size:1.15rem;margin:0 0 2px}
+.ms-titlesub{color:var(--ms-muted);font-size:.85rem;margin:0 0 14px;direction:ltr;text-align:right}
+.ms-meta dl{margin:0;font-size:.9rem}
+.ms-meta dt{color:var(--ms-muted);font-size:.78rem;margin-top:10px}
+.ms-meta dd{margin:0}
+.ms-links{margin:16px 0 8px;display:flex;gap:14px;flex-wrap:wrap}
+.ms-links a{color:var(--ms-accent);text-decoration:none;font-weight:600}
+.ms-credit{color:var(--ms-muted);font-size:.78rem;border-top:1px solid var(--ms-line);padding-top:10px}
+
+.ms-foot{border-top:1px solid var(--ms-line);padding:18px 0;color:var(--ms-muted);font-size:.85rem;text-align:center}
+.ms-foot a{color:var(--ms-accent)}
+
+@media (max-width:720px){
+  .ms-viewer-body{flex-direction:column}
+  .ms-meta{width:auto;max-width:none;border-inline-start:0;border-top:1px solid var(--ms-line);max-height:40vh}
+  .ms-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+}
+
+/* التاريخ سطر مستقل تحت الكود، ومفيش تكرار */
+.ms-card-date{display:block;color:var(--ms-muted);font-size:.78rem;margin-top:2px}
+/* موبايل ٣٩٠ بكسل: كروت عمودية مقروءة بدون لف زايد */
+@media (max-width:560px){
+  .ms-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:16px 0 8px}
+  .ms-card-body{padding:8px 9px 10px}
+  .ms-card-title{font-size:.92rem;-webkit-line-clamp:2;line-height:1.45}
+  .ms-card-sub{font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ms-card-cote{font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ms-card-date{font-size:.72rem}
+  .ms-head{padding:18px 0 12px}
+  .ms-head h1{font-size:1.45rem}
+  .ms-sub{font-size:.9rem;line-height:1.8}
+  .ms-tools input[type=search]{flex:1 1 100%;font-size:15px}
+  .ms-tools select{font-size:14px;padding:9px 10px}
+  .ms-meta{width:100%;max-width:none}
+  .ms-viewer-body{flex-direction:column}
+  .ms-imgbox{padding:6px}
+}
+@media (max-width:420px){
+  .ms-grid{grid-template-columns:1fr 1fr;gap:8px}
+  .ms-card-title{font-size:.88rem}
+}
+
+/* الكارت: صورة بنسبة معقولة + نص لاصق فيها من غير فراغ */
+.ms-card{overflow:hidden}
+.ms-card-body{padding:8px 10px 10px}
+.ms-card-title{margin:0 0 2px}
+.ms-card-cote{margin-top:2px}
+@media (max-width:560px){
+  .ms-thumb{aspect-ratio:5/6;max-height:170px}
+  .ms-card-body{padding:7px 8px 9px}
+}
+
+#ms-image-fallback{color:var(--ms-ink);background:var(--ms-card);border-radius:8px;padding:16px;text-align:center}
+
+.ms-card-open{display:inline;padding:0;border:0;color:inherit;background:none;text-align:inherit;font:inherit;cursor:pointer}
+.ms-card:focus-within{outline:2px solid var(--ms-accent);outline-offset:2px}
+
+.ms-thumb[hidden],.ms-imgbox [hidden]{display:none!important}
+.ms-card-source,.ms-card-ark{display:block;color:var(--ms-muted);font-size:.75rem;margin-top:4px;overflow-wrap:anywhere}
+.ms-card-source-link{display:block;color:var(--ms-accent);font-size:.82rem;font-weight:700;margin-top:9px;text-decoration:underline;text-underline-offset:3px}

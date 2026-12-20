@@ -1,0 +1,176 @@
+{
+ "date": "2026-12-10",
+ "purpose": "title-page verification sample for IA rows dated before 1900",
+ "method": "first pages OCR text, imprint line (مطبعة/طبع/سنة) year, Hijri converted",
+ "sample": [
+  {
+   "id": "ia_AAlexandrina-093753",
+   "metadata_year": 1854,
+   "printed_year_ce": 1623,
+   "printed_raw": "1623",
+   "before_1900": true,
+   "after_1928": false
+  },
+  {
+   "id": "ia_AAlexandrina-127708",
+   "metadata_year": 1884,
+   "printed_year_ce": 1789,
+   "printed_raw": "Hijri 1204",
+   "before_1900": true,
+   "after_1928": false
+  },
+  {
+   "id": "ia_AAlexandrina-169131",
+   "metadata_year": 1856,
+   "printed_year_ce": 1801,
+   "printed_raw": "1801",
+   "before_1900": true,
+   "after_1928": false
+  },
+  {
+   "id": "ia_AAlexandrina-200987",
+   "metadata_year": 1883,
+   "printed_year_ce": 1883,
+   "printed_raw": "1883",
+   "before_1900": true,
+   "after_1928": false
+  },
+  {
+   "id": "ia_AAlexandrina-073967",
+   "metadata_year": 1887,
+   "printed_year_ce": 1887,
+   "printed_raw": "1887",
+   "before_1900": true,
+   "after_1928": false
+  },
+  {
+   "id": "ia_AAlexandrina-145205",
+   "metadata_year": 1876,
+   "printed_year_ce": 1871,
+   "printed_raw": "1871",
+   "before_1900": true,
+   "after_1928": false
+  },
+  {
+   "id": "ia_AAlexandrina-197425",
+   "metadata_year": 1896,
+   "printed_year_ce": 1891,
+   "printed_raw": "1891",
+   "before_1900": true,
+   "after_1928": false
+  },
+  {
+   "id": "ia_AAlexandrina-173453",
+   "metadata_year": 1897,
+   "printed_year_ce": 1799,
+   "printed_raw": "Hijri 1214",
+   "before_1900": true,
+   "after_1928": false
+  },
+  {
+   "id": "ia_AAlexandrina-204290",
+   "metadata_year": 1896,
+   "printed_year_ce": 1891,
+   "printed_raw": "1891",
+   "before_1900": true,
+   "after_1928": false
+  },
+  {
+   "id": "ia_AAlexandrina-112022",
+   "metadata_year": 1890,
+   "printed_year_ce": 1889,
+   "printed_raw": "Hijri 1307",
+   "before_1900": true,
+   "after_1928": false
+  },
+  {
+   "id": "ia_20230411_20230411_1020",
+   "metadata_year": 1865,
+   "printed_year_ce": 1888,
+   "printed_raw": "1888",
+   "before_1900": true,
+   "after_1928": false
+  },
+  {
+   "id": "ia_AAlexandrina-073149",
+   "metadata_year": 1899,
+   "printed_year_ce": 1889,
+   "printed_raw": "1889",
+   "before_1900": true,
+   "after_1928": false
+  },
+  {
+   "id": "ia_AAlexandrina-142899",
+   "metadata_year": 1891,
+   "printed_year_ce": 1600,
+   "printed_raw": "1600",
+   "before_1900": true,
+   "after_1928": false
+  },
+  {
+   "id": "ia_AAlexandrina-107910",
+   "metadata_year": 1874,
+   "printed_year_ce": 1874,
+   "printed_raw": "Hijri 1291",
+   "before_1900": true,
+   "after_1928": false
+  },
+  {
+   "id": "ia_AAlexandrina-160809",
+   "metadata_year": 1878,
+   "printed_year_ce": 1879,
+   "printed_raw": "Hijri 1296",
+   "before_1900": true,
+   "after_1928": false
+  },
+  {
+   "id": "ia_qararat-1885",
+   "metadata_year": 1885,
+   "printed_year_ce": 1714,
+   "printed_raw": "1714",
+   "before_1900": true,
+   "after_1928": false
+  },
+  {
+   "id": "ia_KitabMokhtasarFeyWasfAlArd",
+   "metadata_year": 1853,
+   "printed_year_ce": 1910,
+   "printed_raw": "1910",
+   "before_1900": false,
+   "after_1928": false
+  },
+  {
+   "id": "ia_AAlexandrina-059750",
+   "metadata_year": 1891,
+   "printed_year_ce": 1893,
+   "printed_raw": "Hijri 1311",
+   "before_1900": true,
+   "after_1928": false
+  },
+  {
+   "id": "ia_bughyatalmultami00dabbuoft",
+   "metadata_year": 1884,
+   "printed_year_ce": 1503,
+   "printed_raw": "1503",
+   "before_1900": true,
+   "after_1928": false
+  },
+  {
+   "id": "ia_AAlexandrina-052366",
+   "metadata_year": 1886,
+   "printed_year_ce": 1712,
+   "printed_raw": "1712",
+   "before_1900": true,
+   "after_1928": false
+  }
+ ],
+ "summary": {
+  "readable": 20,
+  "before_1900": 19,
+  "between_1900_1928": 1,
+  "after_1928": 0,
+  "unreadable_no_imprint": 89,
+  "unreadable_no_text": 11,
+  "source_sample_size": 120
+ }
+}
