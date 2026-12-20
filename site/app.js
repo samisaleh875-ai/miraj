@@ -340,7 +340,7 @@ function home(){
       (_items.length?'<div class="ml-path-books">'+_items.map(function(b,i){return '<div class="ml-path-step"><span class="ml-step-no">0'+(i+1)+'</span>'+cardC(b)+'</div>'}).join('')+'</div>':'<p class="ml-path-empty">لا توجد كتب متاحة في هذا المجال حاليًا. تصفح بقية الأقسام.</p>');
     main.querySelectorAll('[data-ml-cat]').forEach(function(x){x.classList.toggle('is-active',x===btn)});
     _path.scrollIntoView({behavior:'smooth',block:'nearest'});
-  }};
+  }});
   var _mlFeature=document.getElementById('mirajFeature');
   if(_mlFeature)_mlFeature.onclick=function(e){if(!e.target.closest('#mirajNext'))return;var _pool=_livePool.length?_livePool:v;if(!_pool.length)return;var _choices=_pool.filter(function(b){return b.id!==_liveBook.id});_liveBook=_choices[Math.floor(Math.random()*Math.max(1,_choices.length))]||_pool[0];_mlFeature.innerHTML='<div class="ml-feature-top"><span>اقتراح جديد</span><span class="ml-pulse">● مباشر</span></div><div class="ml-feature-book">'+cardC(_liveBook)+'</div><button type="button" class="ml-next" id="mirajNext">اقترح كتابًا آخر <span>↻</span></button>'};
   var mb=main.querySelector('[data-home-more]');if(mb&&!main.querySelector('[data-home-grid] .card[hidden]'))mb.hidden=true;
