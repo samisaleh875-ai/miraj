@@ -1,6 +1,6 @@
 // sw.js — خدمة العمل دون اتصال لمِعراج
 // ملاحظة: V لازم يتغيّر مع كل نشر عشان الكاش القديم يتمسح.
-const BUILD = '1797726000';
+const BUILD = '1797729600';
 const V = 'miraj-v' + BUILD;
 const SHELL = ['./', 'index.html', 'style.css?v=' + BUILD, 'app.js?v=' + BUILD, 'sites.json', 'sections.json', 'counts.json', 'install-app.css', 'install-app.js', 'icon.svg', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest'];
 
