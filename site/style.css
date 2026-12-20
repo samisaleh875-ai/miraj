@@ -902,3 +902,50 @@ h2.sec:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,rgba(
 @media(prefers-reduced-motion:reduce){
   .cat,.card,.btn,.nav a{transition:none!important}
 }
+
+
+/* =========================================================
+   MIRAJ — editorial interior system / phase 3
+   Shared presentation for category, author and information pages.
+   ========================================================= */
+:root{--miraj-text:#e9e4da;--miraj-muted:#b8bdc1}
+body{color:var(--miraj-text)}
+main.wrap,.d{color:var(--miraj-text)}
+main.wrap{padding-top:30px;padding-bottom:90px}
+.crumb{color:#aeb6bd;margin:0 0 18px}
+.crumb a{color:#d9bd86;text-decoration:none}
+.rdt,main.wrap>h1,.d h1{
+  color:#f0dfb9;font-family:Georgia,"Noto Naskh Arabic",serif;
+  font-size:clamp(1.8rem,4vw,2.65rem);line-height:1.45;
+  margin:8px 0 12px;letter-spacing:-.02em
+}
+main.wrap>h1:after,.d h1:after{
+  content:"";display:block;width:88px;height:2px;margin-top:13px;
+  background:linear-gradient(90deg,#d9bb7b,transparent)
+}
+main.wrap>p.mut,.d .mut{color:#aeb8c0;line-height:2}
+.latest,.alist,.mdlist,.eras,.pager{
+  background:linear-gradient(145deg,rgba(19,33,47,.94),rgba(11,20,31,.97));
+  border:1px solid rgba(218,190,136,.18);border-radius:16px;
+  padding:18px 22px;box-shadow:0 14px 34px rgba(0,0,0,.18)
+}
+.latest h2{color:#e6cb91!important}
+.mdlist,.alist{padding-inline-start:42px}
+.mdlist li,.alist li{padding:7px 4px;border-bottom:1px solid rgba(218,190,136,.09);line-height:1.9}
+.mdlist li:last-child,.alist li:last-child{border-bottom:0}
+.mdlist a,.alist a,.eras a,.pager a{color:#e5ca94;text-decoration:none}
+.mdlist a:hover,.alist a:hover,.eras a:hover,.pager a:hover{color:#fff;text-decoration:underline}
+.mdlist .mut,.alist .mut{color:#aeb8c0}
+.eras,.pager{color:#c9c6bd;line-height:2.2}
+.d{max-width:920px;margin:0 auto;padding:28px 18px 70px}
+.d h2{color:#e5c98f;font-family:Georgia,"Noto Naskh Arabic",serif;font-size:1.35rem;margin:30px 0 10px}
+.d p,.d li{color:#d2d0ca;line-height:2.1}
+.d .box{background:linear-gradient(145deg,#152536,#0d1723);border:1px solid var(--miraj-border);border-radius:16px;padding:18px 20px;box-shadow:0 14px 34px #0003}
+.d a{color:#e4c98f}
+.d> a.mut{color:#d8bd88}
+@media(max-width:640px){
+ main.wrap{padding-top:20px}
+ .latest,.alist,.mdlist,.eras,.pager{padding:13px 14px;border-radius:13px}
+ .mdlist,.alist{padding-inline-start:30px}
+ .d{padding:20px 14px 55px}
+}
