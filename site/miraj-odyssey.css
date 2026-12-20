@@ -1,0 +1,147 @@
+/* MIRAJ ODYSSEY — structural visual redesign, presentation-only.
+   Keeps catalogue data, routes, search, reader, and book-source logic untouched. */
+:root{
+  --mo-ink:#eaf5f4;--mo-muted:#a8c6ca;--mo-gold:#e4c58d;--mo-cyan:#65d6d8;
+  --mo-night:#061522;--mo-panel:#0a2637;--mo-line:rgba(132,207,211,.22);
+}
+main.wrap{width:min(100% - 32px,1480px);max-width:1480px;padding-inline:16px}
+#main .mx-deck{
+  margin:16px 0 54px;padding:clamp(22px,3.5vw,54px);
+  border:1px solid rgba(114,211,216,.32);border-radius:34px;
+  background:
+    radial-gradient(ellipse at 12% 16%,rgba(28,145,163,.22),transparent 33%),
+    radial-gradient(ellipse at 86% 64%,rgba(16,91,119,.22),transparent 38%),
+    linear-gradient(125deg,#061421 0%,#0a293b 48%,#061521 100%);
+  box-shadow:0 35px 100px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.08);
+}
+#main .mx-cosmos-stars{opacity:.24;background-size:137px 119px,197px 173px}
+#main .mx-deck-head{padding-bottom:20px;border-bottom-color:rgba(137,211,213,.16)}
+#main .mx-emblem{width:54px;height:54px;flex-basis:54px;border-radius:18px;font-size:30px}
+#main .mx-brandline strong{font-size:21px;letter-spacing:.1px}
+#main .mx-live-state{padding:10px 16px;background:rgba(2,16,27,.72);border-color:rgba(117,214,215,.28)}
+#main .mx-cosmos-hero{min-height:510px;gap:clamp(24px,5vw,84px);padding:46px 1% 48px}
+#main .mx-deck-intro{flex:1 1 56%;max-width:760px}
+#main .mx-kicker{font-size:14px;letter-spacing:.6px}
+#main .mx-deck-intro h2{font-size:clamp(54px,6.8vw,92px);line-height:1.17;letter-spacing:-2px;margin:22px 0 18px}
+#main .mx-deck-intro>p{max-width:640px;font-size:18px;line-height:2.05;color:#c5dadd}
+#main .mx-command{max-width:720px;min-height:72px;padding:9px 10px 9px 14px;border-radius:19px;background:rgba(2,16,27,.86);border-color:rgba(123,221,222,.4);box-shadow:0 18px 45px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.07)}
+#main .mx-command input{height:52px;font-size:17px}
+#main .mx-command button{min-height:52px;padding-inline:23px;border-radius:13px;font-size:15px}
+#main .mx-command-hint{max-width:720px;font-size:12px}
+#main .mx-quick-launch{gap:10px;margin-top:24px}
+#main .mx-quick-launch button{min-height:43px;padding:7px 17px;border-radius:13px;background:rgba(67,154,166,.12);font-size:14px}
+#main .mx-cosmos-metrics{margin-top:34px;padding-top:22px;gap:8px}
+#main .mx-cosmos-metrics>div{min-width:112px;padding-inline:20px}
+#main .mx-cosmos-metrics b{font-size:29px}
+#main .mx-cosmos-metrics span{font-size:12px}
+#main .mx-cosmos-art{
+  flex:0 1 44%;width:100%;height:470px;min-width:310px;max-width:590px;
+  isolation:isolate;overflow:visible;border-radius:32px;
+  background:radial-gradient(ellipse at 50% 55%,rgba(42,183,190,.2),transparent 58%);
+}
+#main .mx-cosmos-art>*{display:none!important}
+#main .mx-cosmos-art:before{
+  content:"";position:absolute;inset:7% 13% 5%;z-index:0;
+  border:1px solid rgba(146,226,221,.68);
+  border-radius:48% 48% 12px 12px/34% 34% 12px 12px;
+  background:
+    linear-gradient(90deg,transparent 8%,rgba(111,223,219,.11) 8.4%,transparent 9.2%,transparent 90%,rgba(111,223,219,.11) 90.5%,transparent 91%),
+    repeating-linear-gradient(90deg,rgba(103,218,215,.12) 0 2px,transparent 2px 26px),
+    linear-gradient(180deg,rgba(23,117,135,.25),rgba(4,28,44,.94) 75%);
+  box-shadow:0 0 0 10px rgba(76,195,197,.055),0 0 0 24px rgba(76,195,197,.03),0 0 85px rgba(31,177,187,.2),inset 0 0 65px rgba(91,218,213,.12);
+  clip-path:polygon(50% 0,100% 18%,100% 100%,0 100%,0 18%);
+}
+#main .mx-cosmos-art:after{
+  content:"مِعراج";position:absolute;z-index:1;inset:22% 18% 12%;
+  display:flex;align-items:center;justify-content:center;
+  padding-top:26px;color:#f1dfb9;font-size:clamp(44px,5vw,68px);font-weight:800;
+  text-shadow:0 5px 30px rgba(69,214,211,.3);
+  background:
+    linear-gradient(180deg,transparent 0 62%,rgba(5,26,41,.0) 62%),
+    repeating-linear-gradient(0deg,transparent 0 47px,rgba(217,193,142,.36) 48px 50px,transparent 51px 70px);
+  border-bottom:2px solid rgba(223,197,143,.6);
+  filter:drop-shadow(0 18px 28px rgba(0,0,0,.25));
+}
+#main .mx-cosmos-bottom{padding-top:30px;border-top-color:rgba(137,211,213,.2)}
+#main .mx-cosmos-section{margin-bottom:20px}
+#main .mx-cosmos-section span,#main .mx-feature-heading span{font-size:11px;letter-spacing:2px}
+#main .mx-cosmos-section b{font-size:22px}
+#main .mx-cosmos-sectors{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+#main .mx-sector{
+  min-height:112px;padding:17px 18px;border-radius:19px;gap:14px;
+  background:linear-gradient(145deg,rgba(19,77,96,.72),rgba(5,27,43,.96));
+  box-shadow:inset 0 1px rgba(255,255,255,.055),0 12px 24px rgba(0,0,0,.12);
+}
+#main .mx-sector-symbol{width:52px;height:52px;flex-basis:52px;border-radius:16px;font-size:25px}
+#main .mx-sector b{font-size:17px}
+#main .mx-sector small{font-size:12px}
+#main .mx-sector i{font-size:22px}
+#main .mx-cosmos-feature{
+  margin-top:32px;padding:24px;border-radius:24px;
+  background:linear-gradient(120deg,rgba(12,53,72,.92),rgba(4,23,37,.98));
+  border-color:rgba(223,194,137,.32);
+}
+#main .mx-feature-heading{margin-bottom:18px}
+#main .mx-feature-heading b{font-size:20px}
+#main #mxDiscoveryCard{max-width:100%}
+#main #mxDiscoveryCard .card{max-width:900px;min-height:205px;gap:22px;padding:16px;border-radius:19px}
+#main #mxDiscoveryCard .cover{width:145px;min-width:145px;min-height:174px}
+#main #mxSurprise{min-height:46px;margin-top:18px;padding-inline:20px;font-size:14px}
+#main .mx-cosmos-journey{margin-top:26px;padding:22px 24px;border-radius:20px}
+#main .mx-cosmos-journey>b{font-size:19px}
+#main .mx-cosmos-journey>small{font-size:14px}
+#main .mx-cosmos-journey>a{min-height:46px;padding-inline:22px}
+#main .sec{color:#e9dfc7}
+#main .live-shelf{border-color:rgba(101,190,197,.2);background:linear-gradient(145deg,#0d2b3d,#071c2c);box-shadow:0 18px 42px rgba(0,0,0,.18)}
+#main .live-shelf h2.sec{color:#f0dfbd}
+#main .live-shelf .shelf-controls button{background:#123c50;color:#e5eeee;border-color:rgba(120,211,214,.28)}
+#main .reading-journey{border-color:rgba(101,190,197,.2);background:linear-gradient(140deg,#0c2c3e,#071a2a)}
+#main .reading-journey .sec{color:#f0dfbd}
+@media(max-width:1050px){
+  #main .mx-cosmos-hero{min-height:440px;gap:20px}
+  #main .mx-cosmos-art{height:390px;min-width:260px}
+  #main .mx-cosmos-metrics>div{min-width:90px;padding-inline:12px}
+  #main .mx-cosmos-sectors{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:680px){
+  main.wrap{width:100%;padding-inline:10px}
+  #main .mx-deck{margin:0 0 34px;padding:17px 14px;border-radius:22px}
+  #main .mx-deck-head{align-items:flex-start;gap:12px}
+  #main .mx-brandline strong{font-size:17px}
+  #main .mx-live-state{font-size:11px;padding:8px 11px}
+  #main .mx-cosmos-hero{min-height:0;display:flex;flex-direction:column-reverse;gap:8px;padding:20px 0 24px}
+  #main .mx-cosmos-art{width:100%;height:270px;min-width:0;max-width:400px;flex:none}
+  #main .mx-cosmos-art:before{inset:5% 19% 3%}
+  #main .mx-cosmos-art:after{inset:22% 24% 12%;font-size:43px}
+  #main .mx-deck-intro{width:100%;max-width:none}
+  #main .mx-deck-intro h2{font-size:clamp(43px,12vw,58px);margin:12px 0}
+  #main .mx-deck-intro>p{font-size:15px;line-height:1.9}
+  #main .mx-command{min-height:60px;gap:4px;padding:5px}
+  #main .mx-command input{height:46px;font-size:14px}
+  #main .mx-command button{min-height:46px;padding-inline:10px;font-size:12px}
+  #main .mx-quick-launch{gap:6px;margin-top:16px}
+  #main .mx-quick-launch button{min-height:40px;padding-inline:11px;font-size:12px}
+  #main .mx-cosmos-metrics{justify-content:space-between;gap:12px 0;margin-top:20px;padding-top:16px}
+  #main .mx-cosmos-metrics>div{min-width:44%;padding:0 5px}
+  #main .mx-cosmos-metrics b{font-size:22px}
+  #main .mx-cosmos-metrics span{font-size:11px}
+  #main .mx-cosmos-bottom{padding-top:22px}
+  #main .mx-cosmos-section b{font-size:17px}
+  #main .mx-cosmos-sectors{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  #main .mx-sector{min-height:82px;padding:10px;gap:8px;border-radius:14px}
+  #main .mx-sector-symbol{width:38px;height:38px;flex-basis:38px;border-radius:11px;font-size:18px}
+  #main .mx-sector b{font-size:13px}
+  #main .mx-sector small{font-size:10px}
+  #main .mx-cosmos-feature{margin-top:22px;padding:14px;border-radius:17px}
+  #main .mx-feature-heading b{font-size:16px}
+  #main #mxDiscoveryCard .card{gap:10px;padding:9px}
+  #main #mxDiscoveryCard .cover{width:100px;min-width:100px;min-height:135px}
+  #main #mxDiscoveryCard .cinfo{padding:5px}
+  #main .mx-cosmos-journey{gap:10px;padding:15px;margin-top:18px}
+  #main .mx-cosmos-journey>b{font-size:15px}
+  #main .mx-cosmos-journey>small{font-size:12px}
+  #main .mx-cosmos-journey>a{min-height:42px}
+}
+@media(prefers-reduced-motion:reduce){
+  #main .mx-sector,#main .mx-command button{transition:none}
+}
