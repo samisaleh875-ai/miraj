@@ -1412,12 +1412,13 @@ html body .foot{background:#050e17!important;border-top:1px solid rgba(226,197,1
 }
 
 
-/* MIRAJ INTELLIGENCE DECK — immersive interactive dashboard */
-html body .mx-deck{--mx-ink:#edf1ef;--mx-soft:#9fb4bd;--mx-gold:#e4c48a;--mx-cyan:#5bd5d4;position:relative;isolation:isolate;overflow:hidden;margin:28px 0 44px;padding:clamp(20px,3.1vw,38px);border:1px solid rgba(133,194,199,.25);border-radius:28px;background:radial-gradient(ellipse at 50% 40%,rgba(15,105,119,.2),transparent 39%),linear-gradient(135deg,#071421 0%,#0b1d2d 47%,#07121f 100%);color:var(--mx-ink);box-shadow:0 34px 100px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.075)}
-html body .mx-deck-grid{position:absolute;inset:0;z-index:-2;opacity:.18;pointer-events:none;background-image:linear-gradient(rgba(128,181,190,.11) 1px,transparent 1px),linear-gradient(90deg,rgba(128,181,190,.11) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(180deg,#000,transparent 92%)}
-html body .mx-deck-glow{position:absolute;z-index:-1;pointer-events:none;width:560px;height:560px;border-radius:50%;top:10%;left:26%;background:radial-gradient(circle,rgba(25,135,148,.16),rgba(25,135,148,.04) 42%,transparent 70%);filter:blur(12px);animation:mxGlow 10s ease-in-out infinite alternate}
-@keyframes mxGlow{from{transform:translate(-8%,-2%) scale(.9);opacity:.65}to{transform:translate(9%,7%) scale(1.12);opacity:1}}
-html body .mx-deck-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:22px;border-bottom:1px solid rgba(162,197,201,.17)}
+/* MIRAJ COSMOS — full-bleed cinematic knowledge environment; no boxed central panel */
+html body .mx-cosmos{--mx-ink:#f1f5f4;--mx-soft:#a8c0c7;--mx-gold:#e8c995;--mx-cyan:#73dedc;position:relative;isolation:isolate;overflow:hidden;margin:18px 0 44px;padding:clamp(18px,3.4vw,42px) clamp(18px,4vw,54px) 28px;border:0;border-radius:0;background:radial-gradient(ellipse at 22% 42%,rgba(16,125,150,.2),transparent 38%),radial-gradient(ellipse at 82% 4%,rgba(75,56,125,.2),transparent 35%),linear-gradient(115deg,#050d1b 0%,#071a2a 48%,#081426 100%);color:var(--mx-ink);box-shadow:none;min-height:600px}
+html body .mx-cosmos:before{content:"";position:absolute;inset:0;z-index:-3;pointer-events:none;background-image:radial-gradient(1px 1px at 8% 18%,#fff9 98%,transparent),radial-gradient(1px 1px at 24% 72%,#8fe8edaa 98%,transparent),radial-gradient(2px 2px at 71% 22%,#fff8 98%,transparent),radial-gradient(1px 1px at 84% 64%,#b7dfffaa 98%,transparent),radial-gradient(1px 1px at 48% 12%,#fff9 98%,transparent),radial-gradient(2px 2px at 91% 38%,#e8c99599 98%,transparent);background-size:370px 290px,420px 360px,510px 420px,330px 310px,460px 370px,580px 480px;opacity:.8}
+html body .mx-cosmos-stars{position:absolute;inset:0;z-index:-2;pointer-events:none;opacity:.35;background-image:linear-gradient(115deg,transparent 0 49.8%,rgba(95,180,200,.09) 50%,transparent 50.2%);background-size:100% 100%}
+html body .mx-cosmos-nebula{position:absolute;z-index:-1;pointer-events:none;width:48vw;height:48vw;min-width:360px;min-height:360px;top:4%;left:4%;border-radius:50%;background:radial-gradient(circle,rgba(30,166,177,.18),rgba(35,102,151,.07) 36%,transparent 69%);filter:blur(20px);animation:mxNebula 18s ease-in-out infinite alternate}
+@keyframes mxNebula{to{transform:translate(8%,6%) scale(1.12);opacity:.7}}
+html body .mx-deck-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 0 20px;border-bottom:1px solid rgba(162,197,201,.17)}
 html body .mx-brandline{display:flex;align-items:center;gap:12px}
 html body .mx-emblem{display:grid;place-items:center;width:43px;height:43px;border:1px solid rgba(228,196,138,.55);border-radius:14px;background:linear-gradient(145deg,#1a3a4a,#0b1b2a);color:#f0d6a4;font-size:25px;font-weight:900;box-shadow:0 0 28px rgba(75,190,190,.12),inset 0 1px rgba(255,255,255,.12)}
 html body .mx-brandline>div{display:grid;gap:3px}
@@ -1428,70 +1429,78 @@ html body .mx-live-state{display:flex;align-items:center;gap:9px;color:#a9bec4;f
 html body .mx-live-state b{font:700 12px ui-monospace,monospace;color:#e4c48a;padding:8px 10px;border:1px solid rgba(228,196,138,.22);border-radius:9px;background:#091722}
 html body .mx-live-dot{width:7px;height:7px;border-radius:50%;background:#62d4b2;box-shadow:0 0 0 5px rgba(98,212,178,.1),0 0 16px #62d4b2;animation:mxPulse 2s infinite}
 @keyframes mxPulse{50%{box-shadow:0 0 0 9px rgba(98,212,178,0),0 0 22px #62d4b2}}
-html body .mx-deck-main{display:block;padding:clamp(28px,4vw,48px) 0 30px;min-height:0}
-html body .mx-deck-intro{position:relative;z-index:2;max-width:940px;margin-inline:auto}
-html body .mx-deck-intro h2{font-size:clamp(44px,6vw,72px)!important}
-html body .mx-command{width:100%;max-width:760px}
-html body .mx-command-hint{max-width:760px}
-html body .mx-deck-intro{position:relative;z-index:2}
-html body .mx-kicker{display:inline-flex;align-items:center;gap:9px;color:#82c9c9;font-size:12px;font-weight:800}
-html body .mx-kicker:before{content:"";width:25px;height:1px;background:#d6b77e;box-shadow:0 0 12px #d6b77e}
-html body .mx-deck-intro h2{margin:16px 0 12px!important;font-size:clamp(42px,6.1vw,76px)!important;line-height:1.05!important;letter-spacing:-2px;color:#f3eee5!important;font-weight:850}
-html body .mx-deck-intro h2 em{font-style:normal;color:#e4c48a;text-shadow:0 0 32px rgba(228,196,138,.17)}
-html body .mx-deck-intro>p{max-width:480px;margin:0 0 23px!important;color:#aebfc5!important;line-height:2!important;font-size:14px!important}
-html body .mx-command{display:flex;align-items:center;gap:10px;max-width:590px;min-height:62px;padding:7px 8px 7px 16px;border:1px solid rgba(119,188,193,.35);border-radius:15px;background:rgba(2,11,19,.8);box-shadow:0 14px 36px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.045);transition:border-color .2s,box-shadow .2s}
-html body .mx-command:focus-within{border-color:#70c9c9;box-shadow:0 0 0 4px rgba(91,213,212,.1),0 16px 40px #0005}
+html body .mx-cosmos-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(340px,.95fr);gap:clamp(22px,5vw,72px);align-items:center;min-height:510px;padding:34px 0 26px}
+html body .mx-deck-intro{position:relative;z-index:2;max-width:680px}
+html body .mx-kicker{display:inline-flex;align-items:center;gap:10px;color:#8ed8d8;font-size:12px;font-weight:800;letter-spacing:.2px}
+html body .mx-kicker:before{content:"";width:28px;height:1px;background:#e2c28b;box-shadow:0 0 14px #d6b77e}
+html body .mx-deck-intro h2{margin:19px 0 15px!important;font-size:clamp(48px,6.8vw,88px)!important;line-height:1.08!important;letter-spacing:-2px;color:#f5f2eb!important;font-weight:900}
+html body .mx-deck-intro h2 em{font-style:normal;color:#e8c995;text-shadow:0 0 38px rgba(228,196,138,.24)}
+html body .mx-deck-intro>p{max-width:570px;margin:0 0 26px!important;color:#b2c5cb!important;line-height:2.05!important;font-size:15px!important}
+html body .mx-command{display:flex;align-items:center;gap:10px;width:100%;max-width:650px;min-height:66px;padding:8px 9px 8px 17px;border:1px solid rgba(119,188,193,.4);border-radius:15px;background:rgba(2,11,19,.76);box-shadow:0 18px 55px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.06);transition:border-color .2s,box-shadow .2s;backdrop-filter:blur(16px)}
+html body .mx-command:focus-within{border-color:#70c9c9;box-shadow:0 0 0 4px rgba(91,213,212,.12),0 18px 55px #0006}
 html body .mx-command-icon{font-size:30px;color:#d9bd87;line-height:1}
 html body .mx-command input{min-width:0;flex:1;border:0!important;outline:0!important;background:transparent!important;color:#f2eee7!important;box-shadow:none!important;font-size:14px!important}
-html body .mx-command input::placeholder{color:#718b95}
-html body .mx-command button{display:flex;align-items:center;gap:9px;min-height:46px;padding:0 18px;border:0;border-radius:10px;background:linear-gradient(135deg,#f0dfb9,#c9a46e);color:#142432;font-weight:850;cursor:pointer}
+html body .mx-command input::placeholder{color:#819ba5}
+html body .mx-command button{display:flex;align-items:center;gap:9px;min-height:48px;padding:0 18px;border:0;border-radius:10px;background:linear-gradient(135deg,#f4e4c3,#caa56d);color:#142432;font-weight:850;cursor:pointer;white-space:nowrap}
 html body .mx-command button b{font-size:17px}
-html body .mx-command-hint{display:flex;justify-content:space-between;max-width:590px;padding:8px 3px 0;color:#718b95;font-size:10px}
+html body .mx-command-hint{display:flex;justify-content:space-between;max-width:650px;padding:9px 3px 0;color:#78949e;font-size:10px}
 html body .mx-quick-launch{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-html body .mx-quick-launch button{padding:9px 13px;border:1px solid rgba(140,185,190,.2);border-radius:999px;background:rgba(89,154,164,.07);color:#c4d3d4;font-size:11px;cursor:pointer;transition:.2s}
-html body .mx-quick-launch button:hover{border-color:#d7b77e;color:#f0d8ad;background:rgba(215,183,126,.1);transform:translateY(-2px)}
-html body .mx-deck-foot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid rgba(149,191,195,.16);background:linear-gradient(90deg,transparent,rgba(59,138,151,.08),transparent)}
-html body .mx-metric{display:grid;gap:6px;padding:17px 18px;border-inline-start:1px solid rgba(149,191,195,.13)}
-html body .mx-metric:first-child{border-inline-start:0}
-html body .mx-metric>span{color:#8ca9b1;font-size:11px}
-html body .mx-metric>b{color:#f0d6a3;font-size:clamp(21px,2.5vw,29px);font-weight:850;letter-spacing:.3px}
-html body .mx-metric>small{color:#698792;font-size:10px}
-html body .mx-metric-state>b{font-size:17px;color:#77d4bf}
-html body .mx-deck-lower{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(270px,.85fr);gap:18px;padding-top:26px}
-html body .mx-explorer,html body .mx-discovery{min-width:0;padding:21px;border:1px solid rgba(133,194,199,.17);border-radius:19px;background:linear-gradient(145deg,rgba(17,43,58,.86),rgba(6,20,32,.9));box-shadow:inset 0 1px rgba(255,255,255,.04)}
-html body .mx-section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}
-html body .mx-section-head>div>span{color:#75b8bd;font:700 9px ui-monospace,monospace;letter-spacing:1.2px}
-html body .mx-section-head h3{margin:5px 0 0!important;color:#f1e5cf!important;font-size:20px!important}
-html body .mx-section-mark{color:#718c97;font:700 9px ui-monospace,monospace;letter-spacing:1px}
-html body .mx-sector-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-html body .mx-sector{display:flex;align-items:center;gap:11px;min-width:0;padding:13px 12px;border:1px solid rgba(139,185,190,.14);border-radius:12px;background:rgba(5,18,29,.56);text-align:right;cursor:pointer;transition:.22s}
-html body .mx-sector:hover{transform:translateY(-3px);border-color:rgba(228,196,138,.48);background:rgba(25,66,78,.6);box-shadow:0 12px 22px #0003}
+html body .mx-quick-launch button{padding:9px 14px;border:1px solid rgba(140,185,190,.25);border-radius:999px;background:rgba(89,154,164,.08);color:#d0e0e0;font-size:11px;cursor:pointer;transition:.2s}
+html body .mx-quick-launch button:hover{border-color:#d7b77e;color:#f0d8ad;background:rgba(215,183,126,.12);transform:translateY(-2px)}
+html body .mx-cosmos-metrics{display:flex;align-items:center;gap:clamp(12px,2vw,24px);flex-wrap:wrap;margin-top:36px;padding-top:19px;border-top:1px solid rgba(149,191,195,.17)}
+html body .mx-cosmos-metrics>div{display:grid;gap:4px}
+html body .mx-cosmos-metrics b{color:#f0d6a3;font-size:clamp(20px,2.3vw,29px);font-weight:850}
+html body .mx-cosmos-metrics span{color:#8faab2;font-size:10px}
+html body .mx-cosmos-metrics>i{width:1px;height:31px;background:rgba(149,191,195,.2)}
+html body .mx-cosmos-art{position:relative;min-height:430px;display:grid;place-items:center;isolation:isolate}
+html body .mx-cosmos-halo{position:absolute;width:min(34vw,410px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(43,191,194,.22),rgba(21,92,142,.12) 38%,transparent 70%);filter:blur(10px);animation:mxHalo 8s ease-in-out infinite alternate}
+@keyframes mxHalo{to{transform:scale(1.13);opacity:.68}}
+html body .mx-cosmos-orbit{position:absolute;left:50%;top:50%;border:1px solid rgba(120,218,221,.25);border-radius:50%;transform:translate(-50%,-50%) rotate(-22deg);box-shadow:0 0 24px rgba(69,196,204,.07),inset 0 0 24px rgba(69,196,204,.04)}
+html body .mx-orbit-a{width:min(37vw,450px);height:min(26vw,310px);animation:mxOrbit 32s linear infinite}
+html body .mx-orbit-b{width:min(30vw,360px);height:min(40vw,470px);transform:translate(-50%,-50%) rotate(48deg);border-color:rgba(228,196,138,.24);animation:mxOrbit 42s linear infinite reverse}
+html body .mx-orbit-c{width:min(24vw,290px);height:min(24vw,290px);border-style:dashed;border-color:rgba(119,188,193,.28);animation:mxOrbit 55s linear infinite}
+@keyframes mxOrbit{to{rotate:360deg}}
+html body .mx-cosmos-sun{position:absolute;width:112px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 36% 31%,#e8e4d1 0 2%,#6ed7d6 4%,#177d9b 28%,#0b2848 62%,#081526 74%);box-shadow:0 0 25px #54c7d8aa,0 0 90px #1a8cbd66,0 0 160px #176f9d44,inset -18px -15px 35px #020a1b}
+html body .mx-cosmos-wordmark{position:absolute;display:grid;justify-items:center;gap:6px;z-index:2;text-shadow:0 2px 16px #001}
+html body .mx-cosmos-wordmark span{display:grid;place-items:center;width:46px;height:46px;border:1px solid rgba(231,205,151,.7);border-radius:15px;background:rgba(5,20,34,.72);color:#f2d9a8;font-size:25px;font-weight:900;box-shadow:0 0 25px #53c7d555}
+html body .mx-cosmos-wordmark b{font:800 17px ui-monospace,monospace;letter-spacing:5px;color:#f0e3c7}
+html body .mx-cosmos-wordmark small{font:8px ui-monospace,monospace;letter-spacing:1.5px;color:#8ec9cc}
+html body .mx-constellation{position:absolute;width:min(100%,520px);height:auto;inset:auto;opacity:.8;z-index:1;overflow:visible}
+html body .mx-cosmos-tag{position:absolute;z-index:3;padding:8px 11px;border:1px solid rgba(131,207,211,.2);border-radius:7px;background:rgba(5,19,32,.72);backdrop-filter:blur(10px);color:#b9d7d8;font:9px ui-monospace,monospace;letter-spacing:1px}
+html body .mx-tag-one{top:14%;right:4%}html body .mx-tag-two{bottom:17%;right:1%}html body .mx-tag-three{bottom:9%;left:5%}
+html body .mx-cosmos-bottom{padding-top:22px;border-top:1px solid rgba(149,191,195,.17)}
+html body .mx-cosmos-section{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:15px}
+html body .mx-cosmos-section span,.mx-feature-heading span{color:#83c6ca;font:700 10px ui-monospace,monospace;letter-spacing:1.2px}
+html body .mx-cosmos-section b{color:#e9e4d8;font-size:16px}
+html body .mx-cosmos-sectors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+html body .mx-sector{display:flex;align-items:center;gap:11px;min-width:0;padding:13px 12px;border:1px solid rgba(139,185,190,.16);border-radius:11px;background:rgba(5,18,29,.4);text-align:right;cursor:pointer;transition:.22s}
+html body .mx-sector:hover{transform:translateY(-3px);border-color:rgba(228,196,138,.5);background:rgba(25,66,78,.55);box-shadow:0 12px 22px #0003}
 html body .mx-sector-symbol{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;border-radius:10px;background:rgba(91,213,212,.09);color:#9ad5d1;font-size:19px}
 html body .mx-sector>span:nth-child(2){display:grid;gap:3px;min-width:0}
 html body .mx-sector b{color:#e7e4d9;font-size:12px}
-html body .mx-sector small{color:#77939b;font-size:9px}
+html body .mx-sector small{color:#88a5ad;font-size:9px}
 html body .mx-sector>i{margin-inline-start:auto;color:#d9bd87;font-style:normal}
-html body .mx-signal{color:#e5c58c;font-size:22px}
-html body .mx-discovery #mxDiscoveryCard .card{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:12px;padding:10px;border:1px solid rgba(228,196,138,.18);border-radius:13px;background:rgba(3,14,24,.58);box-shadow:none}
-html body .mx-discovery #mxDiscoveryCard .cover{grid-column:2;grid-row:1/5;width:96px;max-height:138px;object-fit:cover;border-radius:7px}
-html body .mx-discovery #mxDiscoveryCard .cinfo{grid-column:1;grid-row:1/5;min-width:0;padding:4px;background:transparent}
-html body .mx-discovery #mxDiscoveryCard .cinfo h3{color:#f0e5d2;font-size:13px}
-html body .mx-discovery #mxDiscoveryCard .cinfo p,html body .mx-discovery #mxDiscoveryCard .cinfo .a{color:#9db3ba;font-size:10px}
-html body .mx-discovery-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:13px}
-html body .mx-discovery-actions button{padding:10px 12px;border:1px solid rgba(228,196,138,.3);border-radius:10px;background:rgba(228,196,138,.08);color:#e9d5ae;font-size:11px;cursor:pointer}
-html body .mx-discovery-actions button:hover{background:rgba(228,196,138,.16)}
-html body .mx-discovery-actions a{color:#83c8c8;font-size:10px;text-decoration:none}
-html body .mx-deck-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:18px;padding:16px 19px;border:1px solid rgba(228,196,138,.19);border-radius:15px;background:linear-gradient(100deg,rgba(228,196,138,.07),rgba(37,125,139,.1))}
-html body .mx-bottom-copy{display:grid;gap:4px}
-html body .mx-bottom-kicker{color:#77bdc0;font:700 9px ui-monospace,monospace;letter-spacing:1.3px}
-html body .mx-bottom-copy>b{color:#f0dfbd;font-size:14px}
-html body .mx-bottom-copy>small{color:#91aab2;font-size:10px}
-html body .mx-resume{padding:11px 15px;border-radius:10px;background:linear-gradient(135deg,#f0dfb9,#c9a46e);color:#142432!important;font-size:11px;font-weight:850;text-decoration:none;white-space:nowrap}
+html body .mx-cosmos-feature{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;margin-top:18px;padding:14px 0;border-block:1px solid rgba(149,191,195,.13)}
+html body .mx-feature-heading{display:grid;gap:5px;min-width:130px}
+html body .mx-feature-heading b{color:#eee1c7;font-size:14px}
+html body .mx-cosmos-feature #mxDiscoveryCard{min-width:0}
+html body .mx-cosmos-feature #mxDiscoveryCard .card{display:grid;grid-template-columns:minmax(0,1fr) 58px;gap:10px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+html body .mx-cosmos-feature #mxDiscoveryCard .cover{grid-column:2;grid-row:1/5;width:58px;height:78px;object-fit:cover;border-radius:5px}
+html body .mx-cosmos-feature #mxDiscoveryCard .cinfo{grid-column:1;grid-row:1/5;min-width:0;padding:2px;background:transparent}
+html body .mx-cosmos-feature #mxDiscoveryCard .cinfo h3{color:#f0e5d2;font-size:12px}
+html body .mx-cosmos-feature #mxDiscoveryCard .cinfo p,html body .mx-cosmos-feature #mxDiscoveryCard .cinfo .a{color:#9db3ba;font-size:10px}
+html body .mx-cosmos-feature #mxDiscoveryCard .crow{display:none}
+html body .mx-cosmos-feature>button{padding:10px 13px;border:1px solid rgba(228,196,138,.3);border-radius:9px;background:rgba(228,196,138,.08);color:#e9d5ae;font-size:10px;cursor:pointer;white-space:nowrap}
+html body .mx-cosmos-journey{display:flex;align-items:center;gap:15px;flex-wrap:wrap;padding:17px 0 0}
+html body .mx-cosmos-journey>span{color:#78bfc3;font:700 9px ui-monospace,monospace;letter-spacing:1.2px}
+html body .mx-cosmos-journey>b{color:#f0dfbd;font-size:13px}
+html body .mx-cosmos-journey>small{color:#91aab2;font-size:10px}
+html body .mx-cosmos-journey>a{margin-inline-start:auto;padding:9px 14px;border-radius:9px;background:linear-gradient(135deg,#f0dfb9,#c9a46e);color:#142432!important;font-size:10px;font-weight:850;text-decoration:none;white-space:nowrap}
 html body .mx-result{margin-top:15px;padding:17px;border:1px solid rgba(91,213,212,.25);border-radius:14px;background:rgba(4,18,28,.72)}
 html body .mx-empty{color:#aebfc5;font-size:12px}
-@media(max-width:850px){html body .mx-deck-main{grid-template-columns:1fr;gap:12px}html body .mx-deck-intro{max-width:680px}html body .mx-deck-lower{grid-template-columns:1fr}}
-@media(max-width:560px){html body .mx-deck{margin:16px -3px 30px;padding:17px 13px;border-radius:19px}html body .mx-deck-head{align-items:flex-start;flex-direction:column}html body .mx-live-state{width:100%;justify-content:space-between}html body .mx-deck-main{padding:26px 0 20px;min-height:0}html body .mx-deck-intro h2{font-size:48px!important}html body .mx-deck-intro>p{font-size:12px!important}html body .mx-command{min-height:56px;padding:6px 7px 6px 10px}html body .mx-command button{padding:0 12px;min-height:42px}html body .mx-command-hint{font-size:9px}html body .mx-quick-launch{gap:6px}html body .mx-quick-launch button{padding:8px 10px;font-size:10px}html body .mx-deck-foot{grid-template-columns:repeat(2,minmax(0,1fr))}html body .mx-metric{padding:13px 10px}html body .mx-metric:nth-child(3){border-inline-start:0;border-top:1px solid rgba(149,191,195,.13)}html body .mx-metric:nth-child(4){border-top:1px solid rgba(149,191,195,.13)}html body .mx-deck-lower{padding-top:18px}html body .mx-explorer,html body .mx-discovery{padding:14px}html body .mx-sector-grid{gap:7px}html body .mx-sector{padding:10px 8px;gap:8px}html body .mx-sector-symbol{width:29px;height:29px;flex-basis:29px}html body .mx-sector b{font-size:11px}html body .mx-deck-bottom{align-items:flex-start;flex-direction:column}html body .mx-resume{align-self:stretch;text-align:center}}
-@media(prefers-reduced-motion:reduce){html body .mx-deck-glow,html body .mx-live-dot,html body .mx-sector,html body .mx-quick-launch button{transition:none!important}}
+@media(max-width:900px){html body .mx-cosmos-hero{grid-template-columns:1fr;gap:0;padding-top:26px}html body .mx-deck-intro{max-width:760px}html body .mx-cosmos-art{min-height:350px;grid-row:1}html body .mx-cosmos-art .mx-orbit-a{width:min(70vw,400px);height:250px}html body .mx-cosmos-art .mx-orbit-b{width:270px;height:340px}html body .mx-cosmos-art .mx-orbit-c{width:220px;height:220px}html body .mx-cosmos-sectors{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){html body .mx-cosmos{margin:12px -8px 30px;padding:15px 15px 22px;min-height:0}html body .mx-deck-head{align-items:flex-start;flex-direction:column}html body .mx-live-state{width:100%;justify-content:space-between}html body .mx-cosmos-hero{padding:14px 0 20px;min-height:0}html body .mx-cosmos-art{min-height:260px;grid-row:1}html body .mx-cosmos-sun{width:78px}html body .mx-cosmos-wordmark span{width:38px;height:38px;font-size:20px}html body .mx-cosmos-wordmark b{font-size:14px}html body .mx-cosmos-wordmark small{font-size:6px}html body .mx-cosmos-tag{font-size:7px;padding:6px 8px}html body .mx-orbit-a{width:78vw!important;height:180px!important}html body .mx-orbit-b{width:190px!important;height:250px!important}html body .mx-orbit-c{width:175px!important;height:175px!important}html body .mx-deck-intro h2{font-size:48px!important;letter-spacing:-1px}html body .mx-deck-intro>p{font-size:12px!important}html body .mx-command{min-height:57px;padding:6px 7px 6px 10px}html body .mx-command button{padding:0 10px;min-height:43px;font-size:10px}html body .mx-command input{font-size:12px!important}html body .mx-command-hint{font-size:9px}html body .mx-quick-launch{gap:6px}html body .mx-quick-launch button{padding:8px 10px;font-size:10px}html body .mx-cosmos-metrics{gap:10px 13px;margin-top:25px}html body .mx-cosmos-metrics>i{height:24px}html body .mx-cosmos-metrics b{font-size:19px}html body .mx-cosmos-metrics span{font-size:9px}html body .mx-cosmos-section{align-items:flex-start;flex-direction:column}html body .mx-sector{padding:10px 8px;gap:8px}html body .mx-sector-symbol{width:29px;height:29px;flex-basis:29px}html body .mx-sector b{font-size:11px}html body .mx-cosmos-feature{grid-template-columns:1fr auto;gap:10px}html body .mx-feature-heading{grid-column:1/-1}html body .mx-cosmos-feature #mxDiscoveryCard{grid-column:1}html body .mx-cosmos-feature>button{grid-column:2;grid-row:2}html body .mx-cosmos-journey{gap:8px}html body .mx-cosmos-journey>small{flex-basis:100%}html body .mx-cosmos-journey>a{margin-inline-start:0;flex:1;text-align:center}}
+@media(prefers-reduced-motion:reduce){html body .mx-cosmos-nebula,html body .mx-live-dot,html body .mx-cosmos-halo,html body .mx-cosmos-orbit{animation:none!important}html body .mx-sector,html body .mx-quick-launch button{transition:none!important}}
 
 /* MIRAJ BOOT — matches the intelligence deck while the catalogue initializes. */
 html body .miraj-boot{min-height:340px;margin:28px 0 44px;padding:36px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;border:1px solid rgba(133,194,199,.25);border-radius:26px;background:radial-gradient(ellipse at 50% 45%,rgba(15,105,119,.24),transparent 42%),linear-gradient(135deg,#071421,#0b1d2d 52%,#07121f);color:#c8d8d8;box-shadow:0 28px 80px rgba(0,0,0,.3);font-size:14px;letter-spacing:.2px}
