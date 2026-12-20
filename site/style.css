@@ -976,3 +976,74 @@ main.wrap>p.mut,.d .mut{color:#aeb8c0;line-height:2}
   main .hero h1{max-width:22ch}
   main .hero>p:not(.statsnote):not(.note){max-width:52em}
 }
+
+
+/* =========================================================
+   MIRAJ LIVE DISCOVERY — interactive knowledge environment
+   ========================================================= */
+.miraj-live{
+  position:relative;isolation:isolate;overflow:hidden;margin:42px 0 58px;padding:clamp(22px,3.2vw,42px);
+  border:1px solid rgba(218,190,136,.25);border-radius:28px;
+  background:radial-gradient(ellipse at 12% 18%,rgba(38,112,124,.23),transparent 42%),
+    radial-gradient(ellipse at 90% 88%,rgba(174,127,62,.15),transparent 38%),
+    linear-gradient(135deg,rgba(15,31,45,.98),rgba(7,17,28,.99) 65%,rgba(19,34,46,.98));
+  box-shadow:0 28px 80px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.06)
+}
+.miraj-live:before,.miraj-live:after{content:"";position:absolute;z-index:-1;pointer-events:none;border:1px solid rgba(220,190,132,.11);border-radius:50%;width:430px;height:430px;right:-210px;top:-260px;box-shadow:0 0 0 28px rgba(220,190,132,.025),0 0 0 58px rgba(220,190,132,.018)}
+.miraj-live:after{width:270px;height:270px;right:auto;left:-170px;top:auto;bottom:-190px}
+.ml-orbit{position:absolute;z-index:-1;right:42%;top:8%;width:260px;height:260px;pointer-events:none;opacity:.55}
+.ml-orbit i{position:absolute;inset:0;border:1px solid rgba(107,194,190,.15);border-radius:50%;animation:mlOrbit 24s linear infinite}
+.ml-orbit i:nth-child(2){inset:22px;animation-duration:31s;animation-direction:reverse}
+.ml-orbit i:nth-child(3){inset:48px;animation-duration:39s}
+.ml-orbit i:after{content:"";position:absolute;width:5px;height:5px;top:16%;left:12%;border-radius:50%;background:#d9bd86;box-shadow:0 0 16px #d9bd86}
+@keyframes mlOrbit{to{transform:rotate(360deg)}}
+.ml-head,.ml-feature-top,.ml-foot{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.ml-kicker{display:flex;align-items:center;gap:10px;color:#e8d3a7;font-size:.88rem;font-weight:700;letter-spacing:.03em}
+.ml-kicker i{width:8px;height:8px;border-radius:50%;background:#68d6c5;box-shadow:0 0 0 5px rgba(104,214,197,.12),0 0 18px #68d6c5}
+.ml-live{color:#9db0b9;font-size:.76rem}
+.ml-main{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(260px,.78fr);align-items:center;gap:clamp(24px,5vw,66px);margin-top:34px}
+.ml-copy h2{margin:0 0 13px;color:#f4ead7;font-family:Georgia,"Noto Naskh Arabic",serif;font-size:clamp(1.8rem,3.5vw,3rem);line-height:1.45}
+.ml-copy h2 em{display:block;color:#d9bd86;font-style:normal}
+.ml-copy>p{max-width:590px;color:#b8c5ca;line-height:2;font-size:1rem;margin:0 0 22px}
+.ml-guide{display:flex;gap:8px;padding:7px;border:1px solid rgba(218,190,136,.24);border-radius:15px;background:rgba(2,10,18,.48);max-width:650px;box-shadow:inset 0 1px 10px rgba(0,0,0,.18)}
+.ml-guide input{flex:1;min-width:0;border:0!important;outline:0!important;background:transparent!important;color:#f6f0e5!important;padding:12px 13px!important;box-shadow:none!important}
+.ml-guide input::placeholder{color:#82949d}
+.ml-guide button{flex:0 0 auto;border:0;border-radius:10px;padding:0 19px;background:linear-gradient(135deg,#d8bd88,#a9814b);color:#14212a;font-weight:800;cursor:pointer;transition:transform .2s,filter .2s}
+.ml-guide button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.ml-guide button span{font-size:1.2rem;margin-inline-start:7px}
+.ml-topics{display:flex;flex-wrap:wrap;gap:9px;margin-top:17px}
+.ml-topics button{border:1px solid rgba(151,190,190,.2);border-radius:999px;padding:8px 14px;background:rgba(87,148,153,.09);color:#cbd8d7;font:inherit;font-size:.82rem;cursor:pointer;transition:all .2s}
+.ml-topics button:hover{background:rgba(87,174,174,.2);border-color:rgba(115,207,198,.55);color:#fff;transform:translateY(-2px)}
+.ml-feature{position:relative;min-width:0;padding:17px;border:1px solid rgba(218,190,136,.2);border-radius:19px;background:linear-gradient(145deg,rgba(28,48,61,.86),rgba(9,20,31,.92));box-shadow:0 20px 45px rgba(0,0,0,.28);backdrop-filter:blur(12px)}
+.ml-feature-top{padding:0 2px 13px;color:#e8d3a7;font-size:.82rem;font-weight:700}
+.ml-pulse{color:#7ed9c8;font-size:.72rem}
+.ml-pulse:first-letter{font-size:.65rem}
+.ml-feature-book .card{display:grid;grid-template-columns:104px minmax(0,1fr);min-height:142px;overflow:hidden;border-radius:12px;background:rgba(5,14,23,.35);box-shadow:none}
+.ml-feature-book .cover{height:142px;min-height:142px;border-radius:9px;overflow:hidden}
+.ml-feature-book .cinfo{padding:10px}
+.ml-feature-book .cinfo h3,.ml-feature-book .cinfo .ct{font-size:.92rem;line-height:1.55}
+.ml-feature-book .cinfo p,.ml-feature-book .tags{font-size:.72rem}
+.ml-next{width:100%;display:flex;align-items:center;justify-content:space-between;margin-top:13px;padding:10px 12px;border:1px solid rgba(218,190,136,.18);border-radius:10px;background:rgba(218,190,136,.07);color:#e6d4ad;font:inherit;font-size:.82rem;cursor:pointer;transition:background .2s,border-color .2s}
+.ml-next:hover{background:rgba(218,190,136,.14);border-color:rgba(218,190,136,.4)}
+.ml-next span{font-size:1.2rem}
+.ml-foot{margin-top:28px;padding-top:17px;border-top:1px solid rgba(218,190,136,.12);color:#93a5ad;font-size:.78rem}
+.ml-foot a{color:#e0c58e;text-decoration:none;white-space:nowrap}
+.ml-foot a:hover{color:#fff}
+.ml-foot b{margin-inline-start:6px}
+@media(max-width:760px){
+ .miraj-live{margin:30px 0 42px;padding:23px 17px;border-radius:21px}
+ .ml-main{grid-template-columns:1fr;gap:24px;margin-top:25px}
+ .ml-copy h2{font-size:2rem}
+ .ml-orbit{right:50%;top:0;transform:scale(.8)}
+ .ml-feature{max-width:520px;width:100%;margin-inline:auto}
+ .ml-foot{align-items:flex-start;flex-direction:column;gap:9px}
+}
+@media(max-width:390px){
+ .ml-guide{gap:4px;padding:5px}
+ .ml-guide input{font-size:.82rem;padding:10px 7px!important}
+ .ml-guide button{padding:0 11px;font-size:.82rem}
+ .ml-feature{padding:12px}
+ .ml-feature-book .card{grid-template-columns:88px minmax(0,1fr)}
+ .ml-feature-book .cover{height:132px;min-height:132px}
+}
+@media(prefers-reduced-motion:reduce){.ml-orbit i{animation:none}.ml-guide button,.ml-topics button{transition:none}}
