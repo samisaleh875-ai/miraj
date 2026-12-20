@@ -1428,7 +1428,11 @@ html body .mx-live-state{display:flex;align-items:center;gap:9px;color:#a9bec4;f
 html body .mx-live-state b{font:700 12px ui-monospace,monospace;color:#e4c48a;padding:8px 10px;border:1px solid rgba(228,196,138,.22);border-radius:9px;background:#091722}
 html body .mx-live-dot{width:7px;height:7px;border-radius:50%;background:#62d4b2;box-shadow:0 0 0 5px rgba(98,212,178,.1),0 0 16px #62d4b2;animation:mxPulse 2s infinite}
 @keyframes mxPulse{50%{box-shadow:0 0 0 9px rgba(98,212,178,0),0 0 22px #62d4b2}}
-html body .mx-deck-main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);align-items:center;gap:22px;padding:clamp(28px,4vw,52px) 0 30px;min-height:360px}
+html body .mx-deck-main{display:block;padding:clamp(28px,4vw,48px) 0 30px;min-height:0}
+html body .mx-deck-intro{position:relative;z-index:2;max-width:940px;margin-inline:auto}
+html body .mx-deck-intro h2{font-size:clamp(44px,6vw,72px)!important}
+html body .mx-command{width:100%;max-width:760px}
+html body .mx-command-hint{max-width:760px}
 html body .mx-deck-intro{position:relative;z-index:2}
 html body .mx-kicker{display:inline-flex;align-items:center;gap:9px;color:#82c9c9;font-size:12px;font-weight:800}
 html body .mx-kicker:before{content:"";width:25px;height:1px;background:#d6b77e;box-shadow:0 0 12px #d6b77e}
@@ -1446,21 +1450,6 @@ html body .mx-command-hint{display:flex;justify-content:space-between;max-width:
 html body .mx-quick-launch{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 html body .mx-quick-launch button{padding:9px 13px;border:1px solid rgba(140,185,190,.2);border-radius:999px;background:rgba(89,154,164,.07);color:#c4d3d4;font-size:11px;cursor:pointer;transition:.2s}
 html body .mx-quick-launch button:hover{border-color:#d7b77e;color:#f0d8ad;background:rgba(215,183,126,.1);transform:translateY(-2px)}
-html body .mx-orbit-stage{position:relative;display:grid;place-items:center;min-height:340px;aspect-ratio:1;max-width:430px;width:100%;justify-self:center;isolation:isolate}
-html body .mx-orbit-stage:before{content:"";position:absolute;inset:18%;border-radius:50%;background:radial-gradient(circle,rgba(50,179,185,.15),rgba(18,81,102,.08) 42%,transparent 72%);filter:blur(12px);z-index:-1}
-html body .mx-orbit-ring{position:absolute;border:1px solid rgba(110,194,199,.23);border-radius:50%;inset:8%;box-shadow:inset 0 0 34px rgba(59,173,182,.035),0 0 28px rgba(59,173,182,.035)}
-html body .mx-ring-one{inset:12%;border-color:rgba(228,196,138,.34);border-left-color:transparent;border-bottom-color:rgba(228,196,138,.08);animation:mxSpin 28s linear infinite}
-html body .mx-ring-two{inset:2%;border-style:dashed;border-color:rgba(112,190,195,.24);animation:mxSpin 44s linear infinite reverse}
-html body .mx-ring-three{inset:23%;border-color:rgba(112,190,195,.18);box-shadow:0 0 40px rgba(37,168,177,.1),inset 0 0 34px rgba(37,168,177,.1)}
-@keyframes mxSpin{to{transform:rotate(360deg)}}
-html body .mx-core{width:43%;aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:radial-gradient(circle at 40% 30%,#22566a,#0c2639 68%,#071522);border:1px solid rgba(228,196,138,.5);box-shadow:0 0 0 9px rgba(228,196,138,.035),0 0 0 20px rgba(91,213,212,.025),0 0 65px rgba(37,173,185,.22),inset 0 0 34px rgba(126,214,212,.11);z-index:2}
-html body .mx-core-mark{display:grid;place-items:center;width:47px;height:47px;border:1px solid rgba(228,196,138,.45);border-radius:15px;color:#f0d5a1;font-size:30px;font-weight:900;text-shadow:0 0 24px rgba(228,196,138,.4)}
-html body .mx-core>span:nth-child(2){color:#f1e9d9;font-size:13px;font-weight:800}
-html body .mx-core small{color:#8eb7ba;font-size:9px;letter-spacing:1px}
-html body .mx-orbit-node{position:absolute;width:11px;height:11px;border-radius:50%;background:#e7c68c;border:2px solid #0b1c2a;box-shadow:0 0 0 5px rgba(228,196,138,.09),0 0 20px #e7c68c;z-index:3}
-html body .mx-node-a{top:16%;left:28%}html body .mx-node-b{right:11%;top:49%;background:#66d7d1;box-shadow:0 0 0 5px rgba(102,215,209,.09),0 0 20px #66d7d1}html body .mx-node-c{bottom:14%;left:30%;width:7px;height:7px}
-html body .mx-stage-label{position:absolute;color:#7199a3;font:700 8px ui-monospace,monospace;letter-spacing:2px}
-html body .mx-stage-top{top:1%;left:50%;transform:translateX(-50%)}html body .mx-stage-bottom{bottom:0;left:50%;transform:translateX(-50%)}
 html body .mx-deck-foot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid rgba(149,191,195,.16);background:linear-gradient(90deg,transparent,rgba(59,138,151,.08),transparent)}
 html body .mx-metric{display:grid;gap:6px;padding:17px 18px;border-inline-start:1px solid rgba(149,191,195,.13)}
 html body .mx-metric:first-child{border-inline-start:0}
@@ -1500,9 +1489,9 @@ html body .mx-bottom-copy>small{color:#91aab2;font-size:10px}
 html body .mx-resume{padding:11px 15px;border-radius:10px;background:linear-gradient(135deg,#f0dfb9,#c9a46e);color:#142432!important;font-size:11px;font-weight:850;text-decoration:none;white-space:nowrap}
 html body .mx-result{margin-top:15px;padding:17px;border:1px solid rgba(91,213,212,.25);border-radius:14px;background:rgba(4,18,28,.72)}
 html body .mx-empty{color:#aebfc5;font-size:12px}
-@media(max-width:850px){html body .mx-deck-main{grid-template-columns:1fr;gap:12px}html body .mx-deck-intro{max-width:680px}html body .mx-orbit-stage{max-width:340px;min-height:300px}html body .mx-deck-lower{grid-template-columns:1fr}}
-@media(max-width:560px){html body .mx-deck{margin:16px -3px 30px;padding:17px 13px;border-radius:19px}html body .mx-deck-head{align-items:flex-start;flex-direction:column}html body .mx-live-state{width:100%;justify-content:space-between}html body .mx-deck-main{padding:26px 0 20px;min-height:0}html body .mx-deck-intro h2{font-size:48px!important}html body .mx-deck-intro>p{font-size:12px!important}html body .mx-command{min-height:56px;padding:6px 7px 6px 10px}html body .mx-command button{padding:0 12px;min-height:42px}html body .mx-command-hint{font-size:9px}html body .mx-quick-launch{gap:6px}html body .mx-quick-launch button{padding:8px 10px;font-size:10px}html body .mx-orbit-stage{max-width:290px;min-height:270px}html body .mx-deck-foot{grid-template-columns:repeat(2,minmax(0,1fr))}html body .mx-metric{padding:13px 10px}html body .mx-metric:nth-child(3){border-inline-start:0;border-top:1px solid rgba(149,191,195,.13)}html body .mx-metric:nth-child(4){border-top:1px solid rgba(149,191,195,.13)}html body .mx-deck-lower{padding-top:18px}html body .mx-explorer,html body .mx-discovery{padding:14px}html body .mx-sector-grid{gap:7px}html body .mx-sector{padding:10px 8px;gap:8px}html body .mx-sector-symbol{width:29px;height:29px;flex-basis:29px}html body .mx-sector b{font-size:11px}html body .mx-deck-bottom{align-items:flex-start;flex-direction:column}html body .mx-resume{align-self:stretch;text-align:center}}
-@media(prefers-reduced-motion:reduce){html body .mx-deck-glow,html body .mx-live-dot,html body .mx-orbit-ring{animation:none!important}html body .mx-sector,html body .mx-quick-launch button{transition:none!important}}
+@media(max-width:850px){html body .mx-deck-main{grid-template-columns:1fr;gap:12px}html body .mx-deck-intro{max-width:680px}html body .mx-deck-lower{grid-template-columns:1fr}}
+@media(max-width:560px){html body .mx-deck{margin:16px -3px 30px;padding:17px 13px;border-radius:19px}html body .mx-deck-head{align-items:flex-start;flex-direction:column}html body .mx-live-state{width:100%;justify-content:space-between}html body .mx-deck-main{padding:26px 0 20px;min-height:0}html body .mx-deck-intro h2{font-size:48px!important}html body .mx-deck-intro>p{font-size:12px!important}html body .mx-command{min-height:56px;padding:6px 7px 6px 10px}html body .mx-command button{padding:0 12px;min-height:42px}html body .mx-command-hint{font-size:9px}html body .mx-quick-launch{gap:6px}html body .mx-quick-launch button{padding:8px 10px;font-size:10px}html body .mx-deck-foot{grid-template-columns:repeat(2,minmax(0,1fr))}html body .mx-metric{padding:13px 10px}html body .mx-metric:nth-child(3){border-inline-start:0;border-top:1px solid rgba(149,191,195,.13)}html body .mx-metric:nth-child(4){border-top:1px solid rgba(149,191,195,.13)}html body .mx-deck-lower{padding-top:18px}html body .mx-explorer,html body .mx-discovery{padding:14px}html body .mx-sector-grid{gap:7px}html body .mx-sector{padding:10px 8px;gap:8px}html body .mx-sector-symbol{width:29px;height:29px;flex-basis:29px}html body .mx-sector b{font-size:11px}html body .mx-deck-bottom{align-items:flex-start;flex-direction:column}html body .mx-resume{align-self:stretch;text-align:center}}
+@media(prefers-reduced-motion:reduce){html body .mx-deck-glow,html body .mx-live-dot,html body .mx-sector,html body .mx-quick-launch button{transition:none!important}}
 
 /* MIRAJ BOOT — matches the intelligence deck while the catalogue initializes. */
 html body .miraj-boot{min-height:340px;margin:28px 0 44px;padding:36px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;border:1px solid rgba(133,194,199,.25);border-radius:26px;background:radial-gradient(ellipse at 50% 45%,rgba(15,105,119,.24),transparent 42%),linear-gradient(135deg,#071421,#0b1d2d 52%,#07121f);color:#c8d8d8;box-shadow:0 28px 80px rgba(0,0,0,.3);font-size:14px;letter-spacing:.2px}
