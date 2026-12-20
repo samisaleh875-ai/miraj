@@ -1,3 +1,4 @@
+/* MIRAJ APP RELEASE: 20261220-obsidian1 | paired with index/style/sw shell */
 (function(){
 'use strict';
 var CATIDS=['heritage','novel','tafsir','fiqh','lang','hist','adab','lit','phil','qanun','soc','sci','biz','kids','rel','dawriyat','makhtutat','lawhat'];
