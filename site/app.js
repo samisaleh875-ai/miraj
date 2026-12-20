@@ -1650,7 +1650,7 @@ function applySize(){document.documentElement.style.setProperty('--fs',sizes[si%
 document.getElementById('lsel').onchange=function(){setLang(this.value)};
 /* نبدأ تنزيل فهرس المكتبة وأغلفة الكتب بالتوازي مع ملفات اللغة — بدل ما يكونوا ورا بعض بالترتيب */
 var _IDXP=null,_COVP=null;
-try{_IDXP=loadIndex()}catch(e){_IDXP=null}
+_IDXP=null;/* تحسين أداء (٢٠ ديسمبر): فهرس المكتبة ٧١١ ك.ب ميتحمّلش في المسار الحرج — بيبدأ بعد أول رسم من books-head.json */
 try{_COVP=getJSON('covers.json?v='+BUILD).catch(function(){return null})}catch(e){_COVP=null}
 /* ملف صغير بأول شاشة: إحصاءات جاهزة + ٣٦٠ كتاب عشان الرئيسية تترسم قبل الفهرس الكبير */
 try{if(document.getElementById('ssr')){window._ssrHome=1;window._ssrHTML=main.innerHTML;bindHomeMore(document.getElementById('ssr'))}}catch(e){}
