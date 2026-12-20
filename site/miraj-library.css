@@ -76,3 +76,43 @@ h2.sec a{color:#397d89;text-decoration:none}
   .card,.card .cover .cimg{transition:none}
   .card:hover{transform:none}
 }
+
+
+/* Catalogue browsing chrome — presentation only */
+#main>.tools{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin:14px 0 20px;padding:13px 15px;border:1px solid rgba(43,94,105,.16);
+  border-radius:16px;background:linear-gradient(110deg,#fffefa,#edf2ed);
+  box-shadow:0 6px 18px rgba(16,48,59,.045);color:#254653
+}
+#main>.tools>span{font-weight:700;line-height:1.7}
+#main>.tools select{
+  min-width:145px;min-height:44px;padding:8px 34px 8px 12px;border-radius:11px;
+  border:1px solid #d5ddd5;background-color:#fff;color:#173b4a;font:inherit
+}
+#main>h1:first-child{margin:8px 0 12px!important;font-size:clamp(1.35rem,2.3vw,1.9rem)!important;line-height:1.55}
+#main>.grid{align-items:stretch}
+#main>.grid>.card{min-width:0;overflow:hidden}
+#main>.grid>.card .cinfo{display:flex;flex-direction:column;flex:1}
+#main>.grid>.card .crow{margin-top:auto}
+#main>.grid>.card .cover{position:relative;overflow:hidden}
+#main>.grid>.card .cover:before{
+  content:"";position:absolute;inset:9px;z-index:3;border:1px solid rgba(255,255,255,.36);
+  border-radius:8px;pointer-events:none
+}
+#main>.grid>.card .cover:after{z-index:4}
+#main>.grid>.card .cover .cc{z-index:5}
+#main>.grid>.card .cover .ct,#main>.grid>.card .cover .ca{z-index:5}
+#main>.grid>.card .cinfo .a{color:#c5d4d4;line-height:1.6}
+#main>.grid>.card .crow .r{min-height:42px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+#main>.grid>.card .crow .rp{min-width:42px;min-height:42px}
+#main>.more{display:flex;justify-content:center;align-items:center;min-height:50px;margin:24px auto 36px}
+#main>.empty{margin:24px 0;padding:28px;border:1px dashed rgba(39,93,105,.24);border-radius:18px;background:#f8f8f2;color:#49636a;text-align:center}
+@media(max-width:700px){
+  #main>.tools{gap:9px;padding:11px}
+  #main>.tools>span{flex:1 1 100%;font-size:.94rem}
+  #main>.tools select{flex:1 1 calc(50% - 6px);min-width:0}
+}
+@media(prefers-reduced-motion:reduce){
+  #main>.grid>.card{scroll-behavior:auto}
+}
