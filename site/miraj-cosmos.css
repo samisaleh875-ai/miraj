@@ -192,3 +192,58 @@
 @media(prefers-reduced-motion:reduce){
  .mx-deck *,.mx-deck *:before,.mx-deck *:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 }
+
+/* Compatibility fallbacks for older desktop browsers: flex spacing and inset. */
+.mx-cosmos-stars,.mx-constellation{top:0;right:0;bottom:0;left:0}
+.mx-cosmos-hero{gap:0}
+.mx-cosmos-hero>.mx-cosmos-art{margin-right:28px}
+.mx-deck-head{gap:0}
+.mx-deck-head>.mx-live-state{margin-right:18px}
+.mx-brandline{gap:0}
+.mx-brandline>div{margin-right:13px}
+.mx-live-state{gap:0}
+.mx-live-state>*+*{margin-right:10px}
+.mx-command{gap:0}
+.mx-command>*+*{margin-right:9px}
+.mx-quick-launch{gap:0}
+.mx-quick-launch>*{margin-left:8px;margin-bottom:7px}
+.mx-cosmos-metrics{gap:0}
+.mx-cosmos-metrics>div{margin-left:0}
+.mx-cosmos-metrics>i{margin:0 8px}
+.mx-cosmos-section{gap:0}
+.mx-cosmos-section>*+*{margin-right:14px}
+.mx-cosmos-sectors{gap:0}
+.mx-sector{gap:0}
+.mx-sector>*+*{margin-right:12px}
+.mx-feature-heading{gap:0}
+.mx-feature-heading>*+*{margin-right:12px}
+.mx-cosmos-journey{gap:0}
+.mx-cosmos-journey>*+*{margin-right:18px}
+.shelf-heading{gap:0}
+.shelf-controls{gap:0}
+.shelf-controls button+button{margin-right:7px}
+.shelf-track{gap:0}
+.shelf-track .card{margin-left:15px}
+.mx-cosmos-art{margin-left:auto;margin-right:auto}
+.mx-deck-intro h2{font-size:54px}
+@media(max-width:900px){
+ .mx-cosmos-hero>.mx-cosmos-art{margin-right:8px}
+ .mx-cosmos-metrics>i{margin:0 4px}
+}
+@media(max-width:640px){
+ .mx-cosmos-hero>.mx-cosmos-art{margin:0 auto}
+ .mx-deck-head{display:block}
+ .mx-deck-head>.mx-live-state{display:inline-flex;margin:12px 0 0}
+ .mx-brandline>div{margin-right:10px}
+ .mx-live-state>*+*{margin-right:8px}
+ .mx-command>*+*{margin-right:4px}
+ .mx-quick-launch>*{margin-left:6px}
+ .mx-cosmos-section>*+*{margin-right:0}
+ .mx-sector{gap:0}
+ .mx-sector>*+*{margin-right:7px}
+ .mx-cosmos-journey>*+*{margin-right:9px}
+ .mx-cosmos-journey>small{margin-right:0}
+ .shelf-track .card{margin-left:10px}
+ .mx-deck-intro h2{font-size:43px}
+}
+@media(max-width:380px){.mx-deck-intro h2{font-size:37px}}
