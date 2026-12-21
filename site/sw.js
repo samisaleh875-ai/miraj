@@ -25,7 +25,15 @@ const SHELL = [
   '/manifest.webmanifest',
   '/icon.svg',
   '/icon-192.png',
-  '/icon-512.png'
+  '/icon-512.png',
+  '/brand/miraj-v1/favicon.ico',
+  '/brand/miraj-v1/apple-touch-icon.png',
+  '/brand/miraj-v1/header.webp',
+  '/khaled-mohamed-khaled.html',
+  '/privacy',
+  '/terms',
+  '/about',
+  '/contact'
 ];
 
 self.addEventListener('install', event => {
