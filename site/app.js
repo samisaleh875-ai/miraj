@@ -169,10 +169,13 @@ function cover(b,link){
   var _aco=(b.s==='aco'&&/^aco_/.test(String(b.id||'')))?String(b.id).slice(4):'';
   var _wc=b.wellcomeId||b.wc||((b.s==='wc'||b.s==='wellcome')?String(b.id||'').replace(/^(wc|wellcome)_/, ''):'');
   var _iiif=b.iiif_image_service||b.iiif||b.cover_iiif||'';
-  if(!COV||!COV[b.id]){_i='';_g=''}
-  if(_i)_s.push('https://archive.org/download/'+encodeURIComponent(_i)+'/page/n0_w800.jpg');
+  /* لا نقيّد صور Archive.org بقائمة covers.json القديمة؛ وجود المعرّف يكفي لمحاولة الأصل. */
+  if(_i)_s.push('https://archive.org/download/'+encodeURIComponent(_i)+'/page/n0_w1200.jpg');
   if(_g)_s.push('https://www.gutenberg.org/cache/epub/'+_g+'/pg'+_g+'.cover.medium.jpg');
-  if(_aco)_s.push('https://sites.dlib.nyu.edu/viewer/api/image/books/'+encodeURIComponent(_aco)+'/1/full/!800,800/0/default.jpg');
+  if(_aco){
+    _s.push('https://sites.dlib.nyu.edu/viewer/api/image/books/'+encodeURIComponent(_aco)+'/1/full/1200,/0/default.jpg');
+    _s.push('https://sites.dlib.nyu.edu/viewer/api/image/books/'+encodeURIComponent(_aco)+'/1/full/!800,800/0/default.jpg');
+  }
   if(_wc)_s.push('https://iiif.wellcomecollection.org/image/'+encodeURIComponent(_wc)+'/full/!800,800/0/default.jpg');
   if(_iiif){
     _iiif=String(_iiif).replace(/\/$/,'').replace(/\/info\.json$/,'');
