@@ -166,6 +166,9 @@ function cover(b,link){
   var t=b.t.replace(/\s*[:—–].*$/,'');if(b.c==='lawhat'){t=b.t.replace(/^لوحة (?:خط|مصوّرة):\s*/,'').replace(/\s+—\s+خطّاط:.*$/,'')}if(t.length<2)t=b.t;
   var h='<span class="cc">'+esc(CN(b.c))+'</span><span class="ct">'+tHTML(t)+'</span><span class="ca">'+aHTML(b)+'</span>';
   var _s=[],_i=b.ia||iaId(b),_g=(/^pg(\d+)$/.exec(b.id)||[])[1];
+  /* أغلفة هنداوي الأصلية: تُحمّل من نطاق الناشر نفسه دون نسخها أو تعديل بيانات الكتاب. */
+  var _hw=(b.s==='hw'&&/^hw\d+$/.test(String(b.id||'')))?String(b.id).slice(2):'';
+  if(_hw)_s.push('https://downloads.hindawi.org/covers/svg/270x360/'+encodeURIComponent(_hw)+'.svg?v=5');
   var _aco=(b.s==='aco'&&/^aco_/.test(String(b.id||'')))?String(b.id).slice(4):'';
   var _wc=b.wellcomeId||b.wc||((b.s==='wc'||b.s==='wellcome')?String(b.id||'').replace(/^(wc|wellcome)_/, ''):'');
   var _iiif=b.iiif_image_service||b.iiif||b.cover_iiif||'';
