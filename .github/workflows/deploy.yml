@@ -1,8 +1,6 @@
 name: deploy-miraj
-# مسار نشر مِعراج الوحيد: أي push على main → Cloudflare Pages مشروع miraj، فرع الإنتاج live.
+# النشر التلقائي من هذا المستودع متوقف؛ المسار المعتمد للنشر هو مسار Cloudflare Pages الرسمي.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -18,7 +16,6 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-
       - name: Check Cloudflare credentials
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -26,25 +23,19 @@ jobs:
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "::error::Missing secret CLOUDFLARE_API_TOKEN"; exit 1; fi
           if [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "::error::Missing secret CLOUDFLARE_ACCOUNT_ID"; exit 1; fi
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-
-      - name: Regenerate home SSR block (أرقام المكتبة الحقيقية وقت النشر)
+      - name: Regenerate home SSR block
         run: python3 scripts/gen_home_ssr.py
-
       - name: Prepare deploy folder
         run: |
           set -euo pipefail
-          # نفس استثناءات البوابة: مفيش functions ولا _worker.js ولا _routes.json ولا النسخة المتداخلة site/site
           rm -f site/_routes.json
           rm -rf site/site site/functions
           rm -f site/_worker.js
           test -f site/index.html
-          echo "files to deploy: $(find site -type f | wc -l)"
-
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v4
         with:
