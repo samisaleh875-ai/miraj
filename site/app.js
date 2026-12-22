@@ -166,19 +166,28 @@ function cover(b,link){
   var t=b.t.replace(/\s*[:—–].*$/,'');if(b.c==='lawhat'){t=b.t.replace(/^لوحة (?:خط|مصوّرة):\s*/,'').replace(/\s+—\s+خطّاط:.*$/,'')}if(t.length<2)t=b.t;
   var h='<span class="cc">'+esc(CN(b.c))+'</span><span class="ct">'+tHTML(t)+'</span><span class="ca">'+aHTML(b)+'</span>';
   var _s=[],_i=b.ia||iaId(b),_g=(/^pg(\d+)$/.exec(b.id)||[])[1];
+  var _aco=(b.s==='aco'&&/^aco_/.test(String(b.id||'')))?String(b.id).slice(4):'';
+  var _wc=b.wellcomeId||b.wc||((b.s==='wc'||b.s==='wellcome')?String(b.id||'').replace(/^(wc|wellcome)_/, ''):'');
+  var _iiif=b.iiif_image_service||b.iiif||b.cover_iiif||'';
   if(!COV||!COV[b.id]){_i='';_g=''}
-  if(_i)_s.push('https://archive.org/services/img/'+encodeURIComponent(_i));
+  if(_i)_s.push('https://archive.org/download/'+encodeURIComponent(_i)+'/page/n0_w800.jpg');
   if(_g)_s.push('https://www.gutenberg.org/cache/epub/'+_g+'/pg'+_g+'.cover.medium.jpg');
-  if(_s.length)h='<img class="cimg" data-s="'+_s.join('|')+'" src="'+_s[0]+'" alt="" loading="lazy" decoding="async" onload="if(this.naturalWidth<100||this.naturalWidth/Math.max(1,this.naturalHeight)>0.95){cimgNext(this)}else{this.removeAttribute(\'data-s\')}" onerror="cimgNext(this)">'+h;
+  if(_aco)_s.push('https://sites.dlib.nyu.edu/viewer/api/image/books/'+encodeURIComponent(_aco)+'/1/full/!800,800/0/default.jpg');
+  if(_wc)_s.push('https://iiif.wellcomecollection.org/image/'+encodeURIComponent(_wc)+'/full/!800,800/0/default.jpg');
+  if(_iiif){
+    _iiif=String(_iiif).replace(/\/$/,'').replace(/\/info\.json$/,'');
+    _s.push(/\/full\//.test(_iiif)?_iiif:_iiif+'/full/!800,800/0/default.jpg');
+  }
+  if(_s.length)h='<img class="cimg" data-s="'+_s.join('|')+'" src="'+_s[0]+'" alt="" loading="lazy" decoding="async" onload="if(this.naturalWidth<200||this.naturalHeight<200||this.naturalWidth/Math.max(1,this.naturalHeight)>2.4){cimgNext(this)}else{this.removeAttribute(\'data-s\')}" onerror="cimgNext(this)">'+h;
   var st='style="--cv:'+(HUE[b.c]||'#a8763f')+'"';
   return link?'<a class="cover '+b.l+'" '+st+' href="#/book/'+b.id+'" aria-label="'+esc(b.t)+'">'+h+'</a>':'<div class="cover '+b.l+'" '+st+'>'+h+'</div>';
 }
 function card(b){
   if(!isRep(b))return '';
-  return '<article class="card">'+cover(b,true)+'<div class="cinfo"><div class="tags"><span class="tag">'+esc(CN(b.c))+'</span><span class="tag">'+esc(LN(b.l))+'</span>'+(GCNT[b.id]>1?'<span class="tag copies">'+GCNT[b.id]+' نسخ</span>':'')+(function(){var f=(b.df||'');return (f==='PDF'||f==='EPUB')?'':'<span class="tag online">قراءة أونلاين</span>'})()+txBadge(b.id)+'</div>'+((COV&&COV[b.id])?(b.c==='lawhat'&&b.a&&String(b.t).indexOf(b.a)>=0?'':'<div class="a">'+aHTML(b)+'</div>'):'')+(b.tv?'<div class="a tv">'+esc(b.tv)+'</div>':'')+(b.v?'<div class="a">'+esc(tr('mvol'))+' '+esc(b.v)+'</div>':'')+
+  return '<article class="card">'+cover(b,true)+'<div class="cinfo"><div class="tags"><span class="tag">'+esc(CN(b.c))+'</span><span class="tag">'+esc(LN(b.l))+'</span>'+(GCNT[b.id]>1?'<span class="tag copies">'+GCNT[b.id]+' نسخ</span>':'')+(function(){var f=(b.df||'');return (f==='PDF'||f==='EPUB')?'':'<span class="tag online">قراءة أونلاين</span>'})()+txBadge(b.id)+'</div>'+((hasCov(b))?(b.c==='lawhat'&&b.a&&String(b.t).indexOf(b.a)>=0?'':'<div class="a">'+aHTML(b)+'</div>'):'')+(b.tv?'<div class="a tv">'+esc(b.tv)+'</div>':'')+(b.v?'<div class="a">'+esc(tr('mvol'))+' '+esc(b.v)+'</div>':'')+
   '<div class="crow"><a class="r go" href="#/read/'+b.id+'">'+esc(tr('rdnow')||'اقرأ الآن')+'</a><a class="r" href="#/book/'+b.id+'">'+esc(tr('open'))+'</a><button class="rp" data-rep="'+b.id+'" aria-label="'+esc(tr('repa'))+'" title="'+esc(tr('repa'))+'">⚑</button></div></div></article>';
 }
-function srcLabel(s){var m={ia:'أرشيف الإنترنت',hw:'مؤسسة هنداوي',pg:'مشروع جوتنبرج',gal:'Gallica',sw:'StoryWeaver',gsa:'Global Storybooks',sf:'Standard Ebooks',ol:'Open Library',aco:'المجموعات الرقمية'};return m[s]||s||''}
+function srcLabel(s){var m={ia:'أرشيف الإنترنت',hw:'مؤسسة هنداوي',pg:'مشروع جوتنبرج',gal:'Gallica',sw:'StoryWeaver',gsa:'Global Storybooks',sf:'Standard Ebooks',ol:'Open Library',aco:'المجموعات الرقمية',wc:'Wellcome Collection',wellcome:'Wellcome Collection'};return m[s]||s||''}
 function srcName(s){var m={ia:'أرشيف الإنترنت',hw:'مؤسسة هنداوي',pg:'مشروع جوتنبرج',gal:'Gallica',sw:'StoryWeaver',gsa:'Global Storybooks',sf:'Standard Ebooks',ol:'Open Library',aco:'المجموعات الرقمية'};return m[s]||s||''}
 function botd(b){
   var tags='<div class="tags"><span class="tag">'+esc(CN(b.c))+'</span><span class="tag">'+esc(LN(b.l))+'</span>'+(b.y?'<span class="tag">'+esc(String(b.y))+'</span>':'')+'</div>';
@@ -191,10 +200,10 @@ function botd(b){
   return '<div class="botd">'+cover(b,true)+'<div class="botdinfo"><h3>'+tHTML(b.t)+'</h3><p class="botda">'+aHTML(b)+'</p>'+tags+
     (meta.length?'<p class="botdmeta">'+meta.join(' · ')+'</p>':'')+det+acts+'</div></div>';
 }
-function hasCov(b){return !!(b.ia||/^pg\d+$/.test(b.id))}
+function hasCov(b){return !!(b.ia||/^pg\d+$/.test(b.id)||b.s==='aco'||b.s==='wc'||b.s==='wellcome'||b.iiif||b.iiif_image_service||b.wellcomeId||b.wc)}
 function cardC(b){return card(b).replace('<article class="card"','<article class="card" data-hc="1"')}
 function mixByCat(list,seed){var by={},order=[],out=[],i;list.forEach(function(b){if(!by[b.c]){by[b.c]=[];order.push(b.c)}by[b.c].push(b)});
-  order.forEach(function(c){by[c].sort(function(x,y){return ((COV&&COV[y.id])?1:0)-((COV&&COV[x.id])?1:0)})});
+  order.forEach(function(c){by[c].sort(function(x,y){return (hasCov(y)?1:0)-(hasCov(x)?1:0)})});
   order.forEach(function(c){var a=by[c],k=(seed||0)%Math.max(1,a.length);by[c]=a.slice(k).concat(a.slice(0,k))});
   var more=true;while(more){more=false;for(i=0;i<order.length;i++){var a=by[order[i]];if(a&&a.length){out.push(a.shift());more=true}}}
   return out}
@@ -340,6 +349,7 @@ function home(){
 var listState={l:'',s:'',n:PAGE,key:''};
 function langOpts(sel){var seen={},o='';vis().forEach(function(b){seen[b.l]=1});['ar','en'].concat(Object.keys(seen).filter(function(x){return x!=='ar'&&x!=='en'}).sort()).forEach(function(l){if(seen[l])o+='<option value="'+l+'"'+(sel===l?' selected':'')+'>'+esc(LN(l))+'</option>'});return o}
 function list(items,title,cur){
+  document.body.classList.toggle('miraj-category-page', String(listState.key||'').charAt(0)==='c');
   nav(cur);setTitle(title);
   var st=listState;var shown=Math.min(items.length,st.n);
   var h='<h1 style="margin:0 0 6px;font-size:1.5rem">'+esc(title)+'</h1><div class="tools"><span>'+esc(cur==='lawhat'?tr('nbl',{n:fmt(items.length)}):tr('nb',{n:fmt(items.length)}))+((function(){var na=items.filter(function(b){return !isOther(b)}).length;return (na<items.length)?' <span style="opacity:.75;font-size:.9em">('+fmt(na)+' عربي + '+fmt(items.length-na)+' بلغات أخرى)</span>':''})())+'</span>'+

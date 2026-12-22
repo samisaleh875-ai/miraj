@@ -1922,3 +1922,16 @@ html body .live-shelf .shelf-heading h2 a{color:#83c9c8}
 @media(prefers-reduced-motion:reduce){
   html body .mx-cosmos-orbit{animation:none!important}
 }
+
+/* فهرس الأقسام: لا نصوص أصغر من 15px على الهاتف أو سطح المكتب */
+body.miraj-category-page .tools>span,
+body.miraj-category-page .tools>span span,
+body.miraj-category-page .tag,
+body.miraj-category-page .cinfo .a,
+body.miraj-category-page .cover .ca,
+body.miraj-category-page .cover .cc,
+body.miraj-category-page .crow a,
+body.miraj-category-page .crow button{font-size:15px!important;line-height:1.55!important}
+body.miraj-category-page .cover .ct{font-size:16px!important;line-height:1.5!important}
+body.miraj-category-page .crow a,
+body.miraj-category-page .crow button{min-height:38px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
