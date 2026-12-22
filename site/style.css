@@ -144,7 +144,7 @@ nav.sites .cur{color:var(--gold);border-bottom-color:var(--gold);font-weight:700
 .pdfmsg{text-align:center;padding:2.5rem 1rem;font-size:1.05rem;opacity:.8}
 
 /* ---------- إتاحة: خط لا يقل عن 14px ومناطق لمس 40px ---------- */
-.tag{font-size:.8rem}
+.tag{font-size:15px!important}
 .devbadge{font-size:.85em}
 .stats,.cat span,.cinfo .a,.cover .ca,.mut,.shl{font-size:.9rem}
 .crow a,.crow button{display:flex;align-items:center;justify-content:center;min-height:48px;font-size:.95rem;padding:8px 6px}
