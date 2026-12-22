@@ -1,4 +1,4 @@
-/* MIRAJ APP RELEASE: 20261220-obsidian1 | paired with index/style/sw shell */
+/* MIRAJ APP RELEASE: 20261222-live-audit1 | hi-res covers + readable category labels */
 (function(){
 'use strict';
 var CATIDS=['heritage','novel','tafsir','fiqh','lang','hist','adab','lit','phil','qanun','soc','sci','biz','kids','rel','dawriyat','makhtutat','lawhat'];
@@ -166,8 +166,22 @@ function cover(b,link){
   var t=b.t.replace(/\s*[:—–].*$/,'');if(b.c==='lawhat'){t=b.t.replace(/^لوحة (?:خط|مصوّرة):\s*/,'').replace(/\s+—\s+خطّاط:.*$/,'')}if(t.length<2)t=b.t;
   var h='<span class="cc">'+esc(CN(b.c))+'</span><span class="ct">'+tHTML(t)+'</span><span class="ca">'+aHTML(b)+'</span>';
   var _s=[],_i=b.ia||iaId(b),_g=(/^pg(\d+)$/.exec(b.id)||[])[1];
-  if(!COV||!COV[b.id]){_i='';_g=''}
-  if(_i)_s.push('https://archive.org/services/img/'+encodeURIComponent(_i));
+  var _aco=b.s==='aco'?String(b.id||'').replace(/^aco_/,''):'';
+  var _well=b.wi||b.wellcome_image||'';
+  if((!COV||!COV[b.id])&&!_aco&&!_well){_i='';_g=''}
+  /* ACO: IIIF الرسمي بدل الاعتماد على صورة مصغّرة من واجهة الموقع. نجرب المعرّف الداخلي ثم المعرّف الكامل. */
+  if(_aco){
+    _s.push('https://sites.dlib.nyu.edu/viewer/api/image/books/'+encodeURIComponent(_aco)+'/1/full/800,/0/default.jpg');
+    _s.push('https://sites.dlib.nyu.edu/viewer/api/image/books/'+encodeURIComponent(b.id)+'/1/full/800,/0/default.jpg');
+  }
+  /* Archive.org: صورة صفحة الغلاف عالية الدقة أولًا، ثم IIIF، ثم الصورة المصغّرة القديمة كحل أخير. */
+  if(_i){
+    _s.push('https://archive.org/download/'+encodeURIComponent(_i)+'/page/n0_w800.jpg');
+    _s.push('https://iiif.archive.org/iiif/'+encodeURIComponent(_i)+'$0/full/800,/0/default.jpg');
+    _s.push('https://archive.org/services/img/'+encodeURIComponent(_i));
+  }
+  /* Wellcome Collection IIIF — لا يُستخدم إلا عندما يتوفر معرّف صورة موثّق في سجل الكتاب. */
+  if(_well)_s.push('https://iiif.wellcomecollection.org/image/'+encodeURIComponent(_well)+'/full/!800,800/0/default.jpg');
   if(_g)_s.push('https://www.gutenberg.org/cache/epub/'+_g+'/pg'+_g+'.cover.medium.jpg');
   if(_s.length)h='<img class="cimg" data-s="'+_s.join('|')+'" src="'+_s[0]+'" alt="" loading="lazy" decoding="async" onload="if(this.naturalWidth<100||this.naturalWidth/Math.max(1,this.naturalHeight)>0.95){cimgNext(this)}else{this.removeAttribute(\'data-s\')}" onerror="cimgNext(this)">'+h;
   var st='style="--cv:'+(HUE[b.c]||'#a8763f')+'"';
@@ -1632,6 +1646,7 @@ function render(){
   var _headMode=!BOOKS.length&&HEAD.length>0&&(_hk===''||_hk==='book'||_hk==='read');
   if((!BOOKS.length&&!_headMode)||!(DICT.ttl||EN.ttl)){if(!document.getElementById('ssr'))main.innerHTML='<div class="empty">جارٍ التحميل…</div>';if(!window._rq){window._rq=1;var _tryN=0;(function again(){_tryN++;if(BOOKS.length&&(DICT.ttl||EN.ttl)){window._rq=0;try{render()}catch(e){}return}if(_tryN<60){setTimeout(again,300)}else{window._rq=0}})()}return}
   var h=location.hash||'#/',p=h.replace(/^#\/?/,'').split('/'),k=p[0]||'',a=decodeURIComponent(p.slice(1).join('/')||'');
+  document.documentElement.classList.toggle('miraj-category',k==='cat');
   if(k==='book'||k==='read'){var _bb=BYID[a];if(_bb&&!_bb.d&&!_bb.r){ensureUrls(a,function(){render()});return}}
   if(k===''){if(window._ssrHome){if(document.getElementById('ssr')){nav('home');setTitle('')}else if(window._ssrHTML){main.innerHTML=window._ssrHTML;nav('home');setTitle('');try{bindHomeMore(document.getElementById('ssr'))}catch(e){}}else home()}else home()}else if(k==='cat')catView(a);else if(k==='search')search(a);else if(k==='book')book(a);
   else if(k==='read'){readView(a);readChrome()}else if(k==='authors')authorsIndex(a);else if(k==='author')authorView(a);else if(k==='discover')discoverView();else if(k==='install')installView();else if(k==='shelf')shelfView();else if(k==='libraries')libraries();else if(k==='sections')sections();else if(k==='other')otherView();else if(k==='rights')rights();else if(k==='about')about();else if(k==='report')report(a);else notFound();
