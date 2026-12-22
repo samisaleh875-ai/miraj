@@ -1,0 +1,52 @@
+name: refresh-counters
+
+# يعيد حساب أرقام المكتبة من ملفات الموقع الحيّة ويكتبها في counters.json
+# مجدول — لا يستخدم Functions ولا يستهلك كوتة Workers.
+
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compute library numbers from the live site
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, datetime
+          B='https://miraj-7ng.pages.dev'
+          def get(u):
+              return urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent':'miraj-counters'}), timeout=60).read()
+          counts = json.loads(get(B + '/counts.json'))
+          parts = int(json.loads(get(B + '/data/search-parts.json')))
+          prev = {}
+          try:
+              prev = json.load(open('counters.json'))
+          except Exception:
+              pass
+          out = {
+              'records': counts.get('records'),
+              'visible': counts.get('visible'),
+              'arabic_visible': counts.get('arabic_visible'),
+              'search_parts': parts,
+              'views': prev.get('views'),
+              'installs': prev.get('installs'),
+              'updated': datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'),
+          }
+          json.dump(out, open('counters.json','w'), ensure_ascii=False, indent=1)
+          print(json.dumps(out, ensure_ascii=False))
+          PY
+      - name: Commit if changed
+        run: |
+          git config user.name 'miraj-counters'
+          git config user.email 'counters@users.noreply.github.com'
+          if git diff --quiet -- counters.json; then echo 'no change'; exit 0; fi
+          git add counters.json
+          git commit -m "counters: تحديث أرقام المكتبة $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push
