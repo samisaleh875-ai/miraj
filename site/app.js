@@ -167,7 +167,7 @@ function cover(b,link){
   var h='<span class="cc">'+esc(CN(b.c))+'</span><span class="ct">'+tHTML(t)+'</span><span class="ca">'+aHTML(b)+'</span>';
   var _s=[],_i=b.ia||iaId(b),_g=(/^pg(\d+)$/.exec(b.id)||[])[1];
   if(!COV||!COV[b.id]){_i='';_g=''}
-  if(_i)_s.push('https://archive.org/services/img/'+encodeURIComponent(_i));
+  if(_i){var _aid=encodeURIComponent(_i);_s.push('https://archive.org/download/'+_aid+'/page/n0_w800.jpg');_s.push('https://iiif.archive.org/iiif/'+_aid+'$0/full/800,/0/default.jpg');_s.push('https://archive.org/services/img/'+_aid);}
   if(_g)_s.push('https://www.gutenberg.org/cache/epub/'+_g+'/pg'+_g+'.cover.medium.jpg');
   if(_s.length)h='<img class="cimg" data-s="'+_s.join('|')+'" src="'+_s[0]+'" alt="" loading="lazy" decoding="async" onload="if(this.naturalWidth<100||this.naturalWidth/Math.max(1,this.naturalHeight)>0.95){cimgNext(this)}else{this.removeAttribute(\'data-s\')}" onerror="cimgNext(this)">'+h;
   var st='style="--cv:'+(HUE[b.c]||'#a8763f')+'"';
