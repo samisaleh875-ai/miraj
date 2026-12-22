@@ -1922,3 +1922,19 @@ html body .live-shelf .shelf-heading h2 a{color:#83c9c8}
 @media(prefers-reduced-motion:reduce){
   html body .mx-cosmos-orbit{animation:none!important}
 }
+
+/* LIVE AUDIT 22-12-2026 — category pages: no metadata or labels below 15px. */
+html.miraj-category #main .cat span,
+html.miraj-category #main .stats,
+html.miraj-category #main .stats span,
+html.miraj-category #main .statsnote,
+html.miraj-category #main .crumb,
+html.miraj-category #main .tag,
+html.miraj-category #main .cinfo .a,
+html.miraj-category #main .cover .ca,
+html.miraj-category #main .cover .cc,
+html.miraj-category #main .mut,
+html.miraj-category #main .shl,
+html.miraj-category #main .altmeta{font-size:15px!important;line-height:1.65!important}
+html.miraj-category #main .crow a,
+html.miraj-category #main .crow button{font-size:16px!important;min-height:46px!important}
