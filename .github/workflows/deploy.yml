@@ -1,5 +1,5 @@
 name: deploy-miraj
-# نشر مِعراج: أي push على main يغيّر حاجة في site/ أو سكربت الـSSR → نشر إنتاج على مشروع miraj
+# نشر مِعراج يدوي فقط (workflow_dispatch). النشر التلقائي مع push اتشال — النشر الرسمي مباشر على Cloudflare Pages.
 on:
   # تعطيل مسار النشر المكرر: كان بينشر تلقائيًا على Cloudflare Pages مع أي push على main.
   # النشر الرسمي لمِعراج مباشر على Cloudflare Pages. ده workflow_dispatch بس (يدوي).
