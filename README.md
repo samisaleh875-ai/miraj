@@ -1,12 +1,20 @@
 # مِعراج — كود موقع مكتبة الكتب
 
 **الموقع الحيّ:** https://miraj-7ng.pages.dev
-**الاستضافة:** Cloudflare Pages — اسم المشروع `miraj-7ng`
+**الاستضافة:** Cloudflare Pages — اسم المشروع **`miraj`** (والهوست `miraj-7ng.pages.dev` هو الـsubdomain بتاعه)
 **المستودع ده هو المصدر:** أي تعديل يبدأ من هنا، والنشر من هنا.
 
-## ⚠️ اسم مشروع Cloudflare
+## ⚠️ اسم مشروع Cloudflare (متحقَّق من الـAPI في ٢٢ ديسمبر ٢٠٢٦)
 
-**الصح: `miraj-7ng` بالظبط.** مشروع `miraj` على نفس الحساب **موقع تاني خالص** («$5000 CASH GIVEAWAY») ومالوش علاقة بينا. النشر بأمر `--project-name miraj` هيدوس على موقع بتاع حد تاني — ممنوع تلمسه.
+**اسم المشروع `miraj` بالظبط، والهوست `miraj-7ng.pages.dev` هو الـsubdomain بتاعه** — الاتنين حاجة واحدة، مش مشروعين.
+- `GET /pages/projects/miraj` → `subdomain: miraj-7ng.pages.dev` · `domains: ["miraj-7ng.pages.dev"]`.
+- المشروع اللي اسمه `miraj-7ng` **مش موجود** في الحساب؛ الأمر `--project-name miraj-7ng` بيفشل بـ`Project not found`.
+- `https://miraj.pages.dev/` مشروع في **حساب تاني** («$5000 CASH GIVEAWAY»)، مالهوش علاقة بينا وممنوع نلمسه.
+
+## ⚠️ المستودع ≠ الموقع الحيّ
+
+شجرة `site/` هنا هي **النسخة القديمة** (١٩٬٣٣٢ ملف، صفحات ثابتة `/book/*.html`). الموقع الحيّ بيتقدّم من deployment تاني: **٢٬٦١٤ ملف** + **Pages Functions** (منها `/book/<id>`)، وشجرته مش في المستودع.
+**متبنيش نشر إنتاج من `site/` قبل ما تتأكد إن الشجرة مطابقة للحي** — النشر منها بيرجّع الموقع لتصميم قديم ويقطع صفحات الكتب.
 
 ## ⚠️ `_worker.js` — متضيفهوش
 
@@ -33,7 +41,7 @@ README.md / SITE.md / .github/   إداري — مش جزء من الموقع
 ```bash
 export CLOUDFLARE_API_TOKEN=<توكن Pages>
 export CLOUDFLARE_ACCOUNT_ID=b78b62cb0dfd886b0eea19e52f3c6f06
-npx wrangler pages deploy ./site --project-name miraj-7ng --branch main
+npx wrangler pages deploy ./site --project-name miraj --branch main
 ```
 
 محتاج توكن Cloudflare بصلاحية **Cloudflare Pages: Edit**. التوكن في خزنة سامي، ومش موجود في المستودع.

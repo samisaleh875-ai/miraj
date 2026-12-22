@@ -4,24 +4,27 @@
 |---|---|
 | الموقع | مِعراج |
 | الرابط الحيّ | https://miraj-7ng.pages.dev |
-| مشروع Cloudflare | `miraj-7ng` |
+| مشروع Cloudflare | `miraj` (الهوست `miraj-7ng.pages.dev`) |
 | الريبو | https://github.com/samisaleh875-ai/miraj |
 | المصدر | المستودع (من 2026-12-20) |
 | آخر مزامنة كاملة مع الموقع الحيّ | 2026-12-20 |
 | مالك الموقع | سامي صالح |
 
-## ⚠️ اسم مشروع Cloudflare
+## ⚠️ اسم مشروع Cloudflare (متحقَّق من الـAPI في ٢٢ ديسمبر ٢٠٢٦)
 
-**الصح: `miraj-7ng` بالظبط.**
+**اسم المشروع `miraj`، والهوست `miraj-7ng.pages.dev` هو الـsubdomain بتاعه** — حاجة واحدة.
+- المشروع اللي اسمه `miraj-7ng` مش موجود في الحساب (`Project not found`).
+- `https://miraj.pages.dev/` مشروع في **حساب تاني** («$5000 CASH GIVEAWAY») — ممنوع نلمسه.
+- الهوست الحيّ مش بيتغيّر مع النشر لأنه مربوط باسم المشروع مش بالنشرة.
 
-مشروع `miraj` على نفس الحساب **موقع تاني خالص** («$5000 CASH GIVEAWAY») ومالوش علاقة بينا. أي نشر بأمر `--project-name miraj` هيدوس على موقع بتاع حد تاني. ممنوع تلمسه.
+## ⚠️ المستودع ≠ الموقع الحيّ
 
-اللينك `https://miraj-7ng.pages.dev` بيفضل زي ما هو لأنه مربوط باسم المشروع مش بالنشرة.
+شجرة `site/` هنا = النسخة القديمة (١٩٬٣٣٢ ملف، صفحات ثابتة). الموقع الحيّ = deployment فيه **٢٬٦١٤ ملف + Pages Functions**، وشجرته مش في المستودع. أي نشر إنتاج من `site/` بيرجّع الموقع لتصميم قديم ويقطع `/book/<id>`.
 
 ## النشر
 
 ```bash
-npx wrangler pages deploy site --project-name miraj-7ng --branch main
+npx wrangler pages deploy site --project-name miraj --branch main
 ```
 
 محتاج توكن Cloudflare بصلاحية Pages: Edit. التوكن في خزنة سامي، ومش موجود في المستودع.
