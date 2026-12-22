@@ -1,8 +1,7 @@
 name: deploy-miraj
 # مسار نشر مِعراج الوحيد: أي push على main → Cloudflare Pages مشروع miraj، فرع الإنتاج live.
 on:
-  push:
-    branches: [main]
+  # موقوف مؤقتًا: main أقدم من محتوى الإنتاج الحقيقي. النشر يدوي بس لحد ما نطابق الفرعين.
   workflow_dispatch:
 
 permissions:
