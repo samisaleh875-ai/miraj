@@ -206,7 +206,7 @@ function botd(b){
   return '<div class="botd">'+cover(b,true)+'<div class="botdinfo"><h3>'+tHTML(b.t)+'</h3><p class="botda">'+aHTML(b)+'</p>'+tags+
     (meta.length?'<p class="botdmeta">'+meta.join(' · ')+'</p>':'')+det+acts+'</div></div>';
 }
-function hasCov(b){return !!(b.ia||/^pg\d+$/.test(b.id)||b.s==='aco'||b.s==='wc'||b.s==='wellcome'||b.iiif||b.iiif_image_service||b.wellcomeId||b.wc)}
+function hasCov(b){return !!(b.ia||/^pg\d+$/.test(b.id)||b.s==='hw'||b.s==='aco'||b.s==='wc'||b.s==='wellcome'||b.iiif||b.iiif_image_service||b.wellcomeId||b.wc)}
 function cardC(b){return card(b).replace('<article class="card"','<article class="card" data-hc="1"')}
 function mixByCat(list,seed){var by={},order=[],out=[],i;list.forEach(function(b){if(!by[b.c]){by[b.c]=[];order.push(b.c)}by[b.c].push(b)});
   order.forEach(function(c){by[c].sort(function(x,y){return (hasCov(y)?1:0)-(hasCov(x)?1:0)})});
