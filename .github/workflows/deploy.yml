@@ -1,12 +1,8 @@
 name: deploy-miraj
 # نشر مِعراج: أي push على main يغيّر حاجة في site/ أو سكربت الـSSR → نشر إنتاج على مشروع miraj
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'site/**'
-      - 'scripts/gen_home_ssr.py'
-      - '.github/workflows/deploy.yml'
+  # تعطيل مسار النشر المكرر: كان بينشر تلقائيًا على Cloudflare Pages مع أي push على main.
+  # النشر الرسمي لمِعراج مباشر على Cloudflare Pages. ده workflow_dispatch بس (يدوي).
   workflow_dispatch:
 
 permissions:
