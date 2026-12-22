@@ -1,4 +1,3 @@
-:root{--sami-a11y-top:66px;--sami-a11y-edge:12px}
 :root{--ink:#1d2a24;--mut:#5f6f67;--bg:#f6f2e8;--card:#fffdf8;--line:#e2dccb;--deep:#0a4f5c;--deep2:#0e7490;--gold:#a9824c;--gold2:#d9b877;--ok:#1d7a4c;--fs:18px}
 *{box-sizing:border-box}html{font-size:var(--fs);-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic","Segoe UI",Tahoma,"Droid Arabic Naskh",Arial,sans-serif;line-height:1.75;-webkit-tap-highlight-color:transparent}
@@ -392,9 +391,6 @@ sami-a11y{--sami-a11y-top:12px;--sami-a11y-edge:12px}
 .devpill{display:inline-block;flex:0 0 auto;font-size:11.5px;font-weight:700;line-height:1;padding:5px 10px;border:1px solid #ddbb61;border-radius:999px;background:#fff1c4;color:#523619;white-space:nowrap}
 @media(max-width:520px){.devpill{font-size:10.5px;padding:4px 8px}}
 
-/* A11Y-RESERVE: keep space for the floating accessibility button on every width (RTL: inline-end = left) */
-.bar{padding-inline-end:68px}
-@media(max-width:560px){.bar{padding-inline-end:68px}}
 /* HERO-STATS: readable numbers on desktop */
 .stats{gap:22px;font-size:1.06rem;color:#fbf3e6}
 .stats span{font-size:17px;opacity:.95}
@@ -1935,3 +1931,16 @@ body.miraj-category-page .crow button{font-size:15px!important;line-height:1.55!
 body.miraj-category-page .cover .ct{font-size:16px!important;line-height:1.5!important}
 body.miraj-category-page .crow a,
 body.miraj-category-page .crow button{min-height:38px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+
+/* MIRAJ HEADER COLOR CONTROL — docked in the sticky header; no floating launcher */
+.fsz-slot{position:relative!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important}
+.miraj-color-button{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;padding:0!important;border:1px solid #ffffff55!important;border-radius:10px!important;background:transparent!important;color:#fff!important;cursor:pointer!important}
+.miraj-color-button img{display:block!important;width:24px!important;height:24px!important;object-fit:contain!important;border-radius:5px!important}
+.miraj-color-panel{position:absolute!important;top:calc(100% + 8px)!important;inset-inline-end:0!important;z-index:100!important;width:min(290px,calc(100vw - 24px))!important;padding:13px!important;border:1px solid var(--line)!important;border-radius:15px!important;background:var(--card)!important;color:var(--ink)!important;box-shadow:0 12px 32px #0003!important;direction:rtl!important}
+.miraj-color-panel[hidden]{display:none!important}
+.miraj-color-panel strong{display:block;margin:0 0 10px;font-size:15px;color:var(--ink)}
+.miraj-color-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.miraj-color-options button{display:flex;align-items:center;gap:8px;min-height:42px;padding:7px 9px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.miraj-color-options button[aria-pressed="true"]{outline:2px solid var(--gold2);outline-offset:1px}
+.miraj-color-options i{display:block;width:17px;height:17px;flex:0 0 17px;border-radius:50%;border:1px solid #0002}
+@media(max-width:560px){.miraj-color-button{width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important}.miraj-color-panel{inset-inline-end:auto!important;inset-inline-start:0!important}}
