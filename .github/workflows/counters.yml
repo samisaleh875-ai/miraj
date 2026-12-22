@@ -46,7 +46,7 @@ jobs:
         run: |
           git config user.name 'miraj-counters'
           git config user.email 'counters@users.noreply.github.com'
-          if git diff --quiet -- counters.json; then echo 'no change'; exit 0; fi
-          git add counters.json
+          git add -A counters.json
+          if git diff --cached --quiet -- counters.json; then echo 'no change'; exit 0; fi
           git commit -m "counters: تحديث أرقام المكتبة $(date -u +%Y-%m-%dT%H:%MZ)"
           git push
