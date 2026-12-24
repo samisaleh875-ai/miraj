@@ -310,6 +310,43 @@ jobs:
               open(f, 'w', encoding='utf-8').write(s.replace('</body>', TAG + '</body>', 1)); n += 1
           print('بحث في المتصفح:', n, 'صفحة')
           PY6
+
+      # ٢٤ ديسمبر ٢٠٢٦ — صفر *.pages.dev في أي صفحة + لينك «تطبيقاتي» في الفوتر
+      - name: تحويل روابط pages.dev إلى جيت هاب + لينك تطبيقاتي
+        run: |
+          set -euo pipefail
+          python3 - <<'PY7'
+          import glob, re
+          HOSTS = {
+            'rawabti.pages.dev': 'rawabti', 'miraj-7ng.pages.dev': 'miraj',
+            'sami-apps.pages.dev': 'apps', 'rawafed-dio.pages.dev': 'rawafed',
+            'shuyukh.pages.dev': 'shuyukh', 'mawso3at-alshatranj.pages.dev': 'shatranj',
+            'shatranj-pro.pages.dev': 'shatranj', 'withaq-ez4.pages.dev': 'withaq',
+            'sanad-c19.pages.dev': 'sanad', 'bawsala-tools.pages.dev': 'bawsala-tools',
+            'eshtaghal-min-elbait.pages.dev': 'eshtaghal-min-elbait',
+            'mashro3ak.pages.dev': 'mashro3ak',
+          }
+          APPS = '<a href="https://samisaleh875-ai.github.io/apps/" target="_blank" rel="noopener">تطبيقاتي</a>'
+          files = conv = foot = 0
+          for f in glob.glob('out/**/*.html', recursive=True):
+              try: s = open(f, encoding='utf-8').read()
+              except Exception: continue
+              o = s
+              for host, slug in HOSTS.items():
+                  s = s.replace('https://' + host, 'https://samisaleh875-ai.github.io/' + slug)
+                  s = s.replace('http://' + host, 'https://samisaleh875-ai.github.io/' + slug)
+              if 'تطبيقاتي' not in s:
+                  s = re.sub(r'(<a[^>]*>كل روابطي</a>)', r'\1\n      ' + APPS, s, count=1)
+                  if APPS in s: foot += 1
+              if s != o:
+                  open(f, 'w', encoding='utf-8').write(s); files += 1
+                  conv += len(re.findall(r'https://samisaleh875-ai\.github\.io/', s)) - len(re.findall(r'https://samisaleh875-ai\.github\.io/', o))
+          left = 0
+          for f in glob.glob('out/**/*.html', recursive=True):
+              try: left += len(re.findall(r'https?://[a-z0-9.-]+\.(?:pages|workers)\.dev', open(f, encoding='utf-8').read()))
+              except Exception: pass
+          print(f'روابط اتحوّلت: {conv} · ملفات اتغيّرت: {files} · فوتر اتضاف فيه تطبيقاتي: {foot} · متبقي pages/workers.dev: {left}')
+          PY7
       - name: فحص صياغة كل JS + منع البادئة المزدوجة
         run: |
           set -euo pipefail
