@@ -91,7 +91,7 @@ jobs:
               if sfx == '.js': return js_rules
               return []
           ROUTE_OLD = r'match(/^\/(book|author)\/(.+)$/)'
-          ROUTE_NEW = r'match(/^\/(?:miraj\/)?(book|author)\/(.+)$/)'
+          ROUTE_NEW = r'match(/^\/(?:miraj\/)?(book|author)\/(.+?)(?:\.html)?$/)'
           changed = files = 0
           for p in pathlib.Path('out').rglob('*'):
               if not p.is_file(): continue
