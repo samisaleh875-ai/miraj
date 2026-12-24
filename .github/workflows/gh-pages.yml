@@ -53,6 +53,21 @@ jobs:
           if [ -f home/index.html ]; then cp home/index.html out/index.html; fi
           if [ ! -f out/404.html ]; then cp out/index.html out/404.html; fi
           # مسارات كانت بتتولد بـFunctions: نسخة من الغلاف عشان تفتح وتشتغل في المتصفح
+          # البحث: الفورم كان بيروح لمسار بيتولد بـFunction — نخليه يشتغل في المتصفح بالـhash
+          python3 - <<'PY2'
+          import glob
+          SNIP = ('<script>(function(){document.addEventListener("submit",function(e){'
+                  'var f=e.target;if(!f||!f.querySelector)return;var q=f.querySelector("#q")||f.querySelector("input[name=q]");'
+                  'if(!q)return;e.preventDefault();var v=(q.value||"").trim();if(!v)return;'
+                  'location.hash="#/search/"+encodeURIComponent(v);},true);})();</script>')
+          n=0
+          for f in glob.glob('out/index.html')+glob.glob('out/*/index.html'):
+              s2=open(f,encoding='utf-8').read()
+              if 'location.hash="#/search/"' in s2: continue
+              if '</body>' in s2:
+                  open(f,'w',encoding='utf-8').write(s2.replace('</body>', SNIP+'</body>',1)); n+=1
+          print('بحث: اتحقن في', n, 'صفحة')
+          PY2
           for d in search library sections authors series shelf app libraries; do
             if [ ! -e "out/$d/index.html" ] && [ ! -e "out/$d.html" ]; then
               mkdir -p "out/$d"; cp out/index.html "out/$d/index.html"
