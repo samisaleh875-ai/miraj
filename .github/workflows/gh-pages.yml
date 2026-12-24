@@ -31,43 +31,82 @@ jobs:
           mkdir -p out
           rsync -a site/ out/
           python3 - <<'PY'
-          import pathlib, re, sys
+          import pathlib, re
+
           NEW = 'https://samisaleh875-ai.github.io/miraj/'
           OLD = 'https://miraj-7ng.pages.dev/'
-          EXTS = {'.html','.htm','.js','.css','.json','.webmanifest','.xml','.txt','.svg'}
-          rules = [
-            (re.compile(r'(href|src|action|content)="/(?!/)'), r'\1="/miraj/'),
-            (re.compile(r'"src":\s*"/(?!/)'), '"src": "/miraj/'),
-            (re.compile(r'url\(/(?!/)'), 'url(/miraj/'),
-            (re.compile(r"fetch\((['\"])/(?!/)"), r'fetch(\1/miraj/'),
-            (re.compile(r"(['\"])/(download|manuscripts|sources|writers|withaq|novels|gateways|quwwa|khaled-mohamed-khaled\.html)"), r'\1/miraj/\2'),
-            (re.compile(r"(['\"])/(img|data|covers|brand|vendor|pdfjs|ocr|meta|i18n)/"), r'\1/miraj/\2/'),
-            (re.compile(r'"start_url":\s*"/\?src=app"'), '"start_url": "/miraj/?src=app"'),
-            (re.compile(r'"scope":\s*"/"'), '"scope": "/miraj/"'),
-            (re.compile(re.escape(r'match(/^\/(book|author)\/(.+)$/)')), r'match(/^\/(?:miraj\/)?(book|author)\/(.+)$/)'),
+
+          # HTML/XML/SVG: إعادة كتابة خصائص المسارات المطلقة
+          html_rules = [
+              (re.compile(r'(href|src|action|content)="/(?!/)'), r'\1="/miraj/'),
+              (re.compile(r'(href|src|action|content)="/(?!/)'), r'\1="/miraj/'),
+              (re.compile(r'"src":\s*"/(?!/)'), '"src": "/miraj/'),
+              (re.compile(r'url\(/(?!/)'), 'url(/miraj/'),
           ]
-          changed = 0
-          files = 0
+          css_rules = [(re.compile(r'url\(/(?!/)'), 'url(/miraj/')]
+
+          # JS: مسارات نصية معروفة فقط — ممنوع لمس regex literals
+          js_rules = [
+              (re.compile(r"fetch\((['\"])/(?!/)"), r'fetch(\1/miraj/'),
+              (re.compile(r"(['\"])/(download|manuscripts|sources|writers|withaq|novels|gateways|quwwa|khaled-mohamed-khaled)"), r'\1/miraj/\2'),
+              (re.compile(r"(['\"])/(img|data|covers|brand|vendor|pdfjs|ocr|meta|i18n)/"), r'\1/miraj/\2/'),
+              (re.compile(r"(['\"])/([A-Za-z0-9_.-]+\.(?:json|css|js|webmanifest|png|svg|ico))"), r'\1/miraj/\2'),
+          ]
+          json_rules = [
+              (re.compile(r'"src":\s*"/(?!/)'), '"src": "/miraj/'),
+              (re.compile(r'"start_url":\s*"/(?!/)'), '"start_url": "/miraj/'),
+              (re.compile(r'"scope":\s*"/"'), '"scope": "/miraj/"'),
+          ]
+
+          def rules_for(suffix):
+              if suffix in {'.html', '.htm', '.xml', '.svg'}:
+                  return html_rules
+              if suffix == '.css':
+                  return css_rules
+              if suffix == '.json' or suffix == '.webmanifest':
+                  return json_rules
+              if suffix == '.js':
+                  return js_rules
+              return []
+
+          ROUTE_OLD = r'match(/^\/(book|author)\/(.+)$/)'
+          ROUTE_NEW = r'match(/^\/(?:miraj\/)?(book|author)\/(.+)$/)'
+
+          changed = files = 0
           for p in pathlib.Path('out').rglob('*'):
-            if not p.is_file() or p.suffix.lower() not in EXTS:
-              continue
-            try:
-              s = p.read_text(encoding='utf-8')
-            except Exception:
-              continue
-            files += 1
-            o = s
-            for rx, rep in rules:
-              s = rx.sub(rep, s)
-            s = s.replace(OLD, NEW)
-            if s != o:
-              p.write_text(s, encoding='utf-8')
-              changed += 1
+              if not p.is_file():
+                  continue
+              rules = rules_for(p.suffix.lower())
+              if not rules and p.suffix.lower() not in {'.js', '.html', '.htm', '.xml', '.svg', '.css', '.json', '.webmanifest'}:
+                  continue
+              try:
+                  s = p.read_text(encoding='utf-8')
+              except Exception:
+                  continue
+              files += 1
+              o = s
+              for rx, rep in rules:
+                  s = rx.sub(rep, s)
+              if p.suffix.lower() == '.js' and ROUTE_OLD in s:
+                  s = s.replace(ROUTE_OLD, ROUTE_NEW)
+              s = s.replace(OLD, NEW)
+              if s != o:
+                  p.write_text(s, encoding='utf-8')
+                  changed += 1
           print(f'rewrote {changed} of {files} text files')
           PY
           touch out/.nojekyll
           du -sh out
           find out -type f | wc -l
+
+      - name: Syntax check every shipped JS
+        run: |
+          set -euo pipefail
+          fail=0
+          while IFS= read -r f; do
+            if ! node --check "$f" >/dev/null 2>&1; then echo "::error::JS syntax error: $f"; node --check "$f" 2>&1 | head -3; fail=1; fi
+          done < <(find out -name '*.js' -type f)
+          exit $fail
 
       - uses: actions/upload-pages-artifact@v3
         with:
