@@ -1,25 +1,36 @@
-import concurrent.futures as cf, os, sys, urllib.request, urllib.parse
+import concurrent.futures as cf, os, sys, time, urllib.request, urllib.parse
 BASE="https://miraj-7ng.pages.dev"
+UA=("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
+    "Chrome/126.0 Safari/537.36")
 paths=[p.strip() for p in open("live-paths.txt",encoding="utf-8") if p.strip()]
 OUT="tree"
-bad=[]
 def get(p):
     url=BASE+"/"+urllib.parse.quote(p)
-    req=urllib.request.Request(url,headers={"User-Agent":"miraj-preview-build/1.0"})
-    try:
-        with urllib.request.urlopen(req,timeout=30) as r:
-            b=r.read()
-            if r.status!=200: return (p,r.status)
-    except Exception as e:
-        return (p,str(e)[:40])
-    fp=os.path.join(OUT,p)
-    d=os.path.dirname(fp)
-    if d: os.makedirs(d,exist_ok=True)
-    open(fp,"wb").write(b)
-    return (p,200)
-with cf.ThreadPoolExecutor(max_workers=8) as ex:
+    last=None
+    for attempt in range(4):
+        req=urllib.request.Request(url,headers={
+            "User-Agent":UA,
+            "Accept":"*/*",
+            "Accept-Language":"ar,en;q=0.9",
+            "Referer":BASE+"/"})
+        try:
+            with urllib.request.urlopen(req,timeout=40) as r:
+                b=r.read()
+                if r.status==200:
+                    fp=os.path.join(OUT,p)
+                    d=os.path.dirname(fp)
+                    if d: os.makedirs(d,exist_ok=True)
+                    open(fp,"wb").write(b)
+                    return (p,200)
+                last=r.status
+        except Exception as e:
+            last=str(e)[:40]
+        time.sleep(0.6*(attempt+1))
+    return (p,last)
+bad=[]
+with cf.ThreadPoolExecutor(max_workers=6) as ex:
     for p,code in ex.map(get,paths):
         if code!=200: bad.append((p,code))
 print("ملفات:",len(paths),"| فشل:",len(bad))
 if bad:
-    print(bad[:20]); sys.exit(1)
+    print(bad[:15]); sys.exit(1)
