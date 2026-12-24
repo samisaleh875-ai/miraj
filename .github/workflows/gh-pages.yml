@@ -301,7 +301,7 @@ jobs:
               rel = p[len('/withaq/'):]
               d = os.path.join('redirect', 'withaq', rel)
               os.makedirs(d, exist_ok=True)
-              open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(head + mid + tail.format(u=u))
+              open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(head + mid + tail.replace('{u}', u))
               n += 1
           print('withaq redirects:', n)
           PY4
