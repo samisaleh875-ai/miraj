@@ -10,6 +10,10 @@ on:
       - 'extra-root.tar.gz'
       - 'extra-files.tar.gz'
       - '.github/workflows/gh-pages.yml'
+      - 'home/**'
+      - 'site/**'
+      - 'gh-overlay/**'
+      - 'extra-gh.tar.gz'
   workflow_dispatch:
 
 permissions:
