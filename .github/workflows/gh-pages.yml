@@ -35,7 +35,18 @@ jobs:
           tar xzf extra-root.tar.gz -C out
           tar xzf extra-files.tar.gz -C out
           for f in tree-live/*.tar.gz; do echo "فك $f"; tar xzf "$f" -C out; done
-          for f in tree-live/*.tar; do echo "فك $f"; tar xf "$f" -C out; done
+          # الأجزاء اللي اتقسمت بـsplit لازم تتلزق قبل الفك (كل جزء لوحده ناقص)
+          if [ -f tree-live/miraj-live-A-00 ]; then
+            cat tree-live/miraj-live-A-00 tree-live/miraj-live-A-01 > /tmp/A.tar
+            tar xf /tmp/A.tar -C out && echo "فك A (ملزوق)"
+          fi
+          if [ -f tree-live/miraj-live-C-withaq-doc-00 ]; then
+            cat tree-live/miraj-live-C-withaq-doc-00 tree-live/miraj-live-C-withaq-doc-01 > /tmp/Cd.tar
+            tar xf /tmp/Cd.tar -C out && echo "فك withaq/documentary (ملزوق)"
+          fi
+          for f in tree-live/miraj-live-B-bookrender.tar tree-live/miraj-live-C-withaq-rest.tar; do
+            [ -f "$f" ] || continue; echo "فك $f"; tar xf "$f" -C out
+          done
           rm -f out/_redirects out/_routes.json out/live-paths.txt
           # الرئيسية: كانت بتتولد بـFunction على كلاود فلير — هنا نسخة ثابتة منها
           if [ -f home/index.html ]; then cp home/index.html out/index.html; fi
