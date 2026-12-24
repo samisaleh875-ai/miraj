@@ -52,6 +52,12 @@ jobs:
           # الرئيسية: كانت بتتولد بـFunction على كلاود فلير — هنا نسخة ثابتة منها
           if [ -f home/index.html ]; then cp home/index.html out/index.html; fi
           if [ ! -f out/404.html ]; then cp out/index.html out/404.html; fi
+          # مسارات كانت بتتولد بـFunctions: نسخة من الغلاف عشان تفتح وتشتغل في المتصفح
+          for d in search library sections authors series shelf app libraries; do
+            if [ ! -e "out/$d/index.html" ] && [ ! -e "out/$d.html" ]; then
+              mkdir -p "out/$d"; cp out/index.html "out/$d/index.html"
+            fi
+          done
           test -f out/index.html
           echo "ملفات: $(find out -type f | wc -l)"
 
@@ -99,6 +105,7 @@ jobs:
               if sfx in {'.html','.htm','.js'}:
                   for a in ('withaq-v1','sami-mark','jannat-v1'):
                       s = s.replace('/miraj/brand/' + a + '/', '/miraj/withaq/brand/' + a + '/')
+              s = s.replace('https://miraj-7ng.pages.dev', 'https://samisaleh875-ai.github.io/miraj')
               s = s.replace(OLD, NEW)
               # أي لينك مطلق على أصل الحساب لازم يبقى تحت /miraj/
               s = re.sub(r'https://samisaleh875-ai\.github\.io/(?!miraj/)', NEW, s)
