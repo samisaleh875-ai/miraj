@@ -1,0 +1,84 @@
+/* Sami — install-as-app UI (RTL, light) v1 */
+.si-card{--si:#4c2c92;--si2:#7a55d6;--sibg:#f5f2fb;--sil:#e6dff5;direction:rtl;text-align:right;
+  background:#fff;color:#191527;border:1px solid var(--sil);border-radius:20px;padding:16px 16px 18px;
+  box-shadow:0 2px 10px rgba(58,38,110,.07),0 1px 3px rgba(58,38,110,.05);font-family:"Noto Naskh Arabic","Traditional Arabic",Tahoma,sans-serif;font-size:18px;line-height:1.85;box-sizing:border-box}
+.si-card *{box-sizing:border-box}
+.si-h{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.si-h .si-ic{width:46px;height:46px;flex:none;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--si),var(--si2));color:#fff;font-size:22px;font-weight:700}
+.si-h b{display:block;font-size:20px;line-height:1.5;color:#191527}
+.si-h small{display:block;font-size:15px;color:#5b5473;line-height:1.6}
+.si-tabs{display:flex;gap:8px;background:var(--sibg);border:1px solid var(--sil);border-radius:14px;padding:5px;margin-bottom:14px}
+.si-tab{flex:1;border:0;background:transparent;color:#4b4566;font:inherit;font-size:17px;font-weight:700;padding:10px 6px;border-radius:11px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px}
+.si-tab[aria-selected="true"]{background:#fff;color:var(--si);box-shadow:0 1px 4px rgba(58,38,110,.14)}
+.si-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;border:0;border-radius:14px;padding:15px 14px;font:inherit;font-size:19px;font-weight:700;
+  background:linear-gradient(135deg,var(--si),var(--si2));color:#fff;text-decoration:none;cursor:pointer;margin:4px 0 10px}
+.si-btn.ghost{background:#fff;color:var(--si);border:2px solid var(--sil)}
+.si-hint{font-size:15px;color:#5b5473;line-height:1.75;margin:2px 0 12px;background:var(--sibg);border:1px solid var(--sil);border-radius:12px;padding:10px 12px}
+.si-hint.warn{background:#fdf3e0;border-color:#f0e0b0;color:#7a5b00}
+.si-steps{margin:0;padding:0;list-style:none;counter-reset:si}
+.si-steps>li{counter-increment:si;position:relative;padding-inline-start:38px;margin:0 0 12px;font-size:17px;line-height:1.8}
+.si-steps>li::before{content:counter(si);position:absolute;inset-inline-start:0;top:2px;width:26px;height:26px;border-radius:50%;background:var(--sibg);border:1px solid var(--sil);color:var(--si);font-size:14px;font-weight:700;display:grid;place-items:center}
+.si-k{font-family:system-ui,Segoe UI,Tahoma,sans-serif;font-size:15px;background:#f2eefb;border:1px solid #ddd3f3;border-radius:7px;padding:1px 6px;white-space:nowrap;direction:ltr;unicode-bidi:isolate;display:inline-block}
+.si-br{border:1px solid var(--sil);border-radius:16px;padding:12px 14px;margin:0 0 12px;background:#fcfbff}
+.si-br h4,.si-br summary{margin:0 0 8px;font-size:17px;color:var(--si);display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer;flex-wrap:wrap}
+.si-br summary{list-style:none;margin:0}
+.si-br summary::-webkit-details-marker{display:none}
+.si-br summary::after{content:"▾";margin-inline-start:auto;font-size:14px;color:#7a6fa0}
+.si-br[open] summary::after{content:"▴"}
+.si-br[open] summary{margin-bottom:8px}
+.si-mock{background:#eef0f6;border:1px solid #dde1ec;border-radius:11px;padding:6px;margin:6px 0 10px;margin-inline-start:0;margin-inline-end:auto;max-width:250px}
+.si-bar{display:flex;gap:4px;justify-content:flex-end;padding:2px 4px 6px;direction:ltr}
+.si-bar i{width:7px;height:7px;border-radius:50%;background:#c3c9d8}
+.si-bar i.on{background:var(--si);box-shadow:0 0 0 4px #d9d0f2}
+.si-menu{background:#fff;border-radius:8px;border:1px solid #dfe3ee;overflow:hidden;direction:ltr;font-family:system-ui,Segoe UI,Tahoma,sans-serif;font-size:12px}
+.si-menu span{display:block;padding:5px 9px;color:#6b7280;border-bottom:1px solid #f0f2f7}
+.si-menu span:last-child{border-bottom:0}
+.si-menu span.on{background:#efe9fb;color:#3f2a86;font-weight:700}
+.si-foot{font-size:14px;color:#6b6280;margin:10px 0 0;line-height:1.7}
+.si-sheet{position:fixed;inset:0;z-index:99999;background:rgba(20,12,40,.45);display:flex;align-items:flex-end;justify-content:center;padding:0}
+@media(min-width:640px){.si-sheet{align-items:center;padding:24px}}
+.si-sheet[hidden]{display:none}
+.si-sheet .si-in{width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;position:relative}
+@media(min-width:640px){.si-sheet .si-in{border-radius:22px}}
+.si-x{position:absolute;inset-inline-start:10px;top:10px;width:36px;height:36px;border-radius:50%;border:0;background:#f0ecf8;color:#4b4566;font-size:20px;cursor:pointer;display:grid;place-items:center;z-index:2}
+.si-ok{background:#e3f7ec;border:1px solid #bfe8d2;color:#12683e;border-radius:12px;padding:10px 12px;font-size:16px;margin:0 0 10px}
+
+/* ---- dark variant (sites with a dark theme, e.g. وِثاق / شطرنج) ---- */
+.si-card.si-dark{--si:#e0b84a;--si2:#e0b84a;--sibg:#0e2a38;--sil:#17455a;background:#0d1524;color:#e6f1f5;border-color:#17455a;box-shadow:0 2px 14px rgba(0,0,0,.45)}
+.si-card.si-dark .si-h b{color:#e6f1f5}
+.si-card.si-dark .si-h small{color:#9dbcc8}
+.si-card.si-dark .si-h .si-ic{background:linear-gradient(135deg,#e0b84a,#e0b84a);color:#0b1d27}
+.si-card.si-dark .si-tabs{background:#0e2a38;border-color:#17455a}
+.si-card.si-dark .si-tab{color:#cfe0e8}
+.si-card.si-dark .si-tab[aria-selected="true"]{background:#14394a;color:#f0d68a;box-shadow:none}
+.si-card.si-dark .si-btn{background:linear-gradient(135deg,#e0b84a,#e0b84a);color:#0b1d27}
+.si-card.si-dark .si-btn.ghost{background:transparent;color:#f0d68a;border-color:#3a4a68}
+.si-card.si-dark .si-hint{background:#0e2a38;border-color:#17455a;color:#a9b8cd}
+.si-card.si-dark .si-hint.warn{background:#2a2313;border-color:#4a3d1c;color:#f0d68a}
+.si-card.si-dark .si-br{background:#0f1828;border-color:#17455a}
+.si-card.si-dark .si-br h4,.si-card.si-dark .si-br summary{color:#f0d68a}
+.si-card.si-dark .si-k{background:#14394a;border-color:#17455a;color:#e6f1f5}
+.si-card.si-dark .si-mock{background:#0a1220;border-color:#1d2a41}
+.si-card.si-dark .si-menu{background:#111c2e;border-color:#17455a}
+.si-card.si-dark .si-menu span{color:#8fa1ba;border-color:#1b2740}
+.si-card.si-dark .si-menu span.on{background:#1c2b45;color:#f0d68a}
+.si-card.si-dark .si-bar i{background:#31425f}
+.si-card.si-dark .si-bar i.on{background:#e0b84a;box-shadow:0 0 0 4px #3a3320}
+.si-card.si-dark .si-steps>li::before{background:#14394a;border-color:#17455a;color:#f0d68a}
+.si-card.si-dark .si-foot{color:#93a3ba}
+.si-card.si-dark .si-ok{background:#12291d;border-color:#1f4a33;color:#8fe0b0}
+.si-card.si-dark .si-x{background:#14394a;color:#cfe0e8}
+.si-sheet.si-dark{background:rgba(4,8,16,.72)}
+
+/* highlight when the steps are revealed */
+.si-br.si-flash{box-shadow:0 0 0 3px rgba(122,85,214,.45);transition:box-shadow .25s}
+.si-card.si-dark .si-br.si-flash{box-shadow:0 0 0 3px rgba(224, 184, 74,.5)}
+/* wide screens: mock menu beside the steps instead of a big empty block */
+@media(min-width:700px){
+  .si-br{display:grid;grid-template-columns:minmax(0,1fr) 268px;column-gap:20px;align-items:start}
+  .si-br h4,.si-br summary{grid-column:1/-1}
+  .si-br .si-mocks{grid-column:2;grid-row:2;display:flex;flex-direction:column;gap:8px}
+  .si-br .si-mock{margin:0}
+  .si-br .si-steps{grid-column:1;grid-row:2;align-self:start}
+  .si-br .si-foot{grid-column:1/-1;margin-top:10px}
+}

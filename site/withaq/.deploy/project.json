@@ -1,0 +1,49 @@
+{
+  "id": "withaq",
+  "name_ar": "وِثاق",
+  "url": "https://withaq-ez4.pages.dev",
+  "repo": "samisaleh875-ai/withaq",
+  "platform": "cloudflare-pages",
+  "platform_project": "withaq",
+  "branch": "main",
+  "deploy_root": ".",
+  "require": {
+    "core": [
+      "index.html",
+      "robots.txt"
+    ],
+    "dirs": [],
+    "functions": false
+  },
+  "pages": [
+    "/"
+  ],
+  "api": [],
+  "widths": [
+    360,
+    1440
+  ],
+  "max_requests": 300,
+  "last_deploy": {
+    "at": "2026-12-21T20:39:59Z",
+    "by": "deploy.mjs",
+    "result": "rolled_back",
+    "deployment_id": "c22a2827-0941-4fe2-a987-778c3e682dd1",
+    "rolled_back_to": "472e9076",
+    "seconds_after_deploy": 21
+  },
+  "approved": {
+    "version": "b0ec8d8fe237",
+    "commit": "b0ec8d8fe23717a66d0b2c586bb96a9d50f1bf8c",
+    "tree_hash": "7ffdc00b6a78ae1c5480b9caf9c714ec66777eac9b9e8613402dfbd130ed5067",
+    "files": 767,
+    "approved_at": "2026-12-21T20:39:08Z",
+    "snapshot": "/workspace/fix/withaq/.deploy/approved/b0ec8d8fe237/withaq-b0ec8d8fe237.tar.gz"
+  },
+  "last_check": {
+    "at": "2026-12-21T20:39:59Z",
+    "result": "fail",
+    "failures": 1,
+    "report": "/workspace/fix/withaq/.deploy/reports/verify-after-rollback-2026-12-21T20-39-08.json"
+  }
+}

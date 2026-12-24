@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://withaq-ez4.pages.dev/sitemap.xml

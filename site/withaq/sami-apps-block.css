@@ -1,0 +1,26 @@
+/* بلوك «تطبيقاتي» — نسخة موحّدة لكل مواقع سامي */
+.sami-apps{width:100%;max-width:1100px;box-sizing:border-box;margin:22px auto 10px;padding:0 16px;direction:rtl;text-align:right;font-family:inherit}
+.sami-apps details{background:var(--sc-panel,#fffdf8);border:1px solid var(--sc-line,#e2dccb);border-radius:16px;padding:6px 14px;box-sizing:border-box}
+.sami-apps summary{cursor:pointer;font-size:20px;font-weight:900;padding:12px 4px;list-style:none;display:flex;align-items:center;gap:10px;color:var(--sc-ink,#1d2a24)}
+.sami-apps summary::-webkit-details-marker{display:none}
+.sami-apps summary .sa-ic{font-size:20px;line-height:1}
+.sami-apps summary b{font-weight:900;opacity:.7}
+.sa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;padding:10px 2px 16px}
+.sa-card{display:flex;align-items:center;gap:12px;padding:13px 14px;border:1px solid var(--sc-line,#e2dccb);border-radius:14px;background:var(--sc-panel2,#f6f2e8);color:inherit;text-decoration:none;min-height:84px;box-sizing:border-box;transition:transform .12s ease}
+.sa-card:hover{transform:translateY(-1px)}
+.sa-ico{width:46px;height:46px;border-radius:12px;object-fit:cover;flex:0 0 auto;background:#fff}
+.sa-txt{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.sa-name{font-size:18px;font-weight:900;line-height:1.35}
+.sa-desc{font-size:15px;opacity:.85;line-height:1.45}
+.sa-meta{font-size:13.5px;opacity:.65}
+.sa-dl{font-size:16px;font-weight:900;padding:10px 16px;border-radius:999px;background:var(--sc-accent,#0b5c88);color:#fff;flex:0 0 auto;white-space:nowrap}
+@media(max-width:640px){
+  .sami-apps{margin:18px auto 10px;padding:0 12px}
+  .sami-apps details{padding:4px 10px}
+  .sami-apps summary{font-size:19px}
+  .sa-grid{grid-template-columns:1fr;gap:10px}
+  .sa-card{min-height:0;padding:12px}
+  .sa-name{font-size:17px}
+  .sa-desc{font-size:14.5px}
+  .sa-dl{font-size:15px;padding:9px 14px}
+}
