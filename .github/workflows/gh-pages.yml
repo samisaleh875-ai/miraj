@@ -87,6 +87,9 @@ jobs:
               o = s
               for rx, rep in rules:
                   s = rx.sub(rep, s)
+              if p.suffix.lower() in {'.html', '.htm', '.js'}:
+                  for a in ('withaq-v1', 'sami-mark', 'jannat-v1'):
+                      s = s.replace('/miraj/brand/' + a + '/', '/miraj/withaq/brand/' + a + '/')
               if p.suffix.lower() == '.js' and ROUTE_OLD in s:
                   s = s.replace(ROUTE_OLD, ROUTE_NEW)
               s = s.replace(OLD, NEW)
