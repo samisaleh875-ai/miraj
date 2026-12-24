@@ -240,6 +240,73 @@ jobs:
           touch out/.nojekyll
           echo "ملفات نهائية: $(find out -type f | wc -l)"
 
+
+      # ٢٤ ديسمبر ٢٠٢٦ — إصلاحان على نسخة جيت هاب: زر الألوان (إطار زي الأيقونات + نقطة ألوان) وبحث في المتصفح
+      - name: إصلاح زر الألوان + بحث في المتصفح فوق books-index
+        run: |
+          set -euo pipefail
+          cat >> out/style.css <<'CSSX'
+
+          /* زر الألوان = نفس إطار الأيقونات + نقطة ألوان، من غير شعار مكرر */
+          header .sc-colorbtn{width:42px!important;height:42px!important;min-width:42px!important;margin:0!important;box-shadow:none!important}
+          .sc-colorbtn.sc-colorbtn{width:42px!important;height:42px!important;min-width:42px!important;
+            border-radius:11px!important;border:1px solid var(--gold-soft,rgba(228,192,121,.35))!important;
+            background:var(--panel,rgba(255,255,255,.04))!important;box-shadow:none!important;
+            padding:0!important;margin:0!important;overflow:hidden!important;display:grid!important;place-items:center!important;position:relative}
+          .sc-colorbtn.sc-colorbtn::after{content:'';display:block;width:19px;height:19px;border-radius:50%;
+            background:conic-gradient(#e4572e 0 25%,#f3c13a 0 50%,#2f9e6f 0 75%,#3a7bd5 0)}
+          .sc-colorbtn img,.sc-colorbtn svg{display:none!important}
+          @media(max-width:430px){
+            .sc-colorbtn.sc-colorbtn{width:34px!important;height:34px!important;min-width:34px!important;border-radius:9px!important}
+            .sc-colorbtn.sc-colorbtn::after{width:16px;height:16px}
+            header .sc-colorbtn{width:34px!important;height:34px!important;min-width:34px!important}}
+          CSSX
+          python3 - <<'PY6'
+          import io
+          SNIP = r'''<script>(function(){
+          var IDX=null, BOX=null;
+          function load(){ if(IDX) return IDX; IDX=fetch('/miraj/books-index.json').then(function(r){return r.json();}).catch(function(){return [];}); return IDX; }
+          function box(){
+            if(BOX && document.body.contains(BOX)) return BOX;
+            BOX=document.getElementById('mj-sr');
+            if(!BOX){ BOX=document.createElement('section'); BOX.id='mj-sr'; BOX.dir='rtl';
+              BOX.style.cssText='padding:22px 16px;max-width:1100px;margin:0 auto;text-align:right';
+              var host=document.querySelector('main')||document.body; host.insertBefore(BOX, host.firstChild?host.firstChild.nextSibling:null); }
+            return BOX;
+          }
+          function run(v){
+            v=(v||'').trim(); if(v.length<2){ if(BOX) BOX.innerHTML=''; return; }
+            load().then(function(list){
+              var q=v.toLowerCase();
+              var hits=(list||[]).filter(function(b){ return (b[1]&&String(b[1]).toLowerCase().indexOf(q)>-1)||(b[2]&&String(b[2]).toLowerCase().indexOf(q)>-1); }).slice(0,40);
+              var h='<h2 style="margin:8px 0 14px;font-size:20px">نتائج «'+v+'» — '+hits.length+'</h2>';
+              if(!hits.length) h+='<p style="opacity:.75">مفيش نتائج. جرّب كلمة تانية.</p>';
+              h+=hits.map(function(b){ return '<a href="/miraj/book/'+encodeURIComponent(b[0])+'.html" style="display:block;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08);color:#e9d8a6;text-decoration:none">'+b[1]+' <span style="opacity:.6;font-size:13px">— '+(b[2]||'')+'</span></a>'; }).join('');
+              box().innerHTML=h;
+            });
+          }
+          function bind(){
+            var inputs=document.querySelectorAll('input[type=search],input[name=q],#q');
+            Array.prototype.forEach.call(inputs,function(inp){
+              if(inp.__mj) return; inp.__mj=1;
+              var t=null;
+              inp.addEventListener('input',function(){ clearTimeout(t); var v=inp.value; t=setTimeout(function(){ run(v); },220); });
+            });
+          }
+          document.addEventListener('submit',function(e){ var f=e.target; if(!f||!f.querySelector) return;
+            var q=f.querySelector('#q')||f.querySelector('input[name=q]')||f.querySelector('input[type=search]');
+            if(!q) return; e.preventDefault(); e.stopPropagation(); run(q.value); },true);
+          document.addEventListener('DOMContentLoaded',bind); window.addEventListener('load',bind);
+          })();</script>'''
+          import glob
+          n = 0
+          for f in ['out/index.html'] + glob.glob('out/*/index.html'):
+              try: s = open(f, encoding='utf-8').read()
+              except Exception: continue
+              if 'mj-sr' in s or '</body>' not in s: continue
+              open(f, 'w', encoding='utf-8').write(s.replace('</body>', SNIP + '</body>', 1)); n += 1
+          print('بحث في المتصفح:', n, 'صفحة')
+          PY6
       - name: فحص صياغة كل JS + منع البادئة المزدوجة
         run: |
           set -euo pipefail
