@@ -102,6 +102,8 @@ jobs:
               files += 1; o = s
               for rx, rep in rules_for(sfx): s = rx.sub(rep, s)
               if sfx == '.js' and ROUTE_OLD in s: s = s.replace(ROUTE_OLD, ROUTE_NEW)
+              if sfx == '.js':
+                  s = s.replace(r'pathname.match(/^\/book\/(.+)$/)', r'pathname.match(/^\/(?:miraj\/)?book\/(.+?)(?:\.html)?$/)')
               if sfx in {'.html','.htm','.js'}:
                   for a in ('withaq-v1','sami-mark','jannat-v1'):
                       s = s.replace('/miraj/brand/' + a + '/', '/miraj/withaq/brand/' + a + '/')
