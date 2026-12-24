@@ -53,20 +53,49 @@ jobs:
           if [ -f home/index.html ]; then cp home/index.html out/index.html; fi
           if [ ! -f out/404.html ]; then cp out/index.html out/404.html; fi
           # مسارات كانت بتتولد بـFunctions: نسخة من الغلاف عشان تفتح وتشتغل في المتصفح
-          # البحث: الفورم كان بيروح لمسار بيتولد بـFunction — نخليه يشتغل في المتصفح بالـhash
+          # البحث: الفورم كان بيروح لمسار بيتولد بـFunction — بقى بحث في المتصفح على books-index.json
           python3 - <<'PY2'
           import glob
-          SNIP = ('<script>(function(){document.addEventListener("submit",function(e){'
-                  'var f=e.target;if(!f||!f.querySelector)return;var q=f.querySelector("#q")||f.querySelector("input[name=q]");'
-                  'if(!q)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();var v=(q.value||"").trim();if(!v)return;'
-                  'location.hash="#/search/"+encodeURIComponent(v);},true);})();</script>')
+          SNIP = """<script>(function(){
+          var IDX=null;
+          function load(){ if(IDX) return IDX; IDX=fetch('/miraj/books-index.json').then(function(r){return r.json();}).catch(function(){return [];}); return IDX; }
+          function render(v,hits){
+            var box=document.getElementById('mj-sr');
+            if(!box){ box=document.createElement('section'); box.id='mj-sr'; box.dir='rtl';
+              box.style.cssText='padding:24px 16px;max-width:1100px;margin:0 auto;text-align:right';
+              var host=document.querySelector('main')||document.body; host.insertBefore(box, host.firstChild.nextSibling);
+            }
+            var h='<h2 style="margin:8px 0 16px;font-size:22px">نتائج البحث عن «'+v+'» — '+hits.length+'</h2>';
+            if(!hits.length){ h+='<p style="opacity:.8">مفيش نتائج. جرّب كلمة تانية.</p>'; }
+            h+=hits.map(function(b){ return '<a href="/miraj/book/'+encodeURIComponent(b[0])+'.html" style="display:block;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08);color:#e9d8a6;text-decoration:none">'+b[1]+' <span style="opacity:.65;font-size:13px">— '+(b[2]||'')+'</span></a>'; }).join('');
+            box.innerHTML=h; box.scrollIntoView({behavior:'smooth',block:'start'});
+          }
+          function run(v){
+            v=(v||'').trim(); if(!v) return;
+            load().then(function(list){
+              var q=v.toLowerCase();
+              var hits=(list||[]).filter(function(b){ return (b[1]&&String(b[1]).toLowerCase().indexOf(q)>-1)||(b[2]&&String(b[2]).toLowerCase().indexOf(q)>-1); }).slice(0,60);
+              render(v,hits);
+            });
+          }
+          document.addEventListener('submit',function(e){
+            var f=e.target; if(!f||!f.querySelector) return;
+            var q=f.querySelector('#q')||f.querySelector('input[name=q]'); if(!q) return;
+            e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); run(q.value);
+          },true);
+          document.addEventListener('click',function(e){
+            var b=e.target.closest&&e.target.closest('[data-goto-search] button,[data-goto-search] [type=submit]');
+            if(!b) return; var f=b.closest('[data-goto-search]'); var q=f&&f.querySelector('#q');
+            if(!q) return; e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); run(q.value);
+          },true);
+          })();</script>"""
           n=0
           for f in glob.glob('out/index.html')+glob.glob('out/*/index.html'):
               s2=open(f,encoding='utf-8').read()
-              if 'location.hash="#/search/"' in s2: continue
+              if 'mj-sr' in s2: continue
               if '</body>' in s2:
                   open(f,'w',encoding='utf-8').write(s2.replace('</body>', SNIP+'</body>',1)); n+=1
-          print('بحث: اتحقن في', n, 'صفحة')
+          print('بحث في المتصفح: اتحقن في', n, 'صفحة')
           PY2
           for d in search library sections authors series shelf app libraries; do
             if [ ! -e "out/$d/index.html" ] && [ ! -e "out/$d.html" ]; then
