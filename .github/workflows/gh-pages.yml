@@ -39,7 +39,6 @@ jobs:
           # HTML/XML/SVG: إعادة كتابة خصائص المسارات المطلقة
           html_rules = [
               (re.compile(r'(href|src|action|content)="/(?!/)'), r'\1="/miraj/'),
-              (re.compile(r'(href|src|action|content)="/(?!/)'), r'\1="/miraj/'),
               (re.compile(r'"src":\s*"/(?!/)'), '"src": "/miraj/'),
               (re.compile(r'url\(/(?!/)'), 'url(/miraj/'),
           ]
@@ -107,6 +106,12 @@ jobs:
             if ! node --check "$f" >/dev/null 2>&1; then echo "::error::JS syntax error: $f"; node --check "$f" 2>&1 | head -3; fail=1; fi
           done < <(find out -name '*.js' -type f)
           exit $fail
+
+      - name: Guard against double prefix
+        run: |
+          set -euo pipefail
+          if grep -rl "/miraj/miraj/" out | head -5 | grep -q .; then echo "::error::double /miraj/ prefix"; exit 1; fi
+          echo "no double prefix"
 
       - uses: actions/upload-pages-artifact@v3
         with:
