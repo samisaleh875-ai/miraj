@@ -119,6 +119,11 @@ jobs:
             ( cd site && find . -type f ! -path './index.html' ! -name '*.css' ! -name '*.js' \( -name '*.html' -o -name '*.htm' -o -name '*.json' -o -name '*.webp' -o -name '*.png' -o -name '*.jpg' -o -name '*.svg' -o -name '*.ico' -o -name '*.woff2' \) -print0 |
                 while IFS= read -r -d '' f; do mkdir -p "../out/$(dirname "$f")"; cp -f "$f" "../out/$f"; done )
             echo "site overlay: صفحات html = $(find out -name '*.html' | wc -l)"
+            # CSS/JS: نملأ الناقص بس — منلمسش الموجود (style.css/app.js بتاع اللايف)
+            ( cd site && find . -type f \( -name '*.css' -o -name '*.js' \) -print0 |
+                while IFS= read -r -d '' f; do
+                  if [ ! -e "../out/$f" ]; then mkdir -p "../out/$(dirname "$f")"; cp -f "$f" "../out/$f"; echo "  + $f"; fi
+                done )
           fi
 
           # ٢) صور الغلاف الناقصة + موجّه 404
@@ -129,6 +134,7 @@ jobs:
 
           # ٢ب) صفحة «مختارات مِعراج» بدل لينك الأكثر قراءة اللي كان ٤٠٤
           python3 gh-build/make-most-read.py out
+          python3 gh-build/make-missing-pages.py out
           python3 - <<'PY4'
           import glob, re
           NEW = ('<a href="/miraj/most-read/" data-i18n="nav:/most-read">'
