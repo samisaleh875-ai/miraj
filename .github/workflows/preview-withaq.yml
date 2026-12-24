@@ -27,6 +27,7 @@ jobs:
           set -euo pipefail
           mkdir -p tree
           tar xzf extra-files.tar.gz -C tree
+          tar xzf extra-root.tar.gz -C tree
           echo "من التاربول: $(tar tzf extra-files.tar.gz | wc -l) ملف"
       - name: إضافة وِثاق
         run: |
