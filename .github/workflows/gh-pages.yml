@@ -58,7 +58,7 @@ jobs:
           import glob
           SNIP = ('<script>(function(){document.addEventListener("submit",function(e){'
                   'var f=e.target;if(!f||!f.querySelector)return;var q=f.querySelector("#q")||f.querySelector("input[name=q]");'
-                  'if(!q)return;e.preventDefault();var v=(q.value||"").trim();if(!v)return;'
+                  'if(!q)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();var v=(q.value||"").trim();if(!v)return;'
                   'location.hash="#/search/"+encodeURIComponent(v);},true);})();</script>')
           n=0
           for f in glob.glob('out/index.html')+glob.glob('out/*/index.html'):
