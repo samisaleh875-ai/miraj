@@ -161,6 +161,9 @@ jobs:
           html_rules = [
               (re.compile(r'(href|src|action|content|data-[a-z-]+)="/(?!/|miraj/)'), r'\1="/miraj/'),
               (re.compile(r'url\(/(?!/|miraj/)'), 'url(/miraj/'),
+              # مسارات مطلقة جوه سكربتات الصفحة نفسها (fetch('/counts.json') وأمثاله)
+              (re.compile(r"(['\"])/(?!/|miraj/)([A-Za-z0-9_.-]+\.(?:json|webmanifest))\1"), r'\1/miraj/\2\1'),
+              (re.compile(r"(['\"])/(?!/|miraj/)(img|data|covers|brand|vendor|pdfjs|ocr|meta|i18n)/"), r'\1/miraj/\2/'),
           ]
           css_rules = [(re.compile(r'url\(/(?!/|miraj/)'), 'url(/miraj/')]
           js_rules = [
