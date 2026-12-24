@@ -1,0 +1,14 @@
+/* ===== هوية «جنة القرءان» — الوضع الليلي (وثاق) =====
+   نسخة ١٣ ديسمبر ٢٠٢٦ — متوافقة مع لوحة جنة القرءان الليلية
+   (#0b1d27 / #0e2a38 / #10333f + فيروزي #7fdfe0 + ذهبي #e0b84a + نص #e6f1f5).
+   استبدل ملف jq-brand-dark.css الموجود على الموقع بالملف ده بالحرف، وأعد النشر.
+   ===== */
+:root{
+  --jq-bg1:#0b1d27; --jq-bg2:#0e2a38; --jq-card:#10333f;
+  --jq-line:#1d4a5c; --jq-ink:#e6f1f5; --jq-muted:#9bb8c4;
+  --jq-primary:#7fdfe0; --jq-primary2:#9fe3ef; --jq-primaryD:#5fd3e0;
+  --jq-gold:#e0b84a; --jq-on:#08171d; --jq-teal:#7fdfe0;
+  --jq-head:linear-gradient(165deg,#0e2a38 0%,#10333f 60%,#17455a 130%);
+}
+::selection{background:#e0b84a;color:#08171d}
+:focus-visible{outline:3px solid var(--jq-gold);outline-offset:2px}

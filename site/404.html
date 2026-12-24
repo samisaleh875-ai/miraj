@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>الصفحة مش موجودة | مِعراج</title>
+<meta name="google-site-verification" content="a4AKviGNG7G09kk4qwze0Lu9gkxfmzJnnseunTk5_A0">
+<style>
+:root{--ink:#0f2a2e;--mut:#6b6357;--bg:#faf7f0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#222;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:24px}
+.box{max-width:560px;text-align:center;background:#fff;border:1px solid #e6e0d4;border-radius:16px;padding:34px 26px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+h1{font-size:26px;margin:0 0 10px;color:var(--ink)}
+p{line-height:2;color:var(--mut);margin:0 0 18px}
+a.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;border-radius:10px;padding:11px 20px;font-weight:700}
+a.alt{display:inline-block;margin-inline-start:10px;color:var(--ink);text-decoration:underline;padding:11px 6px}
+.code{font-size:64px;font-weight:800;color:#d8c98f;line-height:1;margin:0 0 6px}
+</style>
+</head>
+<body>
+<main class="box">
+<p class="code">404</p>
+<h1>الصفحة دي مش موجودة</h1>
+<p>يمكن الرابط قديم أو مكتوب غلط. تقدر ترجع للمكتبة وتدوّر على الكتاب من البحث.</p>
+<a class="btn" href="/">رجوع للمكتبة</a>
+<a class="alt" href="/novels">الروايات</a>
+</main>
+<script src="/sami-a11y.js" defer></script>
+<script>
+(function(){
+  try{
+    var m=location.pathname.match(/^\/book\/(.+?)\/?$/);
+    if(!m)return;
+    var box=document.querySelector('.box');if(!box)return;
+    var h=box.querySelector('h1'),p=box.querySelector('p:not(.code)');
+    if(h)h.textContent='الكتاب ده مش متاح في مِعراج دلوقتي';
+    if(p)p.textContent='يمكن الكتاب اتشال من المكتبة، أو الرابط قديم. جرّب تدوّر عليه بالاسم في المكتبة.';
+    var a=box.querySelector('a.btn');if(a){a.textContent='ابحث في المكتبة';a.href='/#/search';}
+    document.title='الكتاب مش متاح | مِعراج';
+    box.setAttribute('data-hidden-book','1');
+  }catch(e){}
+})();
+</script>
+<nav aria-label="مواقعي" style="display:flex;justify-content:center;margin:18px auto 6px;padding:12px 14px 0;border-top:1px solid rgba(255,255,255,.12);font-size:12.5px;line-height:1.9;"><a href="https://rawabti.pages.dev/" target="_blank" rel="noopener" style="text-decoration:none;opacity:.85;">كل روابطي</a></nav>
+<script src="/sami-colors.js" defer></script>
+<link rel="stylesheet" href="/sami-colors.css?v=m1"><script src="/sami-colors.js?v=m1" data-site="miraj" data-name="مِعراج" data-icon="/brand/miraj-v1/icon-192.png" defer></script><script src="/sami-header.js?v=m1" data-site="miraj" data-name="مِعراج" data-icon="/brand/miraj-v1/icon-192.png" data-nobrand="1" data-lang="existing" data-install="existing" defer></script></body>
+</html>

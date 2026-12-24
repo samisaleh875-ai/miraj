@@ -1,0 +1,14 @@
+[
+{
+"code": "ar",
+"name": "العربية",
+"dir": "rtl",
+"loc": "ar-EG"
+},
+{
+"code": "en",
+"name": "English",
+"dir": "ltr",
+"loc": "en"
+}
+]

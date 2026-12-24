@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<script>(function(){try{var L=window.localStorage,g=function(k){try{return JSON.parse(L.getItem(k)||'null')}catch(e){return null}};var s=g('sami.a11y.v2')||g('sami.a11y.v1')||g('jq_theme');var p=s&&s.palette?s.palette:(typeof s==='string'?s:null);if(p)document.documentElement.setAttribute('data-jqt',p);}catch(e){}})();</script>
+<meta name="google-site-verification" content="frUmbP6bc0FECl_uMYOinpgCl_LzohXf8MRw045uj6A" />
+<meta charset="UTF-8">
+<meta name="theme-color" content="#0b1d27">
+<link rel="manifest" href="/manifest.webmanifest">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>وِثاق | منصة وثائقيات</title>
+<meta name="description" content="وِثاق — منصة وثائقيات عربية: مكتبة عالمية من الأفلام الوثائقية من القنوات الرسمية، مجانية وقانونية، ومفيش إعلانات من وِثاق نفسه.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="وِثاق">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="وِثاق | منصة وثائقيات">
+<meta property="og:description" content="وِثاق — منصة وثائقيات عربية: مكتبة عالمية من الأفلام الوثائقية من القنوات الرسمية، مجانية وقانونية، ومفيش إعلانات من وِثاق نفسه.">
+<meta property="og:image" content="https://withaq-ez4.pages.dev/brand/withaq-v1/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://withaq-ez4.pages.dev/">
+
+<link rel="preconnect" href="https://i.ytimg.com">
+<link rel="dns-prefetch" href="https://i.ytimg.com">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/assets/style.css?v=22">
+<link rel="stylesheet" href="/sami-themes.css">
+<link rel="stylesheet" href="/install-app.css">
+<link rel="alternate" hreflang="ar" href="/index">
+<link rel="alternate" hreflang="en" href="/en/index.html">
+
+
+
+
+<link rel="alternate" hreflang="x-default" href="/index">
+
+<style>
+.top-stats{margin-top:10px;color:var(--muted,#9dbcc8);font-size:14px}
+
+.top-card{position:relative}
+
+.top-rank{position:absolute;inset-inline-start:10px;inset-block-start:10px;z-index:3;width:30px;height:30px;border-radius:50%;background:#e0b84a;color:#0b1d27;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+
+.top-why{margin:6px 0 0;font-size:14px;line-height:1.5;color:#cfe0e8}
+
+.top-grid .card h3{font-size:15px;line-height:1.45}
+.top-rank{width:30px;height:30px;font-size:14px}
+
+/* صفّين دايماً: الأيقونات فوق والبحث سطر كامل تحتهم — زي جَنَّة */
+.stdhdr{flex-wrap:wrap!important;padding:8px 14px!important}
+.stdhdr-right{order:1!important}
+.stdhdr-left{order:2!important}
+.stdhdr-search{order:3!important;flex:1 1 100%!important;max-width:none!important;margin-top:6px!important}
+.stdhdr-name{max-width:56vw!important;font-size:18px!important;padding-inline-end:4px!important}
+@media (max-width:420px){.stdhdr-name{font-size:17px!important;max-width:50vw!important}}
+
+
+/* الاسم ما يتغطاش بمؤشّر التمرير على اليمين */
+@media (max-width:520px){.stdhdr{padding-inline-end:26px!important}}
+@media (min-width:521px){.stdhdr{padding-inline-end:22px!important}}
+
+
+/* الاسم ما يتغطاش بمؤشّر التمرير: حشو فيزيائي على اليمين (RTL) */
+@media (max-width:520px){.stdhdr{padding-right:28px!important}}
+@media (min-width:521px){.stdhdr{padding-right:24px!important}}
+</style>
+
+<style>
+.top-stats{margin-top:10px;color:var(--muted,#9dbcc8);font-size:14px}
+
+.top-card{position:relative}
+
+.top-rank{position:absolute;inset-inline-start:8px;inset-block-start:8px;z-index:3;width:30px;height:30px;border-radius:50%;background:#e0b84a;color:#0b1d27;font-weight:700;display:grid;place-items:center;font-size:15px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+
+.top-why{margin:6px 0 0;font-size:14px;line-height:1.5;color:#cfe0e8}
+
+.top-grid .card h3{font-size:15px;line-height:1.45}
+.top-rank{width:30px;height:30px;font-size:14px}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"وِثاق","alternateName":"Withaq","url":"https://withaq-ez4.pages.dev/","description":"منصة وثائقيات عربية عالمية: أفلام وثائقية من قنواتها الرسمية، مجانية وقانونية، ومفيش إعلانات من وِثاق نفسه.","inLanguage":"ar"}</script>
+<script defer src="/sami-a11y-3.js?v=4.1"></script>
+<link rel="stylesheet" href="/jq-brand-dark.css">
+<link rel="icon" href="/brand/withaq-v1/favicon.ico?v=3" sizes="16x16 32x32 48x48 64x64"><link rel="apple-touch-icon" href="/brand/withaq-v1/apple-touch-icon.png?v=3"><link rel="stylesheet" href="/brand/withaq-v1/header.css"><meta name="twitter:image" content="https://withaq-ez4.pages.dev/brand/withaq-v1/og.jpg">
+<link rel="stylesheet" href="/sami-icons.css">
+
+<style id="hdr-onerow">header.site-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:8px}.header-in{display:flex;align-items:center;flex-wrap:nowrap;gap:8px;width:auto;flex:1 1 auto;min-width:0}.header-in .brand{flex:1 1 auto;min-width:0}.sami-headbar{position:static!important;margin:0;flex:0 0 auto}.sami-headbar a,.sami-headbar button{width:40px;height:40px;min-width:40px}</style>
+<style id="withaq-mobile-fit">
+@media (max-width:420px){
+  .site-header .container{padding-left:8px!important;padding-right:8px!important}
+  .header-in{gap:4px!important;min-width:0!important}
+  .header-in .si-btn,.header-in button,.header-in .btn{width:34px!important;height:34px!important;min-width:34px!important;padding:0!important}
+  .header-in .si-site-ico{width:26px!important;height:26px!important}
+  .sami-headbar{gap:1px!important}
+  .sami-headbar .si-btn,.sami-headbar button,.sami-headbar a{width:28px!important;height:28px!important;min-width:28px!important;padding:0!important}
+  .sami-headbar svg{width:16px!important;height:16px!important}
+  .brand{min-width:0!important}
+  .brand b,.brand strong{font-size:17px!important}
+}
+</style><style id="wq-header2">
+.header-in{justify-content:space-between!important}
+.header-in>.brand{order:0!important;margin-inline-end:auto!important}
+.header-in>.sami-headbar{order:1!important}
+.header-in>.nav-toggle{order:2!important}
+.h2b{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;border:0;background:none;color:inherit;cursor:pointer;opacity:.92;order:9}
+.h2b:hover{opacity:1}
+.sami-headbar .sami-hb-a11y{order:0}
+.h2a11y{display:flex;justify-content:flex-start;padding:6px 12px 2px;background:transparent}
+.h2a11y button{width:34px;height:34px}
+.h2search{display:flex;align-items:center;gap:6px;margin:6px 12px 4px;border:1px solid rgba(127,127,127,.45);border-radius:10px;padding:6px 10px}
+.h2search input{flex:1 1 auto;min-width:0;border:0;background:none;color:inherit;font:inherit;outline:none}
+@media (max-width:420px){
+  .h2b{width:28px;height:28px}
+  .sami-headbar{gap:2px!important}
+  .header-in .brand{min-width:0!important;max-width:44vw!important}
+  .header-in .brand b,.header-in .brand strong{font-size:16px!important}
+  .header-in .brand .logo-sub{font-size:12px!important}
+}
+</style>
+<script id="wq-header2-js">
+(function(){
+  var IC={
+    share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4"/><path d="M15.4 6.5l-6.8 4"/>',
+    star:'<path d="M11.5 2.5l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L2.5 9.1l6.2-.9z"/>'
+  };
+  function svg(p){return '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';}
+  function mk(cls,label,p){var b=document.createElement('button');b.type='button';b.className='h2b '+cls;b.setAttribute('aria-label',label);b.title=label;b.innerHTML=svg(p);return b;}
+  function fix(){
+    var hi=document.querySelector('.header-in'); if(!hi) return;
+    var hb=hi.querySelector('.sami-headbar');
+    // ١) مفضلة جنب الاسم
+    var brand=hi.querySelector('.brand');
+    if(brand && !hi.querySelector('.h2fav')){
+      var fav=mk('h2fav','أضف للمفضلة',IC.star); fav.style.order='0';
+      var K='sami_fav_'+location.hostname,on=false; try{on=localStorage.getItem(K)==='1';}catch(e){}
+      fav.setAttribute('aria-pressed',String(on));
+      fav.onclick=function(){on=!on;try{localStorage.setItem(K,on?'1':'0');}catch(e){}fav.setAttribute('aria-pressed',String(on));};
+      brand.insertAdjacentElement('afterend',fav);
+    }
+    if(!hb) return;
+    // ٢) a11y يخرج من الصف ويقعد تحته
+    var a11y=hb.querySelector('.sami-hb-a11y');
+    if(a11y && !document.getElementById('h2a11y')){
+      var box=document.createElement('div'); box.id='h2a11y'; box.className='h2a11y';
+      hi.parentElement.insertAdjacentElement('afterend',box); box.appendChild(a11y);
+    }
+    // ٣) فهرس = الهامبرجر، وينتقل جوه الصف
+    var burger=hi.querySelector('.nav-toggle');
+    if(burger && burger.parentElement!==hb){ hb.insertBefore(burger,hb.firstChild); }
+    if(burger){ burger.style.order='1'; burger.setAttribute('aria-label','فهرس الموقع'); burger.title='فهرس'; }
+    // ٤) مشاركة
+    if(!hb.querySelector('.h2share')){
+      var sh=mk('h2share','مشاركة',IC.share); sh.style.order='4';
+      sh.onclick=function(){var d={title:document.title,url:location.href};
+        if(navigator.share){navigator.share(d).catch(function(){});}else if(navigator.clipboard){navigator.clipboard.writeText(location.href);}};
+      hb.appendChild(sh);
+    }
+    // ترتيب الصف: فهرس · الألوان · اللغات · مشاركة · تثبيت
+    var lang=hb.querySelector('.sami-headbar-lang'), col=hb.querySelector('.si-theme-btn'), apk=hb.querySelector('.sami-headbar-apk');
+    if(lang) lang.style.order='3'; if(col) col.style.order='2'; if(apk) apk.style.order='5';
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',fix); else fix();
+  var mo=new MutationObserver(function(){fix();});
+  document.addEventListener('DOMContentLoaded',function(){
+    var hi=document.querySelector('.header-in'); if(hi) mo.observe(hi,{childList:true,subtree:false});
+    fix(); setTimeout(fix,600); setTimeout(fix,1600);
+  });
+})();
+</script></head>
+<body data-page="home">
+<style>/* ===== الهيدر المعياري — الأنماط =====
+   الأيقونات: Lucide · 22px · لون واحد · بدون بيلّات ولا خلفيات.
+   متغيّرات الموقع تُمرَّر من :root (--std-brand). */
+:root{--std-brand:#0e7490;--std-ink:#14212a;--std-line:#dde7ea;--std-paper:#fffdf7;--std-bar-track:#e8e3d8}
+
+.stdhdr{
+  position:sticky;top:0;z-index:60;display:flex;flex-wrap:nowrap;align-items:center;gap:10px;
+  justify-content:space-between;padding:8px 12px;background:var(--std-brand);color:#fff;
+  direction:rtl;box-sizing:border-box;width:100%;
+}
+.stdhdr-right{display:flex;align-items:center;gap:10px;min-width:0}
+.stdhdr-left{display:flex;align-items:center;gap:6px;margin-inline-start:auto}
+.stdhdr-name{color:#fff;text-decoration:none;font-weight:800;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.stdhdr-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  width:36px;height:36px;min-width:36px;padding:0;border:0;background:none;
+  color:#fff;cursor:pointer;border-radius:8px;
+}
+.stdhdr-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.stdhdr-btn:hover{background:rgba(255,255,255,.12)}
+.stdhdr-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+.stdhdr-fav{width:auto;min-width:auto;padding:0 10px;font:inherit;font-size:15px;font-weight:700}
+.stdhdr-fav svg{width:19px;height:19px}
+
+.stdhdr-colors img{width:26px;height:26px;border-radius:7px;display:block}
+.stdhdr-colors{padding:0}
+
+.stdhdr-search{
+  flex:0 0 auto;display:flex;align-items:center;gap:8px;background:var(--std-paper);
+  border-radius:12px;padding:0 10px;height:40px;min-width:220px;max-width:46vw;
+}
+.stdhdr-search button{display:flex;align-items:center;justify-content:center;width:26px;height:26px;border:0;background:none;color:var(--std-brand);cursor:pointer;padding:0}
+.stdhdr-search svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.stdhdr-search input{flex:1 1 auto;min-width:0;border:0;background:none;font:inherit;font-size:16px;color:var(--std-ink);padding:0}
+.stdhdr-search input:focus{outline:none}
+
+/* الشريط المرسوم: 16px على اليمين، سهم فوق + تراك + سهم تحت */
+#stdBar{
+  position:fixed;right:0;top:0;bottom:0;width:16px;z-index:2147483000;
+  display:none;flex-direction:column;align-items:stretch;
+  background:var(--std-bar-track);pointer-events:auto;
+}
+#stdBar button{
+  height:16px;width:16px;padding:0;border:0;background:var(--std-bar-track);
+  color:var(--std-brand);display:flex;align-items:center;justify-content:center;cursor:pointer;
+}
+#stdBar button svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#stdTrack{position:relative;flex:1 1 auto;width:16px}
+#stdThumb{
+  position:absolute;left:2px;right:2px;top:0;height:40px;border-radius:7px;
+  background:var(--std-brand);will-change:transform;
+}
+@media (pointer:coarse){#stdBar{display:none!important}}
+
+/* قايمة الألوان */
+#stdSheet{position:fixed;inset:0;background:rgba(10,20,26,.45);display:none;z-index:2147483001;align-items:center;justify-content:center;padding:16px}
+#stdSheet.on{display:flex}
+.stdsheet-box{background:#fff;border-radius:16px;padding:16px;width:100%;max-width:360px;direction:rtl;font-family:inherit}
+.stdsheet-box h3{margin:0 0 12px;font-size:19px;color:#14212a}
+.stdsheet-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stdopt{padding:12px 10px;border:1.5px solid #dde7ea;border-radius:12px;background:#fff;font:inherit;font-size:16px;color:#14212a;cursor:pointer}
+.stdopt:hover{border-color:var(--std-brand)}
+.stdclose{margin-top:12px;width:100%;padding:10px;border:0;border-radius:12px;background:var(--std-brand);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+
+/* قايمة اللغات */
+.stdlangmenu{position:fixed;top:56px;left:12px;background:#fff;border:1px solid #dde7ea;border-radius:12px;padding:6px;display:none;z-index:2147483000;direction:rtl;box-shadow:0 6px 24px rgba(0,0,0,.15)}
+.stdlangmenu.on{display:block}
+.stdlangmenu a{display:block;padding:8px 14px;color:#14212a;text-decoration:none;border-radius:8px;font-size:16px}
+.stdlangmenu a:hover{background:#eef7f8}
+
+@media (max-width:600px){
+  .stdhdr{flex-wrap:wrap;gap:8px}
+  .stdhdr-search{order:3;flex:1 1 100%;max-width:none}
+  .stdhdr-name{font-size:17px}
+  .stdhdr-fav span{display:none}
+}
+
+.stdhdr{color:#fff}.stdhdr *{--std-ink:#fff}
+.stdbar{color:#0b1d27}
+html[data-std-theme="bronze"] .stdhdr{--std-brand:#5a3418;background:#5a3418!important}
+html[data-std-theme="gold"] .stdhdr{--std-brand:#8a6a12;background:#8a6a12!important}
+html[data-std-theme="emerald"] .stdhdr{--std-brand:#14624a;background:#14624a!important}
+html[data-std-theme="sky"] .stdhdr{--std-brand:#17607e;background:#17607e!important}
+</style>
+<script>window.STDHDR={name:'وِثاق',icon:'/brand/withaq-v1/apple-touch-icon.png',search:'/search.html',index:'/#cats',install:'/#install',themeKey:'wq_theme'};</script>
+<!-- ===== الهيدر المعياري — جَنَّة القُرءَان =====
+     بيتغيّر منه بس: اسم الموقع · رابط الأيقونة · رابط المفضلة · رابط البحث.
+     الأيقونات كلها من Lucide بمساراتها الأصلية — ممنوع ترسم أي أيقونة بإيدك. -->
+<header class="stdhdr" id="stdHeader" style="background:#0b1d27;color:#fff">
+  <div class="stdhdr-right">
+    <a class="stdhdr-name" href="/">وِثاق</a>
+    <button class="stdhdr-btn stdhdr-fav" id="stdFav" type="button" aria-label="أضف للمفضلة" title="أضف للمفضلة">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+      <span>أضف للمفضلة</span>
+    </button>
+  </div>
+
+  <nav class="stdhdr-left" aria-label="أدوات الموقع">
+    <button class="stdhdr-btn" id="stdIndex" type="button" aria-label="فهرس" title="فهرس">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+    </button>
+    <!-- أيقونة الألوان = أيقونة الموقع اللي سامي بعتها — ممنوع التغيير -->
+    <button class="stdhdr-btn stdhdr-colors" id="stdColors" type="button" aria-label="الألوان" title="الألوان"><img src="/brand/sami-mark/icon-192.png" alt="" width="22" height="22" style="display:block;width:22px;height:22px;border-radius:50%"></button>
+<button class="stdhdr-btn" id="stdShare" type="button" aria-label="مشاركة" title="مشاركة">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+    </button>
+    <button class="stdhdr-btn" id="stdInstall" type="button" aria-label="تثبيت التطبيق" title="تثبيت التطبيق">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+    </button>
+  </nav>
+
+  <form class="stdhdr-search" id="stdSearchForm" action="/search.html" method="get" role="search">
+    <button type="submit" aria-label="ابحث">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    </button>
+    <input id="stdQ" name="q" type="search" placeholder="ابحث في الموقع: سورة، حديث، فتوى، كتاب…" aria-label="بحث في الموقع" autocomplete="off" enterkeyhint="search">
+  </form>
+</header>
+
+<!-- الشريط المرسوم: تراك رأسي فيه سهم فوق وسهم تحت والزرار في النص -->
+<div id="stdBar" aria-hidden="true">
+  <button type="button" id="stdUp" aria-label="لأعلى">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+  <div id="stdTrack"><i id="stdThumb"></i></div>
+  <button type="button" id="stdDown" aria-label="لأسفل">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+  </button>
+</div>
+
+<script>/* ===== الهيدر المعياري — السلوك =====
+   المتغيّرات (تتحدد قبل تحميل الملف):
+   window.STDHDR = {
+     name:'جَنَّة القُرءَان', icon:'/brand/jannat-v1/icon-192.png',
+     search:'/search.html', index:'/quran/', install:'/apps.html',
+     themeKey:'jq_theme', palettes:{bronze:'برونزي',gold:'ذهبي',emerald:'زمردي',sky:'سماوي'}
+   }; */
+(function () {
+  'use strict';
+  var C = window.STDHDR || {};
+  var KEY = C.themeKey || 'jq_theme';
+  var PAL = C.palettes || { bronze: 'برونزي', gold: 'ذهبي', emerald: 'زمردي', sky: 'سماوي' };
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* 1) المفضلة */
+  var fav = $('stdFav');
+  if (fav) fav.addEventListener('click', function () {
+    var url = location.href, title = document.title;
+    if (window.sidebar && window.sidebar.addPanel) { window.sidebar.addPanel(title, url, ''); return; }
+    if (window.external && ('AddFavorite' in window.external)) { window.external.AddFavorite(url, title); return; }
+    alert('اضغط Ctrl+D لإضافة الصفحة للمفضلة');
+  });
+
+  /* 2) الفهرس */
+  var idx = $('stdIndex');
+  if (idx) idx.addEventListener('click', function () { location.href = C.index || '/quran/'; });
+
+  /* 3) الألوان — قايمة الألوان، والاختيار محفوظ */
+  var STDATTR = 'data-std-theme';
+  function currentTheme() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+  function setTheme(k) {
+    if (k) document.documentElement.setAttribute(STDATTR, k);
+    else document.documentElement.removeAttribute(STDATTR);
+    try { if (k) localStorage.setItem(KEY, k); else localStorage.removeItem(KEY); } catch (e) {}
+  }
+  setTheme(currentTheme());
+  var colorsBtn = $('stdColors');
+  var sheet = null;
+  function buildSheet() {
+    if (sheet) return sheet;
+    sheet = document.createElement('div');
+    sheet.id = 'stdSheet';
+    sheet.setAttribute('role', 'dialog');
+    sheet.setAttribute('aria-label', 'لون الموقع');
+    var html = '<div class="stdsheet-box"><h3>لون الموقع</h3><div class="stdsheet-opts">';
+    Object.keys(PAL).forEach(function (k) {
+      html += '<button type="button" class="stdopt" data-k="' + k + '"><span>' + PAL[k] + '</span></button>';
+    });
+    html += '<button type="button" class="stdopt" data-k=""><span>لون الموقع</span></button>';
+    html += '</div><button type="button" class="stdclose">إغلاق</button></div>';
+    sheet.innerHTML = html;
+    document.body.appendChild(sheet);
+    sheet.addEventListener('click', function (e) { if (e.target === sheet) sheet.classList.remove('on'); });
+    sheet.querySelector('.stdclose').addEventListener('click', function () { sheet.classList.remove('on'); });
+    sheet.querySelectorAll('.stdopt').forEach(function (b) {
+      b.addEventListener('click', function () { setTheme(b.dataset.k); sheet.classList.remove('on'); });
+    });
+    return sheet;
+  }
+  if (colorsBtn) colorsBtn.addEventListener('click', function () { buildSheet().classList.add('on'); });
+
+  /* 4) اللغات */
+  var lang = $('stdLang');
+  if (lang) lang.addEventListener('click', function () {
+    var langs = C.langs || { ar: 'العربية', en: 'English', fr: 'Français', id: 'Bahasa' };
+    var box = $('stdLangMenu');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'stdLangMenu';
+      box.className = 'stdlangmenu';
+      box.innerHTML = Object.keys(langs).map(function (k) {
+        return '<a href="?lang=' + k + '">' + langs[k] + '</a>';
+      }).join('');
+      document.body.appendChild(box);
+    }
+    box.classList.toggle('on');
+  });
+
+  /* 5) مشاركة */
+  var share = $('stdShare');
+  if (share) share.addEventListener('click', function () {
+    var data = { title: document.title, url: location.href };
+    if (navigator.share) { navigator.share(data).catch(function () {}); return; }
+    if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(function () { alert('تم نسخ الرابط'); });
+  });
+
+  /* 6) تثبيت التطبيق */
+  var deferred = null;
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; });
+  var inst = $('stdInstall');
+  if (inst) inst.addEventListener('click', function () {
+    if (deferred) { deferred.prompt(); deferred = null; return; }
+    location.href = C.install || '/apps.html';
+  });
+
+  /* 7) البحث */
+  var form = $('stdSearchForm');
+  if (form) {
+    form.action = C.search || '/search.html';
+    form.addEventListener('submit', function (e) {
+      var q = ($('stdQ').value || '').trim();
+      if (!q) { e.preventDefault(); var qf=$('stdQ'); if(qf) qf.focus(); return; }
+      form.action = (C.search || '/search.html') + '?q=' + encodeURIComponent(q);
+    });
+  }
+
+  /* 8) الشريط المرسوم: سهم فوق + تراك + سهم تحت */
+  var bar = $('stdBar'), thumb = $('stdThumb'), track = $('stdTrack');
+  if (bar && thumb && track) {
+    var raf = 0;
+    function upd() {
+      raf = 0;
+      var d = document.documentElement, vh = window.innerHeight, sh = d.scrollHeight;
+      if (sh <= vh + 2) { bar.style.display = 'none'; return; }
+      bar.style.display = 'flex';
+      var trackH = track.clientHeight || (vh - 32);
+      var h = Math.max(40, Math.round(trackH * vh / sh));
+      thumb.style.height = h + 'px';
+      var max = sh - vh, y = Math.min(max, Math.max(0, window.scrollY || d.scrollTop));
+      thumb.style.transform = 'translateY(' + Math.round(y / max * (trackH - h)) + 'px)';
+    }
+    function q() { if (!raf) raf = requestAnimationFrame(upd); }
+    window.addEventListener('scroll', q, { passive: true });
+    window.addEventListener('resize', q);
+    window.addEventListener('load', q);
+    setTimeout(q, 300); setTimeout(q, 1200); q();
+    $('stdUp').addEventListener('click', function () { window.scrollBy({ top: -window.innerHeight * 0.9, behavior: 'smooth' }); });
+    $('stdDown').addEventListener('click', function () { window.scrollBy({ top: window.innerHeight * 0.9, behavior: 'smooth' }); });
+  }
+})();
+</script>
+
+
+<div class="app-bar"><div class="container app-bar-in">
+  <img class="app-bar-ico" src="/brand/withaq-v1/icon-192.png" alt="" width="22" height="22" aria-hidden="true">
+  <span class="app-bar-txt">تطبيق وِثاق — أندرويد وكمبيوتر</span>
+  <button class="app-bar-btn app-bar-pc" type="button" data-si-open style="background:transparent;color:var(--gold2);border:1px solid var(--line2);font-weight:600">كمبيوتر</button>
+  <a class="app-bar-btn" href="/download/withaq-1.0.apk" download="withaq-1.0.apk" data-count-download>حمّل التطبيق</a>
+</div></div>
+
+<section class="hero"><div class="container">
+  <span class="kicker">مكتبة وثائقية عربية مفتوحة للعالم</span>
+  <h1>وِثاق</h1>
+  <p class="tagline">منصة وثائقيات تجمع نخبة الأفلام الوثائقية من القنوات الرسمية في مكان واحد<br>مجانية بالكامل وقانونية بالكامل — والأفلام بتتفرج من قنواتها الرسمية على يوتيوب، فمفيش إعلانات من وِثاق نفسه (ممكن يظهر إعلان من المصدر).</p>
+  <div class="ornament">✦</div>
+  <div class="actions">
+    <a class="btn btn-gold" href="/documentaries">ابدأ المشاهدة</a>
+    <a class="btn btn-ghost" href="/categories">استكشف التصنيفات</a>
+  <a class="btn btn-gold btn-dl" href="/download/withaq-1.0.apk" download="withaq-1.0.apk" data-count-download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>حمّل التطبيق</a></div>
+</div></section>
+
+<section class="section"><div class="container">
+  <div class="stats" id="stats-row"></div>
+</div></section>
+
+<section class="section"><div class="container">
+  <div class="section-head"><h2>مختارات وِثاق</h2><a class="more" href="/documentaries">عرض الكل ←</a></div>
+  <div class="grid" id="featured-grid"><a class="card" href="/documentary.html?id=crusades-cinema"><div class="thumb"><img loading="lazy" src="https://i.ytimg.com/vi/c3CTixdxMQc/hqdefault.jpg" alt="الحروب الصليبية.. النسخة السينمائية"><span class="dur">1 ساعة و26 د</span><span class="play"><span>▶</span></span></div><div class="body"><span class="cat">🏛️ التاريخ والحضارات</span><h3>الحروب الصليبية.. النسخة السينمائية</h3><p class="desc">كيف بدأ الغزو الأوروبي لبلاد المشرق، وكيف صيغت سردية «الحرب المقدسة» لتبريره؟ فيلم طويل يعيد قراءة الحروب الصليبية من الصدمة الأولى إلى الصحوة التي أعادت ترتيب أولويات العالم الإسلامي.</p><span class="src">📺 الجزيرة الوثائقية</span></div></a><a class="card" href="/documentary.html?id=gilf-kebir"><div class="thumb"><img loading="lazy" src="https://i.ytimg.com/vi/Uc67oTRZIS4/hqdefault.jpg" alt="الجلف الكبير.. أسرار الصحراء الغربية في مصر"><span class="dur">1 ساعة و18 د</span><span class="play"><span>▶</span></span></div><div class="body"><span class="cat">🌿 الطبيعة والحياة البرية</span><h3>الجلف الكبير.. أسرار الصحراء الغربية في مصر</h3><p class="desc">من الواحات البحرية إلى أطراف هضبة الجلف الكبير قرب الحدود السودانية: رحلة في صحراء مصر الغربية بين لوحات نحتتها الطبيعة ورسوم إنسان ما قبل التاريخ.</p><span class="src">📺 الجزيرة الوثائقية</span></div></a><a class="card" href="/documentary.html?id=philae"><div class="thumb"><img loading="lazy" src="https://i.ytimg.com/vi/9iICJU41k7g/hqdefault.jpg" alt="فيلة.. لؤلؤة النيل الغارقة"><span class="dur">54 دقيقة</span><span class="play"><span>▶</span></span></div><div class="body"><span class="cat">🏛️ التاريخ والحضارات</span><h3>فيلة.. لؤلؤة النيل الغارقة</h3><p class="desc">كادت مياه النيل تبتلع جزيرة فيلة ومعابدها بعد بناء السد، فانطلقت حملة عالمية لإنقاذ آثار النوبة ومعبد إيزيس. قصة تفكيك 45 ألف قطعة أثرية وإعادة بنائها فوق الماء.</p><span class="src">📺 الجزيرة الوثائقية</span></div></a><a class="card" href="/documentary.html?id=andalus-wild"><div class="thumb"><img loading="lazy" src="https://i.ytimg.com/vi/_xrw9uqwf-E/hqdefault.jpg" alt="جنة الأندلس الخفية.. الحياة البرية في قصر الحمراء"><span class="dur">43 دقيقة</span><span class="play"><span>▶</span></span></div><div class="body"><span class="cat">🏛️ التاريخ والحضارات</span><h3>جنة الأندلس الخفية.. الحياة البرية في قصر الحمراء</h3><p class="desc">خلف أسوار قصر الحمراء عالم طبيعي لا يعرفه كثيرون: أكثر من 150 نوعا من الحيوانات تعيش بين أروقته وحدائقه. جولة نادرة في التنوع البيولوجي لأشهر قصور الأندلس.</p><span class="src">📺 الجزيرة الوثائقية</span></div></a><a class="card" href="/documentary.html?id=chernobyl"><div class="thumb"><img loading="lazy" src="https://i.ytimg.com/vi/GfehIAB9TYg/hqdefault.jpg" alt="تشيرنوبل.. كيف وقعت الكارثة؟"><span class="dur">51 دقيقة</span><span class="play"><span>▶</span></span></div><div class="body"><span class="cat">🔬 العلوم والمعرفة</span><h3>تشيرنوبل.. كيف وقعت الكارثة؟</h3><p class="desc">في 26 أبريل 1986 انفجر المفاعل الرابع في محطة تشيرنوبل مسجلا أخطر حادث نووي مدني في التاريخ. شهادات حية لأشخاص ناظروا الموت بعيونهم تعيد رسم لحظات الكارثة وآثارها الممتدة.</p><span class="src">📺 الجزيرة الوثائقية</span></div></a><a class="card" href="/documentary.html?id=patagonia"><div class="thumb"><img loading="lazy" src="https://i.ytimg.com/vi/HJLQpY_99ws/hqdefault.jpg" alt="باتاغونيا.. على حافة العالم"><span class="dur">40 دقيقة</span><span class="play"><span>▶</span></span></div><div class="body"><span class="cat">🌿 الطبيعة والحياة البرية</span><h3>باتاغونيا.. على حافة العالم</h3><p class="desc">في غابات باتاغونيا البرية تعيش كائنات ناجية من عصر الديناصورات لا توجد في مكان آخر على الأرض. رحلة بصرية خلابة عبر أشجار عمرها ملايين السنين وحيوانات نادرة.</p><span class="src">📺 الجزيرة الوثائقية</span></div></a></div>
+</div></section>
+
+
+<section class="section"><div class="container">
+  <div class="section-head"><h2>الأكثر طلبًا</h2><a class="more" href="/top">القايمة الكاملة ←</a></div>
+  <div class="grid" id="top-home-grid">
+<article class="card lib-card top-card"><span class="top-rank">1</span><a class="lib-hit" href="/library.html?v=uwiDiWNGWC0"><div class="thumb"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/uwiDiWNGWC0/mqdefault.jpg" alt="العرب في الأندلس.. ماذا بقي من حضارتهم في إسبانيا؟"><span class="dur">1 ساعة و14 د</span><span class="play"><span>▶</span></span></div><div class="body"><span class="cat">التاريخ والحضارات</span><h3>العرب في الأندلس.. ماذا بقي من حضارتهم في إسبانيا؟</h3><div class="lib-meta"><span class="ar">عربي</span><span>2026</span></div><p class="top-why">أكتر حاجة بتتسأل عن الأندلس</p><span class="src">Al Jazeera Documentary الجزيرة الوثائقية</span></div></a></article>
+<article class="card lib-card top-card"><span class="top-rank">2</span><a class="lib-hit" href="/library.html?v=WlJuR6v_wds"><div class="thumb"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/WlJuR6v_wds/mqdefault.jpg" alt="الختيار.. كيف أصبح ياسر عرفات رمزًا للقضية الفلسطينية؟ | الحلقة الأولى"><span class="dur">53 دقيقة</span><span class="play"><span>▶</span></span></div><div class="body"><span class="cat">الشخصيات والسيرة</span><h3>الختيار.. كيف أصبح ياسر عرفات رمزًا للقضية الفلسطينية؟ | الحلقة الأولى</h3><div class="lib-meta"><span class="ar">عربي</span><span>2023</span></div><p class="top-why">سيرة عرفات كاملة في ساعة</p><span class="src">Al Jazeera Documentary الجزيرة الوثائقية</span></div></a></article>
+<article class="card lib-card top-card"><span class="top-rank">3</span><a class="lib-hit" href="/library.html?v=v_x6pjk4fjg"><div class="thumb"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/v_x6pjk4fjg/mqdefault.jpg" alt="لن أنساك.. وصية جندي مغربي من قلب حرب أكتوبر"><span class="dur">1 ساعة و33 د</span><span class="play"><span>▶</span></span></div><div class="body"><span class="cat">الحروب العالمية</span><h3>لن أنساك.. وصية جندي مغربي من قلب حرب أكتوبر</h3><div class="lib-meta"><span class="ar">عربي</span><span>2026</span></div><p class="top-why">شهادة نادرة من حرب 1973</p><span class="src">Al Jazeera Documentary الجزيرة الوثائقية</span></div></a></article>
+<article class="card lib-card top-card"><span class="top-rank">4</span><a class="lib-hit" href="/library.html?v=PkRw0nioWlA"><div class="thumb"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/PkRw0nioWlA/mqdefault.jpg" alt="القذافي والملك إدريس | الرجل الذي رفض استعادة عرش ليبيا"><span class="dur">1 ساعة و24 د</span><span class="play"><span>▶</span></span></div><div class="body"><span class="cat">الشخصيات والسيرة</span><h3>القذافي والملك إدريس | الرجل الذي رفض استعادة عرش ليبيا</h3><div class="lib-meta"><span class="ar">عربي</span><span>2015</span></div><p class="top-why">ليبيا من الملكية للقذافي</p><span class="src">Al Jazeera Documentary الجزيرة الوثائقية</span></div></a></article>
+<article class="card lib-card top-card"><span class="top-rank">5</span><a class="lib-hit" href="/library.html?v=gD-ExsaOsOk"><div class="thumb"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/gD-ExsaOsOk/mqdefault.jpg" alt="الدبابات الأمريكية.. كيف استعدت لمواجهة آلة هتلر العسكرية؟"><span class="dur">51 دقيقة</span><span class="play"><span>▶</span></span></div><div class="body"><span class="cat">الحروب العالمية</span><h3>الدبابات الأمريكية.. كيف استعدت لمواجهة آلة هتلر العسكرية؟</h3><div class="lib-meta"><span class="ar">عربي</span><span>2026</span></div><p class="top-why">تسليح أمريكا في الحرب العالمية</p><span class="src">Al Jazeera Documentary الجزيرة الوثائقية</span></div></a></article>
+<article class="card lib-card top-card"><span class="top-rank">6</span><a class="lib-hit" href="/library.html?v=lerw1R2Nvcg"><div class="thumb"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/lerw1R2Nvcg/mqdefault.jpg" alt="وثائقي | حلف شمال الأطلسي (الناتو) - صداقات وعداوات وجبهات جديدة | وثائقية دي دبليو"><span class="dur">1 ساعة و29 د</span><span class="play"><span>▶</span></span></div><div class="body"><span class="cat">الاقتصاد والمال</span><h3>وثائقي | حلف شمال الأطلسي (الناتو) - صداقات وعداوات وجبهات جديدة | وثائقية دي دبليو</h3><div class="lib-meta"><span class="ar">عربي</span></div><p class="top-why">الناتو من 1949 لحد النهاردة</p><span class="src">DW Documentary وثائقية دي دبليو</span></div></a></article>
+  </div>
+</div></section>
+
+<section class="section"><div class="container">
+  <div class="section-head"><h2>التصنيفات</h2></div>
+  <div class="cat-grid" id="cats-grid"><a class="cat-card" href="/documentaries.html?cat=history"><span class="icon">🏛️</span><h3>التاريخ والحضارات</h3><p>حضارات قامت ودول سقطت، وقصص صنعت وجه العالم.</p><span class="count">61 وثائقيات ←</span></a><a class="cat-card" href="/documentaries.html?cat=wars"><span class="icon">⚔️</span><h3>الحروب العالمية</h3><p>معارك غيّرت مجرى التاريخ، من الجبهات إلى دوائر القرار.</p><span class="count">48 وثائقيات ←</span></a><a class="cat-card" href="/documentaries.html?cat=science"><span class="icon">🔬</span><h3>العلوم والمعرفة</h3><p>أسئلة كبرى وإجابات مدهشة من مختبرات العلم وملفاته.</p><span class="count">51 وثائقيات ←</span></a><a class="cat-card" href="/documentaries.html?cat=nature"><span class="icon">🌿</span><h3>الطبيعة والحياة البرية</h3><p>كائنات وأماكن من أطراف الأرض كما لم ترها من قبل.</p><span class="count">71 وثائقيات ←</span></a><a class="cat-card" href="/documentaries.html?cat=space"><span class="icon">🚀</span><h3>الفضاء والتكنولوجيا</h3><p>من أعماق الكون إلى ثورة الذكاء الاصطناعي.</p><span class="count">49 وثائقيات ←</span></a><a class="cat-card" href="/documentaries.html?cat=world"><span class="icon">🌍</span><h3>العالم والسياسة</h3><p>ملفات ساخنة وقصص نفوذ تُروى بالوثائق والشهادات.</p><span class="count">63 وثائقيات ←</span></a><a class="cat-card" href="/documentaries.html?cat=society"><span class="icon">👥</span><h3>المجتمع وقضايا العصر</h3><p>قضايا تمسّ حياة الناس اليومية في كل مكان.</p><span class="count">64 وثائقيات ←</span></a><a class="cat-card" href="/documentaries.html?cat=people"><span class="icon">👤</span><h3>الشخصيات والسيرة</h3><p>حيوات صنعت أثرها: علماء وقادة ورموز.</p><span class="count">61 وثائقيات ←</span></a><a class="cat-card" href="/documentaries.html?cat=health"><span class="icon">🩺</span><h3>الصحة والطب</h3><p>ما يقوله العلم عن جسدنا وعقلنا، من القلب إلى الصحة النفسية.</p><span class="count">51 وثائقيات ←</span></a><a class="cat-card" href="/documentaries.html?cat=economy"><span class="icon">💰</span><h3>الاقتصاد والمال</h3><p>أموال ونفوذ وأسواق: كيف يعمل الاقتصاد ومن يحرّكه.</p><span class="count">57 وثائقيات ←</span></a></div>
+</div></section>
+
+<section class="section"><div class="container">
+  <div class="section-head"><h2>أحدث الإضافات</h2><a class="more" href="/documentaries">عرض الكل ←</a></div>
+  <div class="grid" id="latest-grid"><a class="card" href="/documentary.html?id=suicide-depression"><div class="thumb"><img loading="lazy" src="https://i.ytimg.com/vi/44ZkT6rj-gA/hqdefault.jpg" alt="الانتحار.. ولعنة الاكتئاب الحاد"><span class="dur">42 دقيقة</span><span class="play"><span>▶</span></span></div><div class="body"><span class="cat">🩺 الصحة والطب</span><h3>الانتحار.. ولعنة الاكتئاب الحاد</h3><p class="desc">أرقام تتصاعد وأطباء يشرحون: كيف يُلاحظ الاكتئاب قبل أن يصل إلى النهاية.</p><span class="src">📺 فرانس 24</span></div></a><a class="card" href="/documentary.html?id=dirty-gold"><div class="thumb"><img loading="lazy" src="https://i.ytimg.com/vi/iG2q-1rDqFY/hqdefault.jpg" alt="خفايا الذهب القذر"><span class="dur">42 دقيقة</span><span class="play"><span>▶</span></span></div><div class="body"><span class="cat">💰 الاقتصاد والمال</span><h3>خفايا الذهب القذر</h3><p class="desc">من مناجم غير قانونية إلى أسواق العالم: كيف يصل الذهب إلى يديك، ومن يدفع الثمن.</p><span class="src">📺 فرانس 24</span></div></a><a class="card" href="/documentary.html?id=turning-the-page"><div class="thumb"><img loading="lazy" src="https://i.ytimg.com/vi/7lW1IsK6l6w/hqdefault.jpg" alt="لنطو الصفحة.. رحلة سارة في تاريخ عائلتها"><span class="dur">54 دقيقة</span><span class="play"><span>▶</span></span></div><div class="body"><span class="cat">👥 المجتمع وقضايا العصر</span><h3>لنطو الصفحة.. رحلة سارة في تاريخ عائلتها</h3><p class="desc">باحثة فرنسية من أصل جزائري تعيد بناء ماضي عائلتها بين «الحركى» والذاكرة المنسية.</p><span class="src">📺 فرانس 24</span></div></a><a class="card" href="/documentary.html?id=fire-esa"><div class="thumb"><img loading="lazy" src="https://i.ytimg.com/vi/5vagg4F6xK8/hqdefault.jpg" alt="النار.. وثائقي وكالة الفضاء الأوروبية"><span class="dur">33 دقيقة</span><span class="play"><span>▶</span></span></div><div class="body"><span class="cat">🔬 العلوم والمعرفة</span><h3>النار.. وثائقي وكالة الفضاء الأوروبية</h3><p class="desc">كيف تدرس وكالة الفضاء الأوروبية النار والاحتراق من المدار إلى المختبر.</p><span class="src">📺 ESA</span></div></a><a class="card" href="/documentary.html?id=moon-mysteries"><div class="thumb"><img loading="lazy" src="https://i.ytimg.com/vi/W_LRY_vozfA/hqdefault.jpg" alt="أسرار القمر"><span class="dur">1 ساعة</span><span class="play"><span>▶</span></span></div><div class="body"><span class="cat">🚀 الفضاء والتكنولوجيا</span><h3>أسرار القمر</h3><p class="desc">ملفات ناسا غير المفسّرة عن سطح القمر: ومضات وأصوات لم تجد تفسيرًا.</p><span class="src">📺 Science Channel</span></div></a><a class="card" href="/documentary.html?id=african-rains"><div class="thumb"><img loading="lazy" src="https://i.ytimg.com/vi/j38Fqcnfz6M/hqdefault.jpg" alt="مطاردة أمطار أفريقيا"><span class="dur">45 دقيقة</span><span class="play"><span>▶</span></span></div><div class="body"><span class="cat">🌿 الطبيعة والحياة البرية</span><h3>مطاردة أمطار أفريقيا</h3><p class="desc">قطعان تتحرك مع المطر آلاف الكيلومترات، في واحدة من أعظم الهجرات على الأرض.</p><span class="src">📺 National Geographic</span></div></a><a class="card" href="/documentary.html?id=big-cats-globe"><div class="thumb"><img loading="lazy" src="https://i.ytimg.com/vi/08_kqB54zgo/hqdefault.jpg" alt="القطط الكبيرة حول العالم"><span class="dur">2 ساعة و12 د</span><span class="play"><span>▶</span></span></div><div class="body"><span class="cat">🌿 الطبيعة والحياة البرية</span><h3>القطط الكبيرة حول العالم</h3><p class="desc">من ثلوج سيبيريا إلى سافانا أفريقيا: أكبر السنوريات وأساليبها في الصيد.</p><span class="src">📺 National Geographic</span></div></a><a class="card" href="/documentary.html?id=apollo-moon-landing"><div class="thumb"><img loading="lazy" src="https://i.ytimg.com/vi/kPs_Zt2I6pk/hqdefault.jpg" alt="داخل الهبوط على القمر.. كارثة وانتصار"><span class="dur">44 دقيقة</span><span class="play"><span>▶</span></span></div><div class="body"><span class="cat">🚀 الفضاء والتكنولوجيا</span><h3>داخل الهبوط على القمر.. كارثة وانتصار</h3><p class="desc">قصة مهمة أبولو من غرفة التحكم: الأخطاء التي كادت تُنهي الرحلة.</p><span class="src">📺 National Geographic</span></div></a></div>
+</div></section>
+
+<section class="section" id="app-strip"><div class="container">
+  <div class="app-banner">
+    <img class="app-ico" src="/brand/withaq-v1/icon-192.png" alt="تطبيق وِثاق" width="64" height="64" loading="lazy">
+    <div class="app-txt">
+      <h3>وِثاق على الموبايل والكمبيوتر</h3>
+      <p>تطبيق أندرويد خفيف (49 كيلوبايت) يفتح وِثاق على طول من شاشة موبايلك — من غير متجر ولا إعلانات من وِثاق، وبيشتغل من أندرويد 7 وفوق. وعلى الكمبيوتر بتثبّت وِثاق كتطبيق من كروم أو إيدج: أيقونة على سطح المكتب ونافذة لوحدها، من غير أي ملف تنزيل.</p>
+    </div>
+    <div class="app-cta">
+      <a class="btn btn-gold app-dl" href="/download/withaq-1.0.apk" download="withaq-1.0.apk" data-count-download>حمّل التطبيق (APK)</a>
+      <button class="btn btn-ghost" type="button" data-si-open>ثبّت على الكمبيوتر</button>
+      <a class="btn btn-ghost" href="/app">صفحة التطبيق</a>
+    </div>
+  </div>
+  <div id="install-card" style="margin-top:16px"></div>
+</div></section>
+
+<footer class="sami-f" dir="rtl" data-sami-foot="1"><div id="sami-counter" class="sami-f-counts" aria-live="polite"></div><nav class="sami-f-links" aria-label="روابط الموقع"><a href="/privacy.html">سياسة الخصوصية</a><span class="sami-f-sep" aria-hidden="true">·</span><a href="/terms.html">الشروط والأحكام</a><span class="sami-f-sep" aria-hidden="true">·</span><a href="/contact">اتصل بنا</a><span class="sami-f-sep" aria-hidden="true">·</span><a href="https://rawabti.pages.dev/" target="_blank" rel="noopener">روابطي</a></nav><div class="sami-f-copy">© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة</div>
+
+
+
+<nav class="sami-lang" aria-label="لغات الموقع" dir="rtl"><span class="sami-lang-t">اللغة:</span><a href="/" hreflang="ar" lang="ar" aria-current="page">العربية</a><a href="/en/" hreflang="en" lang="en">English</a></nav><style>.sami-lang{display:flex;flex-wrap:wrap;gap:.4rem .8rem;justify-content:center;align-items:center;margin:10px auto 4px;max-width:900px;font-size:13.5px;line-height:1.9}
+.sami-lang-t{font-weight:700;opacity:.8;margin-inline-end:.3rem}
+.sami-lang a{text-decoration:none;border-bottom:1px dotted currentColor;padding-bottom:1px;opacity:.95}
+.sami-lang a:hover{opacity:.7}</style></footer><style id="sami-foot-css">.sami-f{display:block;background:#080c14;color:#dfd3c0;padding:26px 16px 104px;text-align:center;font-size:15px;line-height:1.9;border-top:1px solid rgba(255,255,255,.14);box-sizing:border-box;font-family:inherit}
+.sami-f *{box-sizing:border-box}
+.sami-f a{color:inherit;text-decoration:none;opacity:.92}
+.sami-f a:hover,.sami-f a:focus-visible{opacity:1;text-decoration:underline}
+.sami-f-apk{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin:0 auto 14px;padding:11px 20px;border-radius:12px;border:1px solid rgba(255,255,255,.30);background:rgba(255,255,255,.08);font-weight:700;color:inherit;text-decoration:none;line-height:1.2;max-width:100%}
+.sami-f-apk:hover{text-decoration:none;opacity:1}
+.sami-f-counts{min-height:1.9em;font-size:14px;opacity:.85;margin:0 0 6px}
+.sami-f-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 4px;margin:8px 0 0}
+.sami-f-sep{opacity:.45;padding:0 3px}
+.sami-f-copy{margin-top:12px;font-size:13.5px;opacity:.8}
+.sami-f{padding:22px 12px 104px;font-size:14px}
+.sami-f-links{font-size:13.5px}
+.wq-navbtns{display:none!important}
+.site-header .brand{min-width:0;flex:1 1 auto}
+.site-header .brand span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;display:block}
+.site-header .container{min-width:0}
+.top-grid,.toplist,.grid{min-width:0;max-width:100%}
+body{overflow-x:hidden}
+.site-header .container.header-in{flex-wrap:wrap;row-gap:4px}
+.site-header .main-nav{flex-wrap:wrap;justify-content:flex-end;row-gap:2px;min-width:0;max-width:100%;margin-inline-start:0}
+.site-header .main-nav a{padding:9px 11px;font-size:15px}
+.site-header{position:static}</style><script defer src="/assets/data.js"></script>
+<script src="/assets/libstats.js"></script>
+<script defer src="/assets/app.js?v=20261215a"></script>
+<script src="/assets/langsw.js"></script>
+  <script src="/assets/wqlib.js" defer></script>
+  <script src="/share.js" defer></script>
+<script src="/assets/theme.js" defer></script>
+<script src="/assets/navbtn.js" defer></script>
+<script src="/assets/pwa.js" defer></script>
+<script>window.SAMI_INSTALL={name:'وِثاق',apk:'/download/withaq-1.0.apk',manifest:'/manifest.webmanifest',dark:true};</script>
+<script src="/install-app.js"></script>
+<script>SamiInstall.mount('#install-card');</script>
+
+<script>(function(){function go(){var s=document.createElement("script");s.src="/assets/data-docs.js";s.onload=function(){if(window.__withaqReinit)window.__withaqReinit();};document.body.appendChild(s);}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();</script>
+<script src="/counter.js?v=1" defer></script>
+<script src="/sami-lang.js" data-langs="ar:العربية:/,en:English:/en/" defer></script>
+<script src="/sami-actions.js" defer></script>
+<script src="/sami-icons.js?v=5" defer></script>
+</body>
+</html>

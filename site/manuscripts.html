@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المخطوطات العربية — مخطوطات مرقمنة من المكتبة الوطنية الفرنسية | مِعراج</title>
+<meta name="google-site-verification" content="a4AKviGNG7G09kk4qwze0Lu9gkxfmzJnnseunTk5_A0">
+<meta name="description" content="مخطوطات عربية مرقمنة من المكتبة الوطنية الفرنسية (BnF) عبر Gallica، تُعرض صفحة بصفحة داخل مِعراج، مع البحث برقم المخطوط والعنوان والفلترة بالقرن.">
+<link rel="canonical" href="https://miraj-7ng.pages.dev/manuscripts">
+<meta name="theme-color" content="#0a4f5c">
+<link rel="stylesheet" href="/style.css?v=ff295f893f">
+<link rel="stylesheet" href="/ms/manuscripts.css?v=6">
+<style>
+.ms-top{background:var(--deep);color:#fff;padding:10px 0;position:sticky;top:0;z-index:60}
+.ms-top .ms-wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.ms-brand{color:#fff;text-decoration:none;font-weight:800;font-size:19px;letter-spacing:0}
+.ms-links{display:flex;gap:14px;flex-wrap:wrap;font-size:15px}
+.ms-links a{color:rgba(255,255,255,.86);text-decoration:none;padding:4px 2px;border-bottom:2px solid transparent}
+.ms-links a:hover{color:#fff}
+.ms-links a.on{color:#fff;border-bottom-color:#d9b877}
+.ms-back{color:rgba(255,255,255,.8);text-decoration:none;font-size:14px;margin-inline-start:auto}
+/* زرار «أ» جوه شريط الهيدر الثابت — مش عايم فوق المحتوى */
+sami-a11y{position:fixed!important;top:12px!important;bottom:auto!important;left:14px!important;z-index:70!important}
+@media (max-width:560px){ sami-a11y{top:10px!important;left:10px!important} }
+</style>
+</head>
+<body>
+<header class="ms-top">
+  <div class="ms-wrap">
+    <a class="ms-brand" href="/">مِعراج</a>
+    <nav class="ms-links">
+      <a href="/">الرئيسية</a>
+      <a href="/sources">المصادر</a>
+      <a href="/gateways">بوابات بحث</a>
+      <a href="/manuscripts" class="on">المخطوطات</a>
+      <a href="/quwwa">أرقام المكتبة</a>
+    </nav>
+    <a class="ms-back" href="/">→ رجوع للمكتبة</a>
+  </div>
+</header>
+
+<header class="ms-head">
+  <div class="ms-wrap">
+    <h1>المخطوطات العربية</h1>
+    <p class="ms-sub" id="ms-sub">المصدر: المكتبة الوطنية الفرنسية (BnF) عبر Gallica</p>
+    <div class="ms-tools">
+      <input id="ms-q" type="search" placeholder="ابحث بالعنوان العربي أو اللاتيني أو رقم المخطوط…" autocomplete="off">
+      <select id="ms-century" aria-label="القرن">
+        <option value="">كل القرون</option>
+        <option value="7">القرن 7هـ</option>
+        <option value="8">القرن 8هـ</option>
+        <option value="9">القرن 9هـ</option>
+        <option value="10">القرن 10هـ</option>
+        <option value="11">القرن 11هـ</option>
+        <option value="12">القرن 12هـ</option>
+        <option value="13">القرن 13هـ</option>
+        <option value="14">القرن 14هـ</option>
+        <option value="unknown">تاريخ غير معروف</option>
+      </select>
+      <select id="ms-sort" aria-label="الترتيب">
+        <option value="title">ترتيب: العنوان</option>
+        <option value="pages">ترتيب: عدد الصفحات</option>
+        <option value="cote">ترتيب: رقم المخطوط</option>
+      </select>
+      <span id="ms-count" class="ms-count"></span>
+    </div>
+  </div>
+</header>
+
+<main class="ms-wrap">
+  <p class="ms-note" style="margin:18px 0 0;color:var(--ms-muted);font-size:.9rem;line-height:2">
+    الصور تُعرض مباشرة من خدمة IIIF بتاعة Gallica، ومفيش نسخة منها عندنا. المخطوطات المنشورة كلها في الملك العام،
+    والإسناد للمكتبة الوطنية الفرنسية مكتوب في كل صفحة مخطوط. عدد الصفحات بيتجاب من فهرس Gallica أول مرة يفتح المخطوط وبعدها بيتحفظ عندك.
+  </p>
+  <div id="ms-grid" class="ms-grid" aria-live="polite"></div>
+  <div id="ms-empty" class="ms-empty" hidden>لا نتائج مطابقة.</div>
+  <button id="ms-more" class="ms-more" hidden>عرض المزيد</button>
+</main>
+
+<div id="ms-viewer" class="ms-viewer" hidden>
+  <div class="ms-viewer-bar">
+    <button id="ms-close" class="ms-btn" aria-label="إغلاق">✕ إغلاق</button>
+    <span id="ms-pageinfo" class="ms-pageinfo"></span>
+    <span class="ms-spacer"></span>
+    <button id="ms-prev" class="ms-btn">‹ السابقة</button>
+    <button id="ms-next" class="ms-btn">التالية ›</button>
+  </div>
+  <div class="ms-viewer-body">
+    <div class="ms-imgbox"><img id="ms-img" alt="صفحة المخطوط" referrerpolicy="no-referrer"><a id="ms-image-fallback" hidden target="_blank" rel="noopener">افتح المخطوط في Gallica</a></div>
+    <aside class="ms-meta">
+      <h2 id="ms-title"></h2>
+      <p id="ms-titlesub" class="ms-titlesub"></p>
+      <dl>
+        <dt>رقم المخطوط</dt><dd id="ms-cote"></dd>
+        <dt>التاريخ</dt><dd id="ms-date"></dd>
+        <dt>عدد الصفحات</dt><dd id="ms-pages"></dd>
+        <dt>المؤلف / المالك</dt><dd id="ms-creator"></dd>
+        <dt>الوصف</dt><dd id="ms-desc"></dd>
+        <dt>الحقوق</dt><dd id="ms-rights"></dd>
+      </dl>
+      <p class="ms-links">
+        <a id="ms-gallica" href="#" target="_blank" rel="noopener">افتح في Gallica ↗</a>
+        <a id="ms-cat" href="#" target="_blank" rel="noopener" hidden>فهرس المخطوطات ↗</a>
+      </p>
+      <p class="ms-credit">المصدر: المكتبة الوطنية الفرنسية (BnF) — Gallica. المخطوط في الملك العام.</p>
+    </aside>
+  </div>
+</div>
+
+<footer class="ms-foot">
+  <div class="ms-wrap">
+    <p>المصدر: المكتبة الوطنية الفرنسية (BnF) — <a href="https://gallica.bnf.fr/" target="_blank" rel="noopener">Gallica</a> · الأرقام والصور من الفهرس الرسمي</p>
+  </div>
+<nav aria-label="مواقعي" style="display:flex;justify-content:center;margin:18px auto 6px;padding:12px 14px 0;border-top:1px solid rgba(255,255,255,.12);font-size:12.5px;line-height:1.9;"><a href="https://rawabti.pages.dev/" target="_blank" rel="noopener" style="text-decoration:none;opacity:.85;">كل روابطي</a></nav></footer>
+
+<p class="sadaqa">صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم</p><p class="fcopy" style="max-width:900px;margin:22px auto 6px;text-align:center;font-size:13px;line-height:2;color:#4d5f6b">© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة</p><p class="legal" style="max-width:900px;margin:0 auto 30px;text-align:center;font-size:13px;line-height:2;color:#4d5f6b"><a href="/privacy" style="color:inherit">الخصوصية</a> · <a href="/terms" style="color:inherit">شروط الاستخدام</a> · <a href="/contact" style="color:inherit">اتصل بنا</a></p>
+<script src="/ms/manuscripts.js?v=6" defer></script>
+<script src="/sami-a11y.js?v=2.4" defer></script>
+<script src="/sami-colors.js" defer></script>
+<link rel="stylesheet" href="/sami-colors.css?v=m1"><script src="/sami-colors.js?v=m1" data-site="miraj" data-name="مِعراج" data-icon="/brand/miraj-v1/icon-192.png" defer></script><script src="/sami-header.js?v=m1" data-site="miraj" data-name="مِعراج" data-icon="/brand/miraj-v1/icon-192.png" data-nobrand="1" data-lang="existing" data-install="existing" defer></script></body>
+</html>
