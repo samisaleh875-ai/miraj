@@ -299,12 +299,15 @@ jobs:
           document.addEventListener('DOMContentLoaded',bind); window.addEventListener('load',bind);
           })();</script>'''
           import glob
+          # CSP على الموقع بيمنع السكربت المحقون — فالبحث بيتحط في ملف مستقل ويُحمَّل بـsrc
+          open('out/mj-search.js', 'w', encoding='utf-8').write(SNIP.replace('<script>', '').replace('</script>', ''))
+          TAG = '<script src="/miraj/mj-search.js" defer></script>'
           n = 0
           for f in ['out/index.html'] + glob.glob('out/*/index.html'):
               try: s = open(f, encoding='utf-8').read()
               except Exception: continue
-              if 'mj-sr' in s or '</body>' not in s: continue
-              open(f, 'w', encoding='utf-8').write(s.replace('</body>', SNIP + '</body>', 1)); n += 1
+              if 'mj-search.js' in s or '</body>' not in s: continue
+              open(f, 'w', encoding='utf-8').write(s.replace('</body>', TAG + '</body>', 1)); n += 1
           print('بحث في المتصفح:', n, 'صفحة')
           PY6
       - name: فحص صياغة كل JS + منع البادئة المزدوجة
