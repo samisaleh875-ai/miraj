@@ -62,6 +62,31 @@ jobs:
           rm -f out/_redirects out/_routes.json out/live-paths.txt
           # الرئيسية: كانت بتتولد بـFunction على كلاود فلير — هنا نسخة ثابتة منها
           if [ -f home/index.html ]; then cp home/index.html out/index.html; fi
+          # دمج وِثاق: نفس هيدر ونافيجيشن مِعراج (شيل هيدر وِثاق الخاص)
+          python3 - <<'PY3'
+          import glob, re
+          try:
+              home = open('out/index.html', encoding='utf-8').read()
+          except Exception:
+              home = ''
+          m = re.search(r'<header[^>]*>.*?</header>', home, re.S | re.I)
+          MH = m.group(0) if m else ''
+          n = 0
+          if MH:
+              for f in glob.glob('out/withaq/**/*.html', recursive=True):
+                  try:
+                      t = open(f, encoding='utf-8').read()
+                  except Exception:
+                      continue
+                  o = t
+                  t = re.sub(r'<header[^>]*>.*?</header>', MH, t, count=1, flags=re.S | re.I)
+                  if '/miraj/style.css' not in t:
+                      t = t.replace('</head>', '<link rel="stylesheet" href="/miraj/style.css">\n</head>', 1)
+                  if t != o:
+                      open(f, 'w', encoding='utf-8').write(t)
+                      n += 1
+          print('وِثاق: هيدر مِعراج اتحقن في', n, 'صفحة')
+          PY3
           if [ ! -f out/404.html ]; then cp out/index.html out/404.html; fi
           # مسارات كانت بتتولد بـFunctions: نسخة من الغلاف عشان تفتح وتشتغل في المتصفح
           # البحث: الفورم كان بيروح لمسار بيتولد بـFunction — بقى بحث في المتصفح على books-index.json
@@ -113,64 +138,6 @@ jobs:
               mkdir -p "out/$d"; cp out/index.html "out/$d/index.html"
             fi
           done
-
-          # ١) صفحات الموقع الحقيقية من site/ — الغلاف والأقسام والمؤلفين والكتب
-          if [ -d site ]; then
-            ( cd site && find . -type f ! -path './index.html' ! -name '*.css' ! -name '*.js' \( -name '*.html' -o -name '*.htm' -o -name '*.json' -o -name '*.webp' -o -name '*.png' -o -name '*.jpg' -o -name '*.svg' -o -name '*.ico' -o -name '*.woff2' \) -print0 |
-                while IFS= read -r -d '' f; do mkdir -p "../out/$(dirname "$f")"; cp -f "$f" "../out/$f"; done )
-            echo "site overlay: صفحات html = $(find out -name '*.html' | wc -l)"
-          fi
-
-          # ٢) صور الغلاف الناقصة + موجّه 404
-          if [ -d gh-overlay ]; then
-            cp -a gh-overlay/. out/
-            echo "gh-overlay: $(find gh-overlay -type f | wc -l) ملف"
-          fi
-
-          # ٢ب) صفحة «مختارات مِعراج» بدل لينك الأكثر قراءة اللي كان ٤٠٤
-          python3 gh-build/make-most-read.py out
-          python3 - <<'PY4'
-          import glob, re
-          NEW = ('<a href="/miraj/most-read/" data-i18n="nav:/most-read">'
-                 '<svg class="i" aria-hidden="true"><use href="#i-flame"/></svg>'
-                 '<span>مختارات</span></a>')
-          rx = re.compile(r'<a\b[^>]*href="/(?:miraj/)?most-read/?"[^>]*>.*?</a>', re.S)
-          n = 0
-          for f in glob.glob('out/**/*.html', recursive=True) + glob.glob('out/**/*.js', recursive=True):
-              try:
-                  s = open(f, encoding='utf-8').read()
-              except Exception:
-                  continue
-              if 'most-read' not in s:
-                  continue
-              t = rx.sub(NEW, s)
-              if t != s:
-                  open(f, 'w', encoding='utf-8').write(t)
-                  n += 1
-          print('رجّعت لينك المختارات في', n, 'ملف')
-          PY4
-
-          # ٣) مسارات نضيفة: مجلد/index.html لكل صفحة خارج book/
-          python3 - <<'PY3'
-          import os, shutil
-          n = 0
-          for root, dirs, files in os.walk('out'):
-              rel = os.path.relpath(root, 'out')
-              if rel.split(os.sep)[0] in {'book', '_book-render'}:
-                  continue
-              for f in files:
-                  if not f.endswith('.html') or f in {'index.html', '404.html'}:
-                      continue
-                  src = os.path.join(root, f)
-                  d = os.path.join(root, f[:-5])
-                  idx = os.path.join(d, 'index.html')
-                  if not os.path.exists(idx):
-                      os.makedirs(d, exist_ok=True)
-                      shutil.copyfile(src, idx)
-                      n += 1
-          print('مسارات نضيفة:', n)
-          PY3
-
           test -f out/index.html
           echo "ملفات: $(find out -type f | wc -l)"
 
@@ -183,12 +150,9 @@ jobs:
           OLD = 'https://miraj-7ng.pages.dev/'
           html_rules = [
               (re.compile(r'(href|src|action|content|data-[a-z-]+)="/(?!/|miraj/)'), r'\1="/miraj/'),
-              (re.compile(r'url\(\s*["\']?/(?!/|miraj/)'), 'url(/miraj/'),
-              # مسارات مطلقة جوه سكربتات الصفحة نفسها (fetch('/counts.json') وأمثاله)
-              (re.compile(r"(['\"])/(?!/|miraj/)([A-Za-z0-9_.-]+\.(?:json|webmanifest))\1"), r'\1/miraj/\2\1'),
-              (re.compile(r"(['\"])/(?!/|miraj/)(img|data|covers|brand|vendor|pdfjs|ocr|meta|i18n|web)/"), r'\1/miraj/\2/'),
+              (re.compile(r'url\(/(?!/|miraj/)'), 'url(/miraj/'),
           ]
-          css_rules = [(re.compile(r'url\(\s*["\']?/(?!/|miraj/)'), 'url(/miraj/')]
+          css_rules = [(re.compile(r'url\(/(?!/|miraj/)'), 'url(/miraj/')]
           js_rules = [
               (re.compile(r"fetch\((['\"])/(?!/|miraj/)"), r'fetch(\1/miraj/'),
               (re.compile(r"(['\"])/(download|manuscripts|sources|writers|withaq|novels|gateways|quwwa|khaled-mohamed-khaled|search|library|sections|authors|series|shelf|libraries)"), r'\1/miraj/\2'),
