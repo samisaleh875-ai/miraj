@@ -105,8 +105,7 @@ jobs:
               if sfx in {'.html','.htm','.js'}:
                   for a in ('withaq-v1','sami-mark','jannat-v1'):
                       s = s.replace('/miraj/brand/' + a + '/', '/miraj/withaq/brand/' + a + '/')
-              s = s.replace('https://miraj-7ng.pages.dev', 'https://samisaleh875-ai.github.io/miraj')
-              s = s.replace(OLD, NEW)
+              s = re.sub(r'https://miraj-7ng\.pages\.dev/?', 'https://samisaleh875-ai.github.io/miraj/', s)
               # أي لينك مطلق على أصل الحساب لازم يبقى تحت /miraj/
               s = re.sub(r'https://samisaleh875-ai\.github\.io/(?!miraj/)', NEW, s)
               if s != o:
