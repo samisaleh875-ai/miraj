@@ -22,6 +22,12 @@ jobs:
           mkdir -p tree/data
           curl -fsS --retry 3 "https://miraj-7ng.pages.dev/data/books.json" -o tree/data/books.json
           ls -l tree/data/books.json
+      - name: فك ملفات التاربول
+        run: |
+          set -euo pipefail
+          mkdir -p tree
+          tar xzf extra-files.tar.gz -C tree
+          echo "من التاربول: $(tar tzf extra-files.tar.gz | wc -l) ملف"
       - name: إضافة وِثاق
         run: |
           set -euo pipefail
