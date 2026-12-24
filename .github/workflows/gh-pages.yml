@@ -1,11 +1,14 @@
 name: gh-pages
 
-# ينشر شجرة site/ على GitHub Pages تحت المسار الفرعي /miraj/ — بدون Functions وبدون كلاود فلير.
+# ينشر مِعراج من مرآة الشجرة الحيّة (tree-live/*.tar*) على GitHub Pages تحت /miraj/
+# المرآة اتجمعت محليًا من الموقع الحيّ قبل وقف الطلبات، ومرفوعة في المستودع نفسه.
 on:
   push:
     branches: [main]
     paths:
-      - 'site/**'
+      - 'tree-live/**'
+      - 'extra-root.tar.gz'
+      - 'extra-files.tar.gz'
       - '.github/workflows/gh-pages.yml'
   workflow_dispatch:
 
@@ -25,97 +28,79 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Build out/ from site/ (subpath rewrite)
+      - name: فك الشجرة (الإضافات الأول، بعدين المرآة الحيّة فوقها)
         run: |
           set -euo pipefail
           mkdir -p out
-          rsync -a site/ out/
+          tar xzf extra-root.tar.gz -C out
+          tar xzf extra-files.tar.gz -C out
+          for f in tree-live/*.tar.gz; do echo "فك $f"; tar xzf "$f" -C out; done
+          for f in tree-live/*.tar; do echo "فك $f"; tar xf "$f" -C out; done
+          rm -f out/_redirects out/_routes.json out/live-paths.txt
+          test -f out/index.html
+          echo "ملفات: $(find out -type f | wc -l)"
+
+      - name: إعادة كتابة المسارات والـcanonical للمسار /miraj/
+        run: |
+          set -euo pipefail
           python3 - <<'PY'
           import pathlib, re
-
           NEW = 'https://samisaleh875-ai.github.io/miraj/'
           OLD = 'https://miraj-7ng.pages.dev/'
-
-          # HTML/XML/SVG: إعادة كتابة خصائص المسارات المطلقة
           html_rules = [
-              (re.compile(r'(href|src|action|content)="/(?!/)'), r'\1="/miraj/'),
-              (re.compile(r'(data-[a-z-]+)="/(?!/)'), r'\1="/miraj/'),
-              (re.compile(r'"src":\s*"/(?!/)'), '"src": "/miraj/'),
-              (re.compile(r'url\(/(?!/)'), 'url(/miraj/'),
+              (re.compile(r'(href|src|action|content|data-[a-z-]+)="/(?!/|miraj/)'), r'\1="/miraj/'),
+              (re.compile(r'url\(/(?!/|miraj/)'), 'url(/miraj/'),
           ]
-          css_rules = [(re.compile(r'url\(/(?!/)'), 'url(/miraj/')]
-
-          # JS: مسارات نصية معروفة فقط — ممنوع لمس regex literals
+          css_rules = [(re.compile(r'url\(/(?!/|miraj/)'), 'url(/miraj/')]
           js_rules = [
-              (re.compile(r"fetch\((['\"])/(?!/)"), r'fetch(\1/miraj/'),
+              (re.compile(r"fetch\((['\"])/(?!/|miraj/)"), r'fetch(\1/miraj/'),
               (re.compile(r"(['\"])/(download|manuscripts|sources|writers|withaq|novels|gateways|quwwa|khaled-mohamed-khaled)"), r'\1/miraj/\2'),
-              (re.compile(r"(['\"])/(img|data|covers|brand|vendor|pdfjs|ocr|meta|i18n)/"), r'\1/miraj/\2/'),
+              (re.compile(r"(['\"])/(img|data|covers|brand|vendor|pdfjs|ocr|meta|i18n|lang)/"), r'\1/miraj/\2/'),
               (re.compile(r"(['\"])/([A-Za-z0-9_.-]+\.(?:json|css|js|webmanifest|png|svg|ico))"), r'\1/miraj/\2'),
           ]
           json_rules = [
-              (re.compile(r'"src":\s*"/(?!/)'), '"src": "/miraj/'),
-              (re.compile(r'"start_url":\s*"/(?!/)'), '"start_url": "/miraj/'),
+              (re.compile(r'"src":\s*"/(?!/|miraj/)'), '"src": "/miraj/'),
+              (re.compile(r'"start_url":\s*"/(?!/|miraj/)'), '"start_url": "/miraj/'),
               (re.compile(r'"scope":\s*"/"'), '"scope": "/miraj/"'),
           ]
-
-          def rules_for(suffix):
-              if suffix in {'.html', '.htm', '.xml', '.svg'}:
-                  return html_rules
-              if suffix == '.css':
-                  return css_rules
-              if suffix == '.json' or suffix == '.webmanifest':
-                  return json_rules
-              if suffix == '.js':
-                  return js_rules
+          def rules_for(sfx):
+              if sfx in {'.html','.htm','.xml','.svg'}: return html_rules
+              if sfx == '.css': return css_rules
+              if sfx in {'.json','.webmanifest'}: return json_rules
+              if sfx == '.js': return js_rules
               return []
-
           ROUTE_OLD = r'match(/^\/(book|author)\/(.+)$/)'
           ROUTE_NEW = r'match(/^\/(?:miraj\/)?(book|author)\/(.+)$/)'
-
           changed = files = 0
           for p in pathlib.Path('out').rglob('*'):
-              if not p.is_file():
-                  continue
-              rules = rules_for(p.suffix.lower())
-              if not rules and p.suffix.lower() not in {'.js', '.html', '.htm', '.xml', '.svg', '.css', '.json', '.webmanifest'}:
-                  continue
-              try:
-                  s = p.read_text(encoding='utf-8')
-              except Exception:
-                  continue
-              files += 1
-              o = s
-              for rx, rep in rules:
-                  s = rx.sub(rep, s)
-              if p.suffix.lower() in {'.html', '.htm', '.js'}:
-                  for a in ('withaq-v1', 'sami-mark', 'jannat-v1'):
+              if not p.is_file(): continue
+              sfx = p.suffix.lower()
+              if sfx not in {'.js','.html','.htm','.xml','.svg','.css','.json','.webmanifest'}: continue
+              try: s = p.read_text(encoding='utf-8')
+              except Exception: continue
+              files += 1; o = s
+              for rx, rep in rules_for(sfx): s = rx.sub(rep, s)
+              if sfx == '.js' and ROUTE_OLD in s: s = s.replace(ROUTE_OLD, ROUTE_NEW)
+              if sfx in {'.html','.htm','.js'}:
+                  for a in ('withaq-v1','sami-mark','jannat-v1'):
                       s = s.replace('/miraj/brand/' + a + '/', '/miraj/withaq/brand/' + a + '/')
-              if p.suffix.lower() == '.js' and ROUTE_OLD in s:
-                  s = s.replace(ROUTE_OLD, ROUTE_NEW)
               s = s.replace(OLD, NEW)
               if s != o:
-                  p.write_text(s, encoding='utf-8')
-                  changed += 1
+                  p.write_text(s, encoding='utf-8'); changed += 1
           print(f'rewrote {changed} of {files} text files')
           PY
           touch out/.nojekyll
-          du -sh out
-          find out -type f | wc -l
+          echo "ملفات نهائية: $(find out -type f | wc -l)"
 
-      - name: Syntax check every shipped JS
+      - name: فحص صياغة كل JS + منع البادئة المزدوجة
         run: |
           set -euo pipefail
+          if grep -rl "/miraj/miraj/" out | head -5 | grep -q .; then echo "::error::double /miraj/ prefix"; exit 1; fi
           fail=0
           while IFS= read -r f; do
             if ! node --check "$f" >/dev/null 2>&1; then echo "::error::JS syntax error: $f"; node --check "$f" 2>&1 | head -3; fail=1; fi
           done < <(find out -name '*.js' -type f)
           exit $fail
-
-      - name: Guard against double prefix
-        run: |
-          set -euo pipefail
-          if grep -rl "/miraj/miraj/" out | head -5 | grep -q .; then echo "::error::double /miraj/ prefix"; exit 1; fi
-          echo "no double prefix"
 
       - uses: actions/upload-pages-artifact@v3
         with:
