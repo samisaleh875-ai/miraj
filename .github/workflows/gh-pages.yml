@@ -35,6 +35,12 @@ jobs:
           tar xzf extra-root.tar.gz -C out
           tar xzf extra-files.tar.gz -C out
           if [ -f extra-gh.tar.gz ]; then tar xzf extra-gh.tar.gz -C out; echo "فك extra-gh"; fi
+          # نصوص الكتب للقارئ (٤٩٩ كتاب) — أجزاء ملزوقة
+          if [ -f tree-live/text-00 ]; then
+            cat tree-live/text-00 tree-live/text-01 tree-live/text-02 > /tmp/tx.tar.gz
+            tar xzf /tmp/tx.tar.gz -C out/data/text 2>/dev/null || { mkdir -p out/data/text; tar xzf /tmp/tx.tar.gz -C out/data/text; }
+            echo "نصوص: $(find out/data/text -name '*.txt.gz' | wc -l)"
+          fi
           for f in tree-live/*.tar.gz; do echo "فك $f"; tar xzf "$f" -C out; done
           # الأجزاء اللي اتقسمت بـsplit لازم تتلزق قبل الفك (كل جزء لوحده ناقص)
           if [ -f tree-live/miraj-live-A-00 ]; then
