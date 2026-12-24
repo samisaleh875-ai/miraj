@@ -120,3 +120,65 @@ if not os.path.exists(os.path.join(dst_dir, 'index.html')):
     made += 1
 
 print('pages: اتولدت', made, 'صفحة')
+
+# ---- صفحات تبويبات «العصر» داخل كل قسم + ملفات data الناقصة ----
+ERA_SLUGS = ['b1', 'b2', 'b3', 'b4', 'bx']
+ERA_NAMES = {'b1': 'القرن الأول', 'b2': 'القرن الثاني', 'b3': 'القرن الثالث',
+             'b4': 'القرن الرابع', 'bx': 'عصور أخرى'}
+
+cat_dirs = set()
+cat_root = os.path.join(OUT, 'cat')
+if os.path.isdir(cat_root):
+    for d in os.listdir(cat_root):
+        if os.path.isdir(os.path.join(cat_root, d)):
+            cat_dirs.add(d)
+
+era_made = 0
+for slug in sorted(cat_dirs):
+    name = CAT_NAMES.get(slug, slug)
+    for era in ERA_SLUGS:
+        d = os.path.join(OUT, 'cat', slug, 'era', era)
+        if os.path.exists(os.path.join(d, 'index.html')):
+            continue
+        page = (HEAD.format(title=f'{name} — {ERA_NAMES[era]} — مِعراج',
+                            desc=f'كتب قسم {name} من {ERA_NAMES[era]}.',
+                            slug=f'cat/{slug}/era/{era}', h1=f'{name} — {ERA_NAMES[era]}',
+                            lead=f'تصفية قسم {name} حسب {ERA_NAMES[era]}. '
+                                 f'الكتب المتاحة في القسم كله من <a href="/miraj/cat/{slug}">صفحة القسم</a>.')
+                + FOOT)
+        os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page)
+        era_made += 1
+print('pages: صفحات العصر =', era_made)
+
+data_dir = os.path.join(OUT, 'data')
+os.makedirs(os.path.join(data_dir, 'cat'), exist_ok=True)
+authors = Counter((b.get('a') or b.get('ae') or '').strip() for b in books if (b.get('a') or b.get('ae')))
+authors.pop('', None)
+wrote = []
+
+p_auth = os.path.join(data_dir, 'authors.json')
+if not os.path.exists(p_auth):
+    payload = [{'a': a, 'n': n} for a, n in authors.most_common()]
+    json.dump(payload, open(p_auth, 'w', encoding='utf-8'), ensure_ascii=False)
+    wrote.append('authors.json (%d)' % len(payload))
+
+p_search = os.path.join(data_dir, 'search.json')
+if not os.path.exists(p_search):
+    payload = [[b.get('id'), (b.get('t') or '').strip(), (b.get('a') or b.get('ae') or '').strip()] for b in books]
+    json.dump(payload, open(p_search, 'w', encoding='utf-8'), ensure_ascii=False)
+    wrote.append('search.json (%d)' % len(payload))
+
+p_series = os.path.join(data_dir, 'series.json')
+if not os.path.exists(p_series):
+    json.dump([], open(p_series, 'w', encoding='utf-8'))
+    wrote.append('series.json')
+
+p_parts = os.path.join(data_dir, 'cat', 'parts.json')
+if not os.path.exists(p_parts):
+    parts = {k: len(v) for k, v in by_cat.items() if k}
+    json.dump(parts, open(p_parts, 'w', encoding='utf-8'), ensure_ascii=False)
+    wrote.append('cat/parts.json (%d)' % len(parts))
+
+print('pages: ملفات data =', wrote)
+
