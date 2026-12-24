@@ -34,6 +34,7 @@ jobs:
           mkdir -p out
           tar xzf extra-root.tar.gz -C out
           tar xzf extra-files.tar.gz -C out
+          if [ -f extra-gh.tar.gz ]; then tar xzf extra-gh.tar.gz -C out; echo "فك extra-gh"; fi
           for f in tree-live/*.tar.gz; do echo "فك $f"; tar xzf "$f" -C out; done
           # الأجزاء اللي اتقسمت بـsplit لازم تتلزق قبل الفك (كل جزء لوحده ناقص)
           if [ -f tree-live/miraj-live-A-00 ]; then
@@ -99,6 +100,8 @@ jobs:
                   for a in ('withaq-v1','sami-mark','jannat-v1'):
                       s = s.replace('/miraj/brand/' + a + '/', '/miraj/withaq/brand/' + a + '/')
               s = s.replace(OLD, NEW)
+              # أي لينك مطلق على أصل الحساب لازم يبقى تحت /miraj/
+              s = re.sub(r'https://samisaleh875-ai\.github\.io/(?!miraj/)', NEW, s)
               if s != o:
                   p.write_text(s, encoding='utf-8'); changed += 1
           print(f'rewrote {changed} of {files} text files')
