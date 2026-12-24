@@ -116,7 +116,7 @@ jobs:
 
           # ١) صفحات الموقع الحقيقية من site/ — الغلاف والأقسام والمؤلفين والكتب
           if [ -d site ]; then
-            ( cd site && find . -type f ! -path './index.html' \( -name '*.html' -o -name '*.htm' -o -name '*.json' -o -name '*.css' -o -name '*.js' -o -name '*.webp' -o -name '*.png' -o -name '*.jpg' -o -name '*.svg' -o -name '*.ico' -o -name '*.woff2' \) -print0 |
+            ( cd site && find . -type f ! -path './index.html' ! -name '*.css' ! -name '*.js' \( -name '*.html' -o -name '*.htm' -o -name '*.json' -o -name '*.webp' -o -name '*.png' -o -name '*.jpg' -o -name '*.svg' -o -name '*.ico' -o -name '*.woff2' \) -print0 |
                 while IFS= read -r -d '' f; do mkdir -p "../out/$(dirname "$f")"; cp -f "$f" "../out/$f"; done )
             echo "site overlay: صفحات html = $(find out -name '*.html' | wc -l)"
           fi
