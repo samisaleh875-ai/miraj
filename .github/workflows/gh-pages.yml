@@ -37,6 +37,9 @@ jobs:
           for f in tree-live/*.tar.gz; do echo "فك $f"; tar xzf "$f" -C out; done
           for f in tree-live/*.tar; do echo "فك $f"; tar xf "$f" -C out; done
           rm -f out/_redirects out/_routes.json out/live-paths.txt
+          # الرئيسية: كانت بتتولد بـFunction على كلاود فلير — هنا نسخة ثابتة منها
+          if [ -f home/index.html ]; then cp home/index.html out/index.html; fi
+          if [ ! -f out/404.html ]; then cp out/index.html out/404.html; fi
           test -f out/index.html
           echo "ملفات: $(find out -type f | wc -l)"
 
