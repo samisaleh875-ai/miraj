@@ -1,0 +1,84 @@
+name: gh-pages
+
+# ينشر شجرة site/ على GitHub Pages تحت المسار الفرعي /miraj/ — بدون Functions وبدون كلاود فلير.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - '.github/workflows/gh-pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: miraj-gh-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build out/ from site/ (subpath rewrite)
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          rsync -a site/ out/
+          python3 - <<'PY'
+          import pathlib, re, sys
+          NEW = 'https://samisaleh875-ai.github.io/miraj/'
+          OLD = 'https://miraj-7ng.pages.dev/'
+          EXTS = {'.html','.htm','.js','.css','.json','.webmanifest','.xml','.txt','.svg'}
+          rules = [
+            (re.compile(r'(href|src|action|content)="/(?!/)'), r'\1="/miraj/'),
+            (re.compile(r'"src":\s*"/(?!/)'), '"src": "/miraj/'),
+            (re.compile(r'url\(/(?!/)'), 'url(/miraj/'),
+            (re.compile(r"fetch\((['\"])/(?!/)"), r'fetch(\1/miraj/'),
+            (re.compile(r"(['\"])/(download|manuscripts|sources|writers|withaq|novels|gateways|quwwa|khaled-mohamed-khaled\.html)"), r'\1/miraj/\2'),
+            (re.compile(r"(['\"])/(img|data|covers|brand|vendor|pdfjs|ocr|meta|i18n)/"), r'\1/miraj/\2/'),
+            (re.compile(r'"start_url":\s*"/\?src=app"'), '"start_url": "/miraj/?src=app"'),
+            (re.compile(r'"scope":\s*"/"'), '"scope": "/miraj/"'),
+            (re.compile(re.escape(r'match(/^\/(book|author)\/(.+)$/)')), r'match(/^\/(?:miraj\/)?(book|author)\/(.+)$/)'),
+          ]
+          changed = 0
+          files = 0
+          for p in pathlib.Path('out').rglob('*'):
+            if not p.is_file() or p.suffix.lower() not in EXTS:
+              continue
+            try:
+              s = p.read_text(encoding='utf-8')
+            except Exception:
+              continue
+            files += 1
+            o = s
+            for rx, rep in rules:
+              s = rx.sub(rep, s)
+            s = s.replace(OLD, NEW)
+            if s != o:
+              p.write_text(s, encoding='utf-8')
+              changed += 1
+          print(f'rewrote {changed} of {files} text files')
+          PY
+          touch out/.nojekyll
+          du -sh out
+          find out -type f | wc -l
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
