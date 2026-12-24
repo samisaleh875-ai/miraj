@@ -127,9 +127,13 @@ jobs:
             echo "gh-overlay: $(find gh-overlay -type f | wc -l) ملف"
           fi
 
-          # ٢ب) صفحة «الأكثر قراءة» مش موجودة أصلًا — نشيل لينكها بدل ما يدي ٤٠٤
+          # ٢ب) صفحة «مختارات مِعراج» بدل لينك الأكثر قراءة اللي كان ٤٠٤
+          python3 gh-build/make-most-read.py out
           python3 - <<'PY4'
           import glob, re
+          NEW = ('<a href="/miraj/most-read/" data-i18n="nav:/most-read">'
+                 '<svg class="i" aria-hidden="true"><use href="#i-flame"/></svg>'
+                 '<span>مختارات</span></a>')
           rx = re.compile(r'<a\b[^>]*href="/(?:miraj/)?most-read/?"[^>]*>.*?</a>', re.S)
           n = 0
           for f in glob.glob('out/**/*.html', recursive=True) + glob.glob('out/**/*.js', recursive=True):
@@ -139,11 +143,11 @@ jobs:
                   continue
               if 'most-read' not in s:
                   continue
-              t = rx.sub('', s)
+              t = rx.sub(NEW, s)
               if t != s:
                   open(f, 'w', encoding='utf-8').write(t)
                   n += 1
-          print('شيلت لينك الأكثر قراءة من', n, 'ملف')
+          print('رجّعت لينك المختارات في', n, 'ملف')
           PY4
 
           # ٣) مسارات نضيفة: مجلد/index.html لكل صفحة خارج book/
