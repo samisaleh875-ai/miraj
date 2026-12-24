@@ -49,7 +49,16 @@ for b in books:
 # مرشّحون: كتب عربية لها رابط قراءة وتحميل
 cand = [b for b in books if (b.get('r') or b.get('d')) and (b.get('t') or '').strip()]
 
-by_copies = sorted(cand, key=lambda b: (-copies[(b.get('t') or '').strip()], (b.get('t') or '')))[:12]
+by_copies = []
+seen_t = set()
+for b in cand:
+    t = (b.get('t') or '').strip()
+    if not t or t in seen_t:
+        continue
+    seen_t.add(t)
+    by_copies.append((copies[t], b))
+by_copies.sort(key=lambda x: (-x[0], x[1].get('t') or ''))
+by_copies = by_copies[:12]
 
 # أكبر الأقسام (من books-head.json إن وُجد)
 cat_counts = Counter(b.get('c') for b in books if b.get('c'))
@@ -69,19 +78,27 @@ arabic = [b for b in cand if b.get('l') == 'ar' or b.get('c') in ('heritage', 'a
 pick = arabic[:12]
 
 
-def card(b):
+def card(b, note=''):
     t = html.escape((b.get('t') or '').strip() or 'بدون عنوان')
     a = html.escape((b.get('a') or b.get('ae') or '').strip())
     c = CAT_NAMES.get(b.get('c'), '')
     link = f"/miraj/book/{b['id']}.html"
+    extra = f'<span class="n">{html.escape(note)}</span>' if note else ''
     return (f'<a class="card" href="{html.escape(link)}">'
             f'<span class="t">{t}</span>'
             f'<span class="a">{a}</span>'
-            f'<span class="c">{html.escape(c)}</span></a>')
+            f'<span class="c">{html.escape(c)}</span>{extra}</a>')
 
 
 def grid(items):
-    return '\n'.join(card(b) for b in items)
+    out = []
+    for it in items:
+        if isinstance(it, tuple):
+            n, b = it
+            out.append(card(b, note=f'{n} نسخ' if n > 1 else ''))
+        else:
+            out.append(card(it))
+    return '\n'.join(out)
 
 
 cat_cards = '\n'.join(
