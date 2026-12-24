@@ -277,34 +277,30 @@ jobs:
           touch redirect/.nojekyll
           echo "صفحة التحويل جاهزة"
 
-      - name: تحويل /miraj/withaq/* إلى /withaq/*
+      - name: وِثاق — قسم كامل جوه مِعراج على جيت هاب (محتوى منقول، مش محذوف)
         run: |
           set -euo pipefail
-          python3 - <<'PY4'
-          import os
-          BASE = 'https://samisaleh875-ai.github.io'
-          head = ('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
-                  '<meta name="viewport" content="width=device-width,initial-scale=1">')
-          tail = ('<style>body{font-family:system-ui,Tahoma,Arial;background:#0f1f38;color:#e4c079;'
-                  'display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0;text-align:center}'
-                  'a{color:#e4c079}</style></head><body><main><p>وِثاق انتقل…</p>'
-                  '<p><a href="{u}">افتح الصفحة</a></p></main></body></html>')
+          rm -rf /tmp/withaq-src
+          git clone --depth 1 https://github.com/samisaleh875-ai/withaq.git /tmp/withaq-src
+          rm -rf out/withaq
+          mkdir -p out/withaq
+          rsync -a /tmp/withaq-src/ out/withaq/ --exclude '.git'
+          python3 - <<'PY5'
+          import glob
           n = 0
-          for line in open('withaq-paths.txt', encoding='utf-8'):
-              p = line.strip()
-              if not p:
-                  continue
-              u = BASE + p
-              mid = ('<link rel="canonical" href="%s"><meta name="robots" content="noindex">'
-                     '<meta http-equiv="refresh" content="0;url=%s">'
-                     '<script>location.replace("%s"+location.search+location.hash);</script>') % (u, u, u)
-              rel = p[len('/withaq/'):]
-              d = os.path.join('redirect', 'withaq', rel)
-              os.makedirs(d, exist_ok=True)
-              open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(head + mid + tail.replace('{u}', u))
-              n += 1
-          print('withaq redirects:', n)
-          PY4
+          pats = ['out/withaq/**/*.html', 'out/withaq/**/*.css', 'out/withaq/**/*.js', 'out/withaq/**/*.json', 'out/withaq/**/*.xml']
+          for pat in pats:
+              for p in glob.glob(pat, recursive=True):
+                  t = open(p, encoding='utf-8', errors='replace').read()
+                  if '/withaq/' not in t and 'github.io/withaq' not in t:
+                      continue
+                  t2 = (t.replace('https://samisaleh875-ai.github.io/withaq/', 'https://samisaleh875-ai.github.io/miraj/withaq/')
+                         .replace('/withaq/', '/miraj/withaq/'))
+                  if t2 != t:
+                      open(p, 'w', encoding='utf-8').write(t2)
+                      n += 1
+          print('withaq files rewritten:', n)
+          PY5
 
       - uses: actions/upload-pages-artifact@v3
         with:
