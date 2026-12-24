@@ -2,7 +2,8 @@ import concurrent.futures as cf, os, sys, time, urllib.request, urllib.parse
 BASE="https://miraj-7ng.pages.dev"
 UA=("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
     "Chrome/126.0 Safari/537.36")
-paths=[p.strip() for p in open("live-paths.txt",encoding="utf-8") if p.strip()]
+SKIP=("_book-render/","ocr/","meta/","u/","cat/","i18n/","novels/","download/","vendor/","pdfjs/","ms/")
+paths=[p.strip() for p in open("live-paths.txt",encoding="utf-8") if p.strip() and not p.startswith(SKIP)]
 OUT="tree"
 def get(p):
     url=BASE+"/"+urllib.parse.quote(p)
