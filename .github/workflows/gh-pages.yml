@@ -116,7 +116,7 @@ jobs:
 
           # ١) صفحات الموقع الحقيقية من site/ — الغلاف والأقسام والمؤلفين والكتب
           if [ -d site ]; then
-            ( cd site && find . -type f \( -name '*.html' -o -name '*.htm' -o -name '*.json' -o -name '*.css' -o -name '*.js' -o -name '*.webp' -o -name '*.png' -o -name '*.jpg' -o -name '*.svg' -o -name '*.ico' -o -name '*.woff2' \) -print0 |
+            ( cd site && find . -type f ! -path './index.html' \( -name '*.html' -o -name '*.htm' -o -name '*.json' -o -name '*.css' -o -name '*.js' -o -name '*.webp' -o -name '*.png' -o -name '*.jpg' -o -name '*.svg' -o -name '*.ico' -o -name '*.woff2' \) -print0 |
                 while IFS= read -r -d '' f; do mkdir -p "../out/$(dirname "$f")"; cp -f "$f" "../out/$f"; done )
             echo "site overlay: صفحات html = $(find out -name '*.html' | wc -l)"
           fi
@@ -163,7 +163,7 @@ jobs:
               (re.compile(r'url\(/(?!/|miraj/)'), 'url(/miraj/'),
               # مسارات مطلقة جوه سكربتات الصفحة نفسها (fetch('/counts.json') وأمثاله)
               (re.compile(r"(['\"])/(?!/|miraj/)([A-Za-z0-9_.-]+\.(?:json|webmanifest))\1"), r'\1/miraj/\2\1'),
-              (re.compile(r"(['\"])/(?!/|miraj/)(img|data|covers|brand|vendor|pdfjs|ocr|meta|i18n)/"), r'\1/miraj/\2/'),
+              (re.compile(r"(['\"])/(?!/|miraj/)(img|data|covers|brand|vendor|pdfjs|ocr|meta|i18n|web)/"), r'\1/miraj/\2/'),
           ]
           css_rules = [(re.compile(r'url\(/(?!/|miraj/)'), 'url(/miraj/')]
           js_rules = [
