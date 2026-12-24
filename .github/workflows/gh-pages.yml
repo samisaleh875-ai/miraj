@@ -135,6 +135,7 @@ jobs:
           # ٢ب) صفحة «مختارات مِعراج» بدل لينك الأكثر قراءة اللي كان ٤٠٤
           python3 gh-build/make-most-read.py out
           python3 gh-build/make-missing-pages.py out
+          python3 gh-build/fix-sitemaps.py out
           python3 - <<'PY4'
           import glob, re
           NEW = ('<a href="/miraj/most-read/" data-i18n="nav:/most-read">'
