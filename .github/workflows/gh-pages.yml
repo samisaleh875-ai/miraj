@@ -39,6 +39,7 @@ jobs:
           # HTML/XML/SVG: إعادة كتابة خصائص المسارات المطلقة
           html_rules = [
               (re.compile(r'(href|src|action|content)="/(?!/)'), r'\1="/miraj/'),
+              (re.compile(r'(data-[a-z-]+)="/(?!/)'), r'\1="/miraj/'),
               (re.compile(r'"src":\s*"/(?!/)'), '"src": "/miraj/'),
               (re.compile(r'url\(/(?!/)'), 'url(/miraj/'),
           ]
