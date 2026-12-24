@@ -75,7 +75,7 @@ jobs:
           css_rules = [(re.compile(r'url\(/(?!/|miraj/)'), 'url(/miraj/')]
           js_rules = [
               (re.compile(r"fetch\((['\"])/(?!/|miraj/)"), r'fetch(\1/miraj/'),
-              (re.compile(r"(['\"])/(download|manuscripts|sources|writers|withaq|novels|gateways|quwwa|khaled-mohamed-khaled)"), r'\1/miraj/\2'),
+              (re.compile(r"(['\"])/(download|manuscripts|sources|writers|withaq|novels|gateways|quwwa|khaled-mohamed-khaled|search|library|sections|authors|series|shelf|libraries)"), r'\1/miraj/\2'),
               (re.compile(r"(['\"])/(img|data|covers|brand|vendor|pdfjs|ocr|meta|i18n|lang)/"), r'\1/miraj/\2/'),
               (re.compile(r"(['\"])/([A-Za-z0-9_.-]+\.(?:json|css|js|webmanifest|png|svg|ico))"), r'\1/miraj/\2'),
           ]
