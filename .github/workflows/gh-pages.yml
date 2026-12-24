@@ -282,13 +282,13 @@ jobs:
           set -euo pipefail
           rm -rf /tmp/withaq-src
           git clone --depth 1 https://github.com/samisaleh875-ai/withaq.git /tmp/withaq-src
-          rm -rf out/withaq
-          mkdir -p out/withaq
-          rsync -a /tmp/withaq-src/ out/withaq/ --exclude '.git'
+          rm -rf redirect/withaq
+          mkdir -p redirect/withaq
+          rsync -a /tmp/withaq-src/ redirect/withaq/ --exclude '.git'
           python3 - <<'PY5'
           import glob
           n = 0
-          pats = ['out/withaq/**/*.html', 'out/withaq/**/*.css', 'out/withaq/**/*.js', 'out/withaq/**/*.json', 'out/withaq/**/*.xml']
+          pats = ['redirect/withaq/**/*.html', 'redirect/withaq/**/*.css', 'redirect/withaq/**/*.js', 'redirect/withaq/**/*.json', 'redirect/withaq/**/*.xml']
           for pat in pats:
               for p in glob.glob(pat, recursive=True):
                   t = open(p, encoding='utf-8', errors='replace').read()
