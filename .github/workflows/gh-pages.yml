@@ -113,6 +113,41 @@ jobs:
               mkdir -p "out/$d"; cp out/index.html "out/$d/index.html"
             fi
           done
+
+          # ١) صفحات الموقع الحقيقية من site/ — الغلاف والأقسام والمؤلفين والكتب
+          if [ -d site ]; then
+            ( cd site && find . -type f \( -name '*.html' -o -name '*.htm' -o -name '*.json' -o -name '*.css' -o -name '*.js' -o -name '*.webp' -o -name '*.png' -o -name '*.jpg' -o -name '*.svg' -o -name '*.ico' -o -name '*.woff2' \) -print0 |
+                while IFS= read -r -d '' f; do mkdir -p "../out/$(dirname "$f")"; cp -f "$f" "../out/$f"; done )
+            echo "site overlay: صفحات html = $(find out -name '*.html' | wc -l)"
+          fi
+
+          # ٢) صور الغلاف الناقصة + موجّه 404
+          if [ -d gh-overlay ]; then
+            cp -a gh-overlay/. out/
+            echo "gh-overlay: $(find gh-overlay -type f | wc -l) ملف"
+          fi
+
+          # ٣) مسارات نضيفة: مجلد/index.html لكل صفحة خارج book/
+          python3 - <<'PY3'
+          import os, shutil
+          n = 0
+          for root, dirs, files in os.walk('out'):
+              rel = os.path.relpath(root, 'out')
+              if rel.split(os.sep)[0] in {'book', '_book-render'}:
+                  continue
+              for f in files:
+                  if not f.endswith('.html') or f in {'index.html', '404.html'}:
+                      continue
+                  src = os.path.join(root, f)
+                  d = os.path.join(root, f[:-5])
+                  idx = os.path.join(d, 'index.html')
+                  if not os.path.exists(idx):
+                      os.makedirs(d, exist_ok=True)
+                      shutil.copyfile(src, idx)
+                      n += 1
+          print('مسارات نضيفة:', n)
+          PY3
+
           test -f out/index.html
           echo "ملفات: $(find out -type f | wc -l)"
 

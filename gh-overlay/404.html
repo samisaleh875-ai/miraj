@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مِعراج — جاري التحويل</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/miraj/img/favicon.svg" type="image/svg+xml">
+<style>
+  html,body{margin:0;min-height:100%;background:#0f1f38;color:#e9d8a6;
+    font-family:system-ui,"Segoe UI",Tahoma,sans-serif}
+  .box{max-width:640px;margin:0 auto;padding:64px 20px;text-align:center}
+  h1{font-size:24px;margin:0 0 12px}
+  p{line-height:1.9;opacity:.85;margin:0 0 20px}
+  a.btn{display:inline-block;padding:12px 22px;border:1px solid rgba(233,216,166,.45);
+    border-radius:10px;color:#e9d8a6;text-decoration:none}
+  a.btn:hover{background:rgba(233,216,166,.08)}
+</style>
+<script>
+(function () {
+  var base = '/miraj/';
+  var path = location.pathname;
+  var rest = path.indexOf(base) === 0 ? path.slice(base.length) : path.replace(/^\//, '');
+  rest = rest.replace(/\/+$/, '');
+  var found = false;
+
+  function showFallback() {
+    if (found) return;
+    var box = document.getElementById('msg');
+    if (box) box.hidden = false;
+  }
+
+  function tryNext(list, i) {
+    if (found || i >= list.length) { showFallback(); return; }
+    var url = list[i];
+    fetch(url, { method: 'HEAD', cache: 'no-store' }).then(function (r) {
+      if (r && r.ok) { found = true; location.replace(url + location.search + location.hash); }
+      else { tryNext(list, i + 1); }
+    }).catch(function () { tryNext(list, i + 1); });
+  }
+
+  if (!rest) { location.replace(base); return; }
+
+  var candidates = [];
+  if (/\.html?$/.test(rest)) {
+    candidates.push(base + rest);
+  } else {
+    candidates.push(base + rest + '.html');
+    candidates.push(base + rest + '/index.html');
+  }
+  tryNext(candidates, 0);
+  setTimeout(showFallback, 3000);
+})();
+</script>
+</head>
+<body>
+  <div class="box">
+    <h1>مِعراج</h1>
+    <div id="msg" hidden>
+      <p>الصفحة اللي بتدوّر عليها مش موجودة في النسخة دي.</p>
+      <a class="btn" href="/miraj/">ارجع للرئيسية</a>
+    </div>
+  </div>
+</body>
+</html>
