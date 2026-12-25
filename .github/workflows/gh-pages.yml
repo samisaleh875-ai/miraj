@@ -665,6 +665,29 @@ jobs:
           name: gate-report
           path: gate.json
           if-no-files-found: ignore
+      - name: بصمة البناء + فحص النسخة عند التحميل
+        run: |
+          set -euo pipefail
+          BID="$(date -u +%Y%m%d-%H%M%S)-${GITHUB_SHA::7}"
+          printf '{"build":"%s","at":"%s"}\n' "$BID" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > out/build.json
+          cp fresh-check.js out/fresh-check.js
+          python3 - "$BID" <<'PYEOF'
+          import glob, re, sys
+          bid = sys.argv[1]
+          n = 0
+          for f in glob.glob('out/**/*.html', recursive=True):
+              s = open(f, encoding='utf-8').read()
+              o = s
+              s = re.sub(r'<meta name="build"[^>]*>\s*', '', s)
+              s = re.sub(r'<script src="[^"]*fresh-check\.js[^"]*"[^>]*></script>\s*', '', s)
+              if '<head' in s:
+                  s = re.sub(r'(<head[^>]*>)', r'\1<meta name="build" content="' + bid + '">', s, count=1)
+              if '</body>' in s:
+                  s = s.replace('</body>', '<script src="/miraj/fresh-check.js" defer></script></body>', 1)
+              if s != o:
+                  open(f, 'w', encoding='utf-8').write(s); n += 1
+          print('بصمة البناء:', bid, '— صفحات:', n)
+          PYEOF
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
