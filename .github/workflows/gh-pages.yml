@@ -665,6 +665,13 @@ jobs:
           name: gate-report
           path: gate.json
           if-no-files-found: ignore
+      - name: بدائل color-mix (كروم ١٠٩)
+        run: |
+          set -euo pipefail
+          if [ -f out/style.css ]; then
+            printf ':root{--gold-soft:rgba(233,216,166,.22);--gold-soft:color-mix(in srgb, var(--sc-accent) 22%%, transparent);--glow:rgba(233,216,166,.16);--glow:color-mix(in srgb, var(--sc-accent) 16%%, transparent)}\n' >> out/style.css
+            echo "بدائل color-mix اتضافت"
+          fi
       - name: بصمة البناء + فحص النسخة عند التحميل
         run: |
           set -euo pipefail
