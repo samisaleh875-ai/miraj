@@ -1,0 +1,54 @@
+(function(){
+var PARTS=16, IDX=[], LOADED={}, BOX=null, LAST='', BUSY={};
+function url(n){ return n===1?'/miraj/books-index.json':'/miraj/books-index-'+n+'.json'; }
+function get(n){
+  if(BUSY[n]) return BUSY[n];
+  BUSY[n]=fetch(url(n)).then(function(r){ if(!r.ok) throw new Error('http'); return r.json(); })
+    .then(function(l){ LOADED[n]=l; IDX=IDX.concat(l); return l; })
+    .catch(function(){ LOADED[n]=[]; return []; });
+  return BUSY[n];
+}
+function box(){
+  if(BOX && document.body.contains(BOX)) return BOX;
+  BOX=document.getElementById('mj-sr');
+  if(!BOX){ BOX=document.createElement('section'); BOX.id='mj-sr'; BOX.dir='rtl';
+    BOX.style.cssText='padding:22px 16px;max-width:1100px;margin:18px auto;text-align:right;background:var(--bg,#0f172a);border:1px solid rgba(233,216,166,.18);border-radius:14px';
+    var host=document.querySelector('main')||document.body; host.insertBefore(BOX, host.firstChild||null); }
+  return BOX;
+}
+function match(q){
+  return (IDX||[]).filter(function(b){ return (b[1]&&String(b[1]).toLowerCase().indexOf(q)>-1)||(b[2]&&String(b[2]).toLowerCase().indexOf(q)>-1); });
+}
+function render(v,q){
+  var all=match(q), hits=all.slice(0,40);
+  var done=Object.keys(LOADED).length;
+  var h='<h2 style="margin:8px 0 14px;font-size:20px">نتائج «'+v+'» — '+all.length+(done<PARTS?' (لسه بيبحث في باقي الفهرس…)':'')+'</h2>';
+  if(!hits.length) h+='<p style="opacity:.75">مفيش نتائج. جرّب كلمة تانية.</p>';
+  h+=hits.map(function(b){ return '<a href="/miraj/book/'+encodeURIComponent(b[0])+'.html" style="display:block;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08);color:#e9d8a6;text-decoration:none">'+b[1]+' <span style="opacity:.6;font-size:13px">— '+(b[2]||'')+'</span></a>'; }).join('');
+  box().innerHTML=h;
+}
+function more(v,q,n){
+  if(n>PARTS) return;
+  if(LAST!==v) return;
+  if(match(q).length>=40) return;
+  get(n).then(function(){ if(LAST!==v) return; render(v,q); more(v,q,n+1); });
+}
+function run(v){
+  v=(v||'').trim(); if(v.length<2){ if(BOX) BOX.innerHTML=''; LAST=''; return; }
+  LAST=v; var q=v.toLowerCase();
+  if(LOADED[1]){ render(v,q); more(v,q,2); return; }
+  get(1).then(function(){ if(LAST!==v) return; render(v,q); more(v,q,2); });
+}
+function bind(){
+  var inputs=document.querySelectorAll('input[type=search],input[name=q],#q');
+  Array.prototype.forEach.call(inputs,function(inp){
+    if(inp.__mj) return; inp.__mj=1;
+    var t=null;
+    inp.addEventListener('input',function(){ clearTimeout(t); var v=inp.value; t=setTimeout(function(){ run(v); },220); });
+  });
+}
+document.addEventListener('submit',function(e){ var f=e.target; if(!f||!f.querySelector) return;
+  var q=f.querySelector('#q')||f.querySelector('input[name=q]')||f.querySelector('input[type=search]');
+  if(!q) return; e.preventDefault(); e.stopPropagation(); run(q.value); },true);
+document.addEventListener('DOMContentLoaded',bind); window.addEventListener('load',bind);
+})();

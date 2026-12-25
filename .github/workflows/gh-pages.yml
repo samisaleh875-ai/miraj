@@ -107,6 +107,8 @@ jobs:
           n=0
           for f in glob.glob('out/index.html')+glob.glob('out/*/index.html'):
               s2=open(f,encoding='utf-8').read()
+              import os as _os
+              if _os.path.exists('gh-build/mj-search.js'): break  # البحث بقى في ملف مستقل بفهرس مقسوم
               if 'mj-sr' in s2: continue
               if '</body>' in s2:
                   open(f,'w',encoding='utf-8').write(s2.replace('</body>', SNIP+'</body>',1)); n+=1
@@ -373,9 +375,12 @@ jobs:
             if(!q) return; e.preventDefault(); e.stopPropagation(); run(q.value); },true);
           document.addEventListener('DOMContentLoaded',bind); window.addEventListener('load',bind);
           })();</script>'''
-          import glob
+          import glob, os
           # CSP على الموقع بيمنع السكربت المحقون — فالبحث بيتحط في ملف مستقل ويُحمَّل بـsrc
           open('out/mj-search.js', 'w', encoding='utf-8').write(SNIP.replace('<script>', '').replace('</script>', ''))
+          # بحث على فهرس مقسوم أجزاء (١٦ جزء) — يحمّل الجزء الأول ويزيد لو النتايج قليلة
+          if os.path.exists('gh-build/mj-search.js'):
+              open('out/mj-search.js', 'w', encoding='utf-8').write(open('gh-build/mj-search.js', encoding='utf-8').read())
           TAG = '<script src="/miraj/mj-search.js" defer></script>'
           n = 0
           for f in ['out/index.html'] + glob.glob('out/*/index.html'):
@@ -505,6 +510,15 @@ jobs:
           open(p, 'w', encoding='utf-8').write(s)
           print('عدّاد:', 'اتظبط' if 'sami-counters' in s else 'لسه مش متظبط')
           PY9
+
+      - name: دمج كتب جديدة (وقت البناء)
+        run: |
+          set -euo pipefail
+          if [ -f new_books_all.json ]; then
+            python3 scripts/books_merge_build.py out new_books_all.json
+          else
+            echo "مفيش ملف كتب جديد — تخطي"
+          fi
 
       - uses: actions/upload-pages-artifact@v3
         with:
