@@ -530,6 +530,9 @@ jobs:
           print('صفحات اتظبط فيها الأرقام:', n)
           PY_NUM
           if [ -f gh-build/miraj-fresh-numbers.js ]; then cp -f gh-build/miraj-fresh-numbers.js out/miraj-fresh-numbers.js; fi
+          printf '{"build":"%s","ts":"%s"}\n' "${GITHUB_SHA:-dev}" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > out/version.json
+          echo "version.json: $(cat out/version.json)"
+          if [ -f gh-build/sw.js ]; then cp -f gh-build/sw.js out/sw.js; echo 'sw.js: اتحط من gh-build'; fi
 
       - name: app.js — بحث يكمّل أجزاء الفهرس
         run: |
