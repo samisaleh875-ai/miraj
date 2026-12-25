@@ -387,6 +387,27 @@ jobs:
           print('withaq files rewritten:', n)
           PY5
 
+      - name: فوتر موحّد — «تطبيقاتي» و«كل روابطي» في كل صفحة
+        run: |
+          python3 - <<'PY8'
+          import glob
+          APPS = '<a href="https://samisaleh875-ai.github.io/sami-apps" target="_blank" rel="noopener">تطبيقاتي</a>'
+          LINKS = '<a href="https://samisaleh875-ai.github.io/rawabti/" target="_blank" rel="noopener">كل روابطي</a>'
+          BLOCK = '<div class="sami-foot-apps" style="text-align:center;padding:10px 12px">' + APPS + ' · ' + LINKS + '</div>'
+          n = 0
+          for f in glob.glob('out/**/*.html', recursive=True):
+              try:
+                  t = open(f, encoding='utf-8', errors='ignore').read()
+              except Exception:
+                  continue
+              if 'تطبيقاتي' in t and 'كل روابطي' in t:
+                  continue
+              t = t.replace('</body>', BLOCK + '</body>', 1) if '</body>' in t else t + BLOCK
+              open(f, 'w', encoding='utf-8').write(t)
+              n += 1
+          print('فوتر: اتضاف في', n, 'صفحة')
+          PY8
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
