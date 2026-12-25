@@ -649,13 +649,6 @@ jobs:
             echo "مفيش ملف كتب جديد — تخطي"
           fi
 
-      - name: أرقام المكتبة — كلها محسوبة من books.json
-        run: |
-          set -euo pipefail
-          python3 scripts/numbers_from_books.py out
-          echo "--- counts.json ---"
-          cat out/counts.json
-
       - name: بوابة النشر — أي رفض = مفيش نشر
         run: |
           set -euo pipefail

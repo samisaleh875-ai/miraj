@@ -32,8 +32,8 @@
       if (num && typeof c.visible === 'number') num.textContent = ar(c.visible);
       var cells = document.querySelectorAll('.bc-grid b');
       /* «أقسام» = عدد كروت الأقسام المعروضة على الصفحة نفسها، مش مفتاح في الملف */
-      var catsN = (typeof c.categories === 'number') ? c.categories
-        : (c.category_counts ? Object.keys(c.category_counts).length : null);
+      var shownCats = document.querySelectorAll('.catcard').length;
+      var catsN = shownCats || null;
       var vals = [c.arabic_visible, c.other_language_visible, c.works, catsN];
       for (var i = 0; i < cells.length && i < vals.length; i++) {
         if (typeof vals[i] === 'number') cells[i].textContent = ar(vals[i]);
@@ -42,6 +42,21 @@
       for (var a = 0; a < w.length; a++) if (typeof c.works === 'number') w[a].textContent = ar(c.works);
       var g = document.querySelectorAll('[data-count="categories"]');
       for (var b2 = 0; b2 < g.length; b2++) if (catsN) g[b2].textContent = ar(catsN);
+
+      /* أرقام الأقسام: كلها من category_counts في counts.json — مفيش رقم قسم مكتوب في الكود */
+      var cc = c.category_counts || null;
+      if (cc) {
+        window.MIRAJ_CATCOUNT = cc;
+        var cards = document.querySelectorAll('.catcard[href*="/cat/"]');
+        for (var k = 0; k < cards.length; k++) {
+          var mm = (cards[k].getAttribute('href') || '').match(/\/cat\/([A-Za-z0-9_\-]+)/);
+          if (!mm) continue;
+          var cnt = cc[mm[1]];
+          if (typeof cnt !== 'number') continue;
+          var el = cards[k].querySelector('.n');
+          if (el) el.textContent = ar(cnt) + ' كتابًا';
+        }
+      }
     })
     .catch(function () {});
 
