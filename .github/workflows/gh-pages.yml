@@ -107,6 +107,8 @@ jobs:
           n=0
           for f in glob.glob('out/index.html')+glob.glob('out/*/index.html'):
               s2=open(f,encoding='utf-8').read()
+              import os as _os
+              if _os.path.exists('gh-build/mj-search.js'): break  # البحث بقى في ملف مستقل بفهرس مقسوم
               if 'mj-sr' in s2: continue
               if '</body>' in s2:
                   open(f,'w',encoding='utf-8').write(s2.replace('</body>', SNIP+'</body>',1)); n+=1
