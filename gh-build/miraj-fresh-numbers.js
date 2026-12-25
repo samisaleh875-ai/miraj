@@ -43,4 +43,27 @@
       for (var b2 = 0; b2 < g.length; b2++) if (shownCats) g[b2].textContent = ar(shownCats);
     })
     .catch(function () {});
+
+  /* ٤) وِثاق بس (٢٥ ديسمبر): شريط التمرير الجانبي stdBar كان بيدخل على حافة الهيدر.
+     هنا بنقيس ارتفاع الهيدر ونخلي الشريط يبدأ تحته — مش بيأثر على أي صفحة تانية
+     لأن الشرط وجود stdHeader و stdBar مع بعض. */
+  (function () {
+    var h = document.getElementById('stdHeader');
+    var bar = document.getElementById('stdBar');
+    if (!h || !bar) return;
+    var st = document.createElement('style');
+    st.id = 'mj-stdbar-fix';
+    st.textContent = '#stdBar{top:var(--stdhdr-h,56px)!important}';
+    (document.head || document.documentElement).appendChild(st);
+    function set() {
+      var v = Math.round(h.getBoundingClientRect().height);
+      if (v > 0) document.documentElement.style.setProperty('--stdhdr-h', v + 'px');
+    }
+    set();
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', set);
+    addEventListener('load', set);
+    addEventListener('resize', set);
+    setTimeout(set, 600);
+    setTimeout(set, 1800);
+  })();
 })();
