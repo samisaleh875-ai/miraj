@@ -148,7 +148,11 @@ function numbersCheck() {
     if (out.sections !== null && out.cards > 0 && out.sections !== out.cards) {
       out.problems.push('\u0639\u062f\u062f \u0627\u0644\u0623\u0642\u0633\u0627\u0645 \u0627\u0644\u0645\u0643\u062a\u0648\u0628 ' + out.sections + ' \u2260 \u0639\u062f\u062f \u0627\u0644\u0643\u0631\u0648\u062a ' + out.cards);
     }
+    // مقارنة counts.json بتتعمل بس لو الصفحة فيها كارت أرقام فعلاً —
+    // وإلا الطلب نفسه بيعمل ٤٠٤ وهمي في الكونسول.
+    const hasNumbers = !!(numEl || document.querySelector('[data-count]'));
     const m = location.pathname.match(/^(\/[^\/]+\/)/) || [null, '/'];
+    if (!hasNumbers) return JSON.stringify(out);
     try {
       const r = await fetch(m[1] + 'counts.json?v=' + Date.now(), { cache: 'no-store' });
       if (r.ok) {
