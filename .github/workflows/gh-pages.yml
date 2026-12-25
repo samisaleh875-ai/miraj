@@ -516,6 +516,23 @@ jobs:
                   open(f, 'w', encoding='utf-8').write(t)
                   n += 1
           print('فوتر: اتظبط في', n, 'صفحة')
+          # سطر تعريف وِثاق في فوتر كل صفحة
+          WQ_URL = 'https://samisaleh875-ai.github.io/miraj/withaq/'
+          WQ_TXT = 'وِثاق — منصة وثائقيات عربية: مكتبة عالمية من الأفلام الوثائقية من القنوات الرسمية، مجانية وقانونية، ومفيش إعلانات من وِثاق نفسه.'
+          WQ_BLOCK = '<div class="sami-foot-withaq" style="text-align:center;padding:2px 12px 12px;font-size:12.5px;line-height:1.8;opacity:.85"><a href="' + WQ_URL + '" style="font-weight:700">وِثاق</a> — ' + WQ_TXT.split('— ',1)[1] + '</div>'
+          m2 = 0
+          for f in glob.glob('out/**/*.html', recursive=True):
+              if f.startswith('out/withaq/'):
+                  continue
+              try:
+                  t = open(f, encoding='utf-8', errors='ignore').read()
+              except Exception:
+                  continue
+              if 'sami-foot-withaq' in t or '</body>' not in t:
+                  continue
+              open(f, 'w', encoding='utf-8').write(t.replace('</body>', WQ_BLOCK + '</body>', 1))
+              m2 += 1
+          print('فوتر وِثاق: اتضاف في', m2, 'صفحة')
           PY8
 
       - name: عدّاد مِعراج — الكتابة على العامل المشترك مش /api/hit
@@ -557,6 +574,8 @@ jobs:
           printf '{"build":"%s","ts":"%s"}\n' "${GITHUB_SHA:-dev}" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > out/version.json
           echo "version.json: $(cat out/version.json)"
           if [ -f gh-build/sw.js ]; then cp -f gh-build/sw.js out/sw.js; echo 'sw.js: اتحط من gh-build'; fi
+          # نسخة SW باسم جديد: بتحل محل أي service worker قديم مثبّت على جهاز الزائر
+          if [ -f out/sw.js ]; then cp -f out/sw.js out/sw-v2.js; echo 'sw-v2.js: اتحط'; fi
 
       - name: app.js — بحث يكمّل أجزاء الفهرس
         run: |
