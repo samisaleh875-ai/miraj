@@ -34,7 +34,8 @@
       /* «أقسام» = عدد كروت الأقسام المعروضة على الصفحة نفسها، مش مفتاح في الملف */
       var shownCats = document.querySelectorAll('.catcard').length;
       var catsN = shownCats || null;
-      var vals = [c.arabic_visible, c.other_language_visible, c.works, catsN];
+      var vals = [c.arabic_visible, c.other_language_visible,
+        (typeof c.works_visible === 'number' ? c.works_visible : c.works), catsN];
       for (var i = 0; i < cells.length && i < vals.length; i++) {
         if (typeof vals[i] === 'number') cells[i].textContent = ar(vals[i]);
       }
