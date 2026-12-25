@@ -111,6 +111,8 @@ const S = (m, p) => send(m, p, sessionId);
 await S('Page.enable');
 await S('Runtime.enable');
 await S('Network.enable');
+// القياس على الحي لازم يكون من غير كاش — وإلا بنقيس كاش المتصفح مش الموقع.
+await S('Network.setCacheDisabled', { cacheDisabled: true });
 await S('Log.enable');
 // عدّاد تحميل الصفحة: لو زاد عن ١ يبقى الصفحة عملت reload لنفسها
 await S('Page.addScriptToEvaluateOnNewDocument', {
