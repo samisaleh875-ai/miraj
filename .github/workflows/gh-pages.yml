@@ -161,6 +161,44 @@ jobs:
           print('رجّعت لينك المختارات في', n, 'ملف')
           PY4
 
+          # ٢ج) لينك «وِثاق» في تنقّل كل صفحة — شريط الأقسام + درج الموبايل، مرة واحدة بس
+          python3 - <<'PY5'
+          import glob, re
+          NAV = ('<a href="/miraj/withaq/" data-i18n="nav:/withaq">'
+                 '<svg class="i" aria-hidden="true"><use href="#i-news"/></svg>'
+                 '<span>وِثاق</span></a>')
+          DRW = '<a href="/miraj/withaq/" data-i18n="nav:/withaq">وِثاق</a>'
+          FIT = ('<style>nav.main.mj-tight{gap:2px}nav.main.mj-tight a{padding:9px 7px}</style>'
+                 '<script>(function(){function fit(){var n=document.querySelector(\'nav.main\');if(!n)return;'
+                 'n.classList.remove(\'mj-tight\');if(n.scrollWidth>n.clientWidth)n.classList.add(\'mj-tight\');}'
+                 'if(document.readyState!==\'loading\')fit();else document.addEventListener(\'DOMContentLoaded\',fit);'
+                 'addEventListener(\'resize\',fit);})();</script>')
+          rx_nav = re.compile(r'(<nav[^>]*class="main"[^>]*>.*?)(</nav>)', re.S)
+          rx_drw = re.compile(r'(<a\s[^>]*href="/(?:miraj/)?most-read/?"[^>]*>[^<]*</a>)|(<h2>القائمة</h2>)', re.S)
+          n_nav = n_drw = 0
+          for f in glob.glob('out/**/*.html', recursive=True):
+              try:
+                  s = open(f, encoding='utf-8').read()
+              except Exception:
+                  continue
+              if 'nav:/withaq' in s:
+                  continue
+              t = s
+              if rx_nav.search(t):
+                  t2 = rx_nav.sub(lambda m: m.group(1) + NAV + m.group(2), t, count=1)
+                  if t2 != t:
+                      t = t2; n_nav += 1
+              if 'class="drawer"' in t and rx_drw.search(t):
+                  t2 = rx_drw.sub(lambda m: (m.group(0) + DRW), t, count=1)
+                  if t2 != t:
+                      t = t2; n_drw += 1
+              if t != s:
+                  if 'mj-tight' not in t and '</head>' in t:
+                      t = t.replace('</head>', FIT + '</head>', 1)
+                  open(f, 'w', encoding='utf-8').write(t)
+          print('وِثاق: شريط', n_nav, 'صفحة · درج', n_drw, 'صفحة')
+          PY5
+
           # ٣) مسارات نضيفة: مجلد/index.html لكل صفحة خارج book/
           python3 - <<'PY3'
           import os, shutil
