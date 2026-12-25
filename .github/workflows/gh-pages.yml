@@ -485,6 +485,26 @@ jobs:
               sys.exit('FAIL: صفحة وِثاق مش فيها محتوى معروف')
           PY5b
 
+      - name: وِثاق — الملفات المشتركة تشاور جوه /miraj/withaq/
+        run: |
+          set -euo pipefail
+          python3 - <<'PYWQ'
+          import glob, os, re
+          FILES = ['sami-themes.css','sami-icons.css','sami-icons.js','sami-actions.js',
+                   'sami-lang.js','sami-a11y-3.js','jq-brand-dark.css','top']
+          pat = re.compile(r'(href|src)="/(?:miraj/withaq/)?(' + '|'.join(re.escape(f) for f in FILES) + r')(?=["?#])')
+          n = 0
+          for p in glob.glob('out/withaq/**/*.html', recursive=True) + ['out/withaq/index']:
+              if not os.path.isfile(p):
+                  continue
+              t = open(p, encoding='utf-8', errors='replace').read()
+              t2 = pat.sub(lambda m: m.group(1) + '="/miraj/withaq/' + m.group(2), t)
+              if t2 != t:
+                  open(p, 'w', encoding='utf-8').write(t2)
+                  n += 1
+          print('withaq shared-asset refs fixed in', n, 'files')
+          PYWQ
+
       - name: فوتر موحّد — «تطبيقاتي» و«كل روابطي» في كل صفحة
         run: |
           python3 - <<'PY8'
