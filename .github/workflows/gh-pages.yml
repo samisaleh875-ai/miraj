@@ -418,6 +418,23 @@ jobs:
           print('فوتر: اتظبط في', n, 'صفحة')
           PY8
 
+      - name: عدّاد مِعراج — الكتابة على العامل المشترك مش /api/hit
+        run: |
+          python3 - <<'PY9'
+          import os
+          p = 'out/counter-hit.js'
+          if not os.path.exists(p):
+              print('مفيش counter-hit.js')
+              raise SystemExit(0)
+          s = open(p, encoding='utf-8').read()
+          s = s.replace("var HIT = '/api/hit';",
+                        "var HIT = 'https://sami-counters.samisaleh875.workers.dev/api/count?site=miraj';")
+          s = s.replace("fetch(HIT + '?type=' + type + '&n=' + n + '&vid=' + encodeURIComponent(vid()), { method: 'POST', keepalive: !!sync })",
+                        "fetch(HIT + '&hit=1&type=' + type + '&n=' + n + '&vid=' + encodeURIComponent(vid()) + '&_=' + Date.now(), { keepalive: !!sync })")
+          open(p, 'w', encoding='utf-8').write(s)
+          print('عدّاد:', 'اتظبط' if 'sami-counters' in s else 'لسه مش متظبط')
+          PY9
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
