@@ -511,6 +511,11 @@ jobs:
           print('عدّاد:', 'اتظبط' if 'sami-counters' in s else 'لسه مش متظبط')
           PY9
 
+      - name: app.js — بحث يكمّل أجزاء الفهرس
+        run: |
+          set -euo pipefail
+          if [ -f gh-build/app.js ]; then cp -f gh-build/app.js out/app.js; echo 'app.js: اتحط من gh-build'; fi
+
       - name: دمج كتب جديدة (وقت البناء)
         run: |
           set -euo pipefail
