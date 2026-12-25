@@ -511,6 +511,26 @@ jobs:
           print('عدّاد:', 'اتظبط' if 'sami-counters' in s else 'لسه مش متظبط')
           PY9
 
+      - name: أرقام الصفحة من counts.json (كسر الكاش)
+        run: |
+          set -euo pipefail
+          python3 - <<'PY_NUM'
+          import glob
+          n = 0
+          for f in glob.glob('out/**/*.html', recursive=True):
+              s = open(f, encoding='utf-8').read()
+              t = s.replace("fetch('/miraj/counts.json',{cache:'no-cache'})",
+                            "fetch('/miraj/counts.json?v='+Date.now(),{cache:'no-store'})")
+              t = t.replace('fetch("/miraj/counts.json",{cache:\'no-cache\'})',
+                            'fetch("/miraj/counts.json?v="+Date.now(),{cache:"no-store"})')
+              if 'miraj-fresh-numbers.js' not in t and '</body>' in t:
+                  t = t.replace('</body>', '<script src="/miraj/miraj-fresh-numbers.js?v=20261225a" defer></script></body>', 1)
+              if t != s:
+                  open(f, 'w', encoding='utf-8').write(t); n += 1
+          print('صفحات اتظبط فيها الأرقام:', n)
+          PY_NUM
+          if [ -f gh-build/miraj-fresh-numbers.js ]; then cp -f gh-build/miraj-fresh-numbers.js out/miraj-fresh-numbers.js; fi
+
       - name: app.js — بحث يكمّل أجزاء الفهرس
         run: |
           set -euo pipefail
