@@ -66,8 +66,17 @@ def main():
     if not vis:
         sys.exit('FAIL: مفيش سجلات ظاهرة')
 
-    # ١) الفهرس
-    dump(os.path.join(root, 'books-index.json'), vis)
+    # ١) الفهرس — مقسوم ١٦ جزء زي ما app.js بيكمّل (books-index-2..N)
+    N = 16
+    size = (len(vis) + N - 1) // N
+    iparts = [vis[i:i + size] for i in range(0, len(vis), size)]
+    dump(os.path.join(root, 'books-index.json'), iparts[0])
+    for i, ch in enumerate(iparts[1:], start=2):
+        dump(os.path.join(root, 'books-index-%d.json' % i), ch)
+    for old_p in glob.glob(os.path.join(root, 'books-index-*.json')):
+        n = os.path.basename(old_p)[len('books-index-'):-5]
+        if n.isdigit() and int(n) > len(iparts):
+            os.remove(old_p)
 
     # ٢) البحث
     dd = os.path.join(root, 'data')
