@@ -325,18 +325,20 @@ jobs:
           set -euo pipefail
           cat >> out/style.css <<'CSSX'
 
-          /* زر الألوان = نفس إطار الأيقونات + نقطة ألوان، من غير شعار مكرر */
+          /* ٢٥ ديسمبر ٢٠٢٦ — زر الألوان: أيقونة خط (شمس) زي باقي أزرار الهيدر.
+             سامي رفض الدوت الملوّن («ريمبو»)، فشيلناه والصورة المخفية كمان. الزرار شغّال زي ما هو. */
           header .sc-colorbtn{width:42px!important;height:42px!important;min-width:42px!important;margin:0!important;box-shadow:none!important}
           .sc-colorbtn.sc-colorbtn{width:42px!important;height:42px!important;min-width:42px!important;
             border-radius:11px!important;border:1px solid var(--gold-soft,rgba(228,192,121,.35))!important;
-            background:var(--panel,rgba(255,255,255,.04))!important;box-shadow:none!important;
+            background:var(--panel,rgba(255,255,255,.04))!important;box-shadow:none!important;color:var(--gold,#e4c079)!important;
             padding:0!important;margin:0!important;overflow:hidden!important;display:grid!important;place-items:center!important;position:relative}
-          .sc-colorbtn.sc-colorbtn::after{content:'';display:block;width:19px;height:19px;border-radius:50%;
-            background:conic-gradient(#e4572e 0 25%,#f3c13a 0 50%,#2f9e6f 0 75%,#3a7bd5 0)}
-          .sc-colorbtn img,.sc-colorbtn svg{display:none!important}
+          .sc-colorbtn.sc-colorbtn img,.sc-colorbtn.sc-colorbtn i{display:none!important}
+          .sc-colorbtn.sc-colorbtn::after{content:'';display:block;width:21px;height:21px;background:currentColor;
+            -webkit-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8'/%3E%3C/svg%3E") center/contain no-repeat;
+            mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8'/%3E%3C/svg%3E") center/contain no-repeat}
           @media(max-width:430px){
             .sc-colorbtn.sc-colorbtn{width:34px!important;height:34px!important;min-width:34px!important;border-radius:9px!important}
-            .sc-colorbtn.sc-colorbtn::after{width:16px;height:16px}
+            .sc-colorbtn.sc-colorbtn::after{width:18px;height:18px}
             header .sc-colorbtn{width:34px!important;height:34px!important;min-width:34px!important}}
           CSSX
           python3 - <<'PY6'
@@ -504,6 +506,42 @@ jobs:
                   n += 1
           print('withaq shared-asset refs fixed in', n, 'files')
           PYWQ
+
+      - name: وِثاق — أيقونة الألوان أيقونة خط + لينك /top + منع /miraj/miraj
+        run: |
+          set -euo pipefail
+          python3 - <<'PYWQ2'
+          import glob, os, re
+          SUN = ('<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/>'
+                 '<path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8'
+                 'M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>')
+          img_rx = re.compile(r'(<button[^>]*id="stdColors"[^>]*>)\s*<img[^>]*>\s*(</button>)', re.S)
+          top_rx = re.compile(r'href="/(?:miraj/withaq/)?top(?=["?#])')
+          n_img = n_top = 0
+          for p in glob.glob('out/withaq/**/*.html', recursive=True) + ['out/withaq/index']:
+              if not os.path.isfile(p):
+                  continue
+              t = open(p, encoding='utf-8', errors='replace').read()
+              t2 = img_rx.sub(lambda m: m.group(1) + SUN + m.group(2), t)
+              t3 = top_rx.sub('href="/miraj/withaq/top', t2)
+              if t2 != t: n_img += 1
+              if t3 != t2: n_top += 1
+              if t3 != t:
+                  open(p, 'w', encoding='utf-8').write(t3)
+          print('وِثاق: أيقونة الألوان في', n_img, 'صفحة · لينك top في', n_top, 'صفحة')
+          n_bad = 0
+          for p in glob.glob('out/**/*.html', recursive=True) + glob.glob('out/**/*.xml', recursive=True):
+              try:
+                  t = open(p, encoding='utf-8', errors='replace').read()
+              except Exception:
+                  continue
+              t2 = t.replace('/miraj/miraj"', '/miraj/"').replace('/miraj/miraj/', '/miraj/')
+              t2 = re.sub(r'(https://samisaleh875-ai\.github\.io)/miraj(?![\w/-])', r'\1/miraj/', t2)
+              t2 = t2.replace('/miraj//', '/miraj/')
+              if t2 != t:
+                  open(p, 'w', encoding='utf-8').write(t2); n_bad += 1
+          print('miraj/miraj اتصلح في', n_bad, 'ملف')
+          PYWQ2
 
       - name: فوتر موحّد — «تطبيقاتي» و«كل روابطي» في كل صفحة
         run: |
