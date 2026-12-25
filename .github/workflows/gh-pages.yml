@@ -610,6 +610,22 @@ jobs:
             echo "مفيش ملف كتب جديد — تخطي"
           fi
 
+      - name: بوابة النشر — أي رفض = مفيش نشر
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8099 --directory out --bind 127.0.0.1 &
+          SRV=$!
+          trap 'kill $SRV 2>/dev/null || true' EXIT
+          for i in $(seq 1 20); do curl -sf -o /dev/null http://127.0.0.1:8099/ && break; sleep 0.5; done
+          node tools/site-gate.mjs --url http://127.0.0.1:8099/ --widths 360,390,1366 --publish \
+            --build-ok "${{ job.status == 'success' }}" \
+            --tests-ok "${{ job.status == 'success' }}" --out gate.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gate-report
+          path: gate.json
+          if-no-files-found: ignore
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
