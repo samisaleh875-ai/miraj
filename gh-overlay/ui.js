@@ -1,3 +1,6 @@
+window.MIRAJ_SRC2 = window.MIRAJ_SRC2 || {
+  bhl: function (i) { return 'https://archive.org/details/' + i.replace(/^bhl_/, ''); }
+};
 /* عدّاد الزوار: طلب واحد لكل جلسة، والعدّاد نفسه يستبعد البوتات */
 (function(){
   try{
@@ -736,12 +739,15 @@
         var bnote = document.getElementById('bnote');
         if (bnote) { if (r[8]) { bnote.hidden = false; bnote.textContent = r[8]; } else { bnote.hidden = true; bnote.textContent = ''; } }
         var src = document.getElementById('bsrc');
-        var builder = (window.MIRAJ_SRCURL || {})[r[5]];
+        var builder = (window.MIRAJ_SRCURL || {})[r[5]] || (window.MIRAJ_SRC2 || {})[r[5]];
         var shardSrc = 0, ci;
         for (ci = 0; ci < id.length; ci++) shardSrc = (shardSrc * 31 + id.charCodeAt(ci)) % 64;
         var setSrc = function (u) {
-          if (u) { src.href = u; src.hidden = false; }
-          else {
+          if (u) {
+            src.href = u;
+            src.hidden = false;
+            src.textContent = (r[5] === 'lv') ? 'استمع — كتاب صوتي' : 'المصدر';
+          } else {
             src.removeAttribute('href');
             src.hidden = true;
             if (bnote) { bnote.hidden = false; bnote.textContent = 'للقراءة في الموقع فقط — مفيش نسخة على مصدر خارجي'; }

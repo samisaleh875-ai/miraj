@@ -1,5 +1,5 @@
 // مِعراج — service worker (إصدار 226d7a0406)
-const V = 'miraj-v-226d7a0406';
+const V = 'miraj-v-3578d19f7e';
 const SHELL = ['/', '/index.html', '/404.html', '/miraj/img/favicon.svg'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(V).then((c) => Promise.all(SHELL.map((u) => c.add(new Request(u, {cache: 'reload'})).catch(() => null)))).then(() => self.skipWaiting()));
