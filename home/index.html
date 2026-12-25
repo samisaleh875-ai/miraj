@@ -7,7 +7,7 @@
 <meta name="description" content="مكتبة عربية شاملة لاكتشاف وقراءة آلاف الكتب الحرة والقانونية، كل كتاب بمصدره وترخيصه.">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0f1f38">
-<link rel="canonical" href="https://samisaleh875-ai.github.io/miraj">
+<link rel="canonical" href="https://samisaleh875-ai.github.io/miraj/">
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
@@ -236,16 +236,53 @@
 </a></div>
   <p class="note">الأقسام متداخلة: قد يظهر الكتاب في أكثر من قسم، لذلك مجموعها أكبر من عدد كتب المكتبة.</p>
 </section>
-<section class="band wrap" id="withaq-sec">
-  <div class="band-in">
-    <div class="shot"><img src="https://i.ytimg.com/vi/c3CTixdxMQc/hqdefault.jpg" width="560" height="315" loading="lazy" decoding="async" alt="صورة توضيحية من فيلم وثائقي"></div>
-    <div>
-      <h3>الوثائق</h3>
-      <p>القسم التاني في مِعراج: مكتبة من الأفلام الوثائقية العربية والعالمية من القنوات الرسمية — مجانية وقانونية، ومن غير إعلانات من عندنا. خلّصت الكتب؟ ادخل على الوثائق على طول.</p>
-      <a class="btn" href="/withaq">ادخل قسم الوثائق ←</a>
-    </div>
+<section class="sections wrap" id="withaq-sec" aria-labelledby="wq-h">
+  <style>
+  #withaq-sec .wqtag{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 13px;margin:0 0 14px;background:rgba(228,192,121,.07)}
+  #withaq-sec .wqtag svg{width:16px;height:16px;color:var(--gold)}
+  #withaq-sec .wqtag b{color:var(--gold-2);font-weight:800}
+  #withaq-sec .wqform{display:flex;gap:8px;margin:0 0 12px}
+  #withaq-sec .wqform input{flex:1 1 auto;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--ink);font-family:inherit;font-size:16px;padding:12px 14px;box-sizing:border-box}
+  #withaq-sec .wqform input::placeholder{color:var(--muted);opacity:.85}
+  #withaq-sec .wqform button{flex:0 0 auto;border:0;border-radius:12px;padding:0 22px;font-family:inherit;font-weight:800;font-size:16px;cursor:pointer;color:#231806;background:linear-gradient(160deg,#f6e8c4,#d7ae62)}
+  #withaq-sec .wqcats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+  #withaq-sec .wqchip{display:inline-flex;align-items:center;gap:7px;background:transparent;border:1px solid var(--line);border-radius:999px;color:var(--ink);font-family:inherit;font-size:14.5px;font-weight:600;padding:7px 13px;cursor:pointer;line-height:1.3}
+  #withaq-sec .wqchip span{color:var(--muted);font-size:13px;font-weight:500}
+  #withaq-sec .wqchip[aria-pressed="true"]{background:linear-gradient(160deg,#f6e8c4,#d7ae62);border-color:transparent;color:#231806}
+  #withaq-sec .wqchip[aria-pressed="true"] span{color:#4a3a14}
+  #withaq-sec .wqgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  #withaq-sec .wqcard{display:block;min-width:0;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,var(--card-1),var(--card-2));border:1px solid var(--line);text-decoration:none;transition:transform .18s,border-color .18s,box-shadow .18s}
+  #withaq-sec .wqcard:hover{transform:translateY(-4px);border-color:rgba(228,192,121,.72);box-shadow:0 26px 50px -30px #000,0 0 34px -16px rgba(228,192,121,.7)}
+  #withaq-sec .wqt{display:block;position:relative;background:#0b1d27;overflow:hidden}
+  #withaq-sec .wqt img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+  #withaq-sec .wqd{position:absolute;inset-inline-start:8px;bottom:8px;background:rgba(6,14,26,.86);color:#f9fbff;font-size:12.5px;font-weight:700;padding:3px 8px;border-radius:8px;white-space:nowrap}
+  #withaq-sec .wqb{display:block;padding:10px 11px 12px}
+  #withaq-sec .wqc{display:block;font-size:12.5px;font-weight:700;color:var(--gold);margin-bottom:5px}
+  #withaq-sec .wqtt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;font-weight:700;color:var(--ink);line-height:1.5}
+  #withaq-sec .wqs{display:block;margin-top:6px;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #withaq-sec .wqstate{margin:0 0 12px;font-size:14.5px;color:var(--muted);line-height:1.7}
+  #withaq-sec .wqstate b{color:var(--gold-2)}
+  #withaq-sec .wqstate a{color:var(--gold)}
+  #withaq-sec .wqmore{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+  @media(max-width:1100px){#withaq-sec .wqgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media(max-width:860px){#withaq-sec .wqgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:520px){#withaq-sec .wqform{flex-wrap:wrap}#withaq-sec .wqform input{flex:1 1 100%}#withaq-sec .wqform button{flex:1 1 100%;padding:12px 0}#withaq-sec .wqchip{font-size:13px;padding:6px 10px}#withaq-sec .wqchip span{display:none}#withaq-sec .wqgrid{gap:10px}#withaq-sec .wqtt{font-size:14px}#withaq-sec .wqc{font-size:11.5px}}
+  </style>
+  <div class="head">
+    <h2 id="wq-h">وِثاق — منصة الوثائقيات<span>القسم التاني في مِعراج: أفلام وثائقية من القنوات الرسمية، مجانية وقانونية</span></h2>
+    <a class="more" href="/miraj/withaq">وِثاق كاملة</a>
   </div>
+  <p class="wqtag"><svg class="i" aria-hidden="true"><use href="#i-news"/></svg> <span id="wqTag">وثائقيات مجانية وقانونية من القنوات الرسمية · من غير إعلانات من عندنا</span></p>
+  <form class="wqform" id="wqForm" role="search" action="/miraj/withaq/search.html" method="get">
+    <input id="wqQ" name="q" type="search" placeholder="ابحث في الوثائقيات: عنوان، قناة، موضوع…" aria-label="ابحث في الوثائقيات" autocomplete="off">
+    <button type="submit">ابحث</button>
+  </form>
+  <div class="wqcats" id="wqCats" role="group" aria-label="تصنيفات الوثائقيات"></div>
+  <p class="wqstate" id="wqState" aria-live="polite">بيتحمّل…</p>
+  <div class="wqgrid" id="wqGrid"></div>
+  <p class="wqmore"><a class="btn" href="/miraj/withaq/documentaries">كل الوثائقيات ←</a><a class="btn" href="/miraj/withaq/categories">كل التصنيفات ←</a></p>
 </section>
+<script src="/miraj/withaq-embed.js" defer></script>
 <section class="band wrap">
   <div class="band-in">
     <div class="shot"><img src="/img/books-560.webp" width="560" height="373" loading="lazy" decoding="async" alt="صورة توضيحية: كتب قديمة مجلّدة بالجلد ومزخرفة بالذهب على طاولة خشبية داكنة"></div>
