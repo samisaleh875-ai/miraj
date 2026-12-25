@@ -13,6 +13,7 @@ on:
       - 'home/**'
       - 'site/**'
       - 'gh-overlay/**'
+      - 'gh-build/**'
       - 'extra-gh.tar.gz'
   workflow_dispatch:
 
