@@ -32,15 +32,16 @@
       if (num && typeof c.visible === 'number') num.textContent = ar(c.visible);
       var cells = document.querySelectorAll('.bc-grid b');
       /* «أقسام» = عدد كروت الأقسام المعروضة على الصفحة نفسها، مش مفتاح في الملف */
-      var shownCats = document.querySelectorAll('.catcard').length;
-      var vals = [c.arabic_visible, c.other_language_visible, c.works, shownCats || null];
+      var catsN = (typeof c.categories === 'number') ? c.categories
+        : (c.category_counts ? Object.keys(c.category_counts).length : null);
+      var vals = [c.arabic_visible, c.other_language_visible, c.works, catsN];
       for (var i = 0; i < cells.length && i < vals.length; i++) {
         if (typeof vals[i] === 'number') cells[i].textContent = ar(vals[i]);
       }
       var w = document.querySelectorAll('[data-count="works"]');
       for (var a = 0; a < w.length; a++) if (typeof c.works === 'number') w[a].textContent = ar(c.works);
       var g = document.querySelectorAll('[data-count="categories"]');
-      for (var b2 = 0; b2 < g.length; b2++) if (shownCats) g[b2].textContent = ar(shownCats);
+      for (var b2 = 0; b2 < g.length; b2++) if (catsN) g[b2].textContent = ar(catsN);
     })
     .catch(function () {});
 
