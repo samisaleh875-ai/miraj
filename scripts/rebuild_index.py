@@ -57,7 +57,11 @@ def main():
             rows.update(d)
 
     hidden = set(load(os.path.join(root, 'hidden.json'), []))
-    vis = [r for k, r in rows.items() if k not in hidden]
+    # المخفي بيخرج من العدّاد الكبير، والمكرر/الميت/الفاضي بيخرج من العرض بس (الرقم الكبير بيفضل)
+    dh = set(load(os.path.join(root, 'display-hide.json'), []))
+    shown = [r for k, r in rows.items() if k not in hidden and k not in dh]
+    shown.sort(key=lambda r: r[0])
+    vis = shown
     vis.sort(key=lambda r: r[0])
     if not vis:
         sys.exit('FAIL: مفيش سجلات ظاهرة')
@@ -112,18 +116,26 @@ def main():
         'visible': len(vis),
         'arabic_visible': sum(1 for r in vis if len(r) > 4 and r[4] == 'ar'),
         'other_language_visible': sum(1 for r in vis if not (len(r) > 4 and r[4] == 'ar')),
-        'works': len({((r[1] or '').strip(), (r[2] or '').strip()) for r in vis}),
+        'works_visible': len(shown),
+        'display_hidden': len(dh),
         'categories': len(bycat),
         'category_counts': dict(sorted(((k, len(v)) for k, v in bycat.items()), key=lambda kv: -kv[1])),
         'languages': dict(sorted(langs.items(), key=lambda kv: -kv[1])),
         'shards': len(files),
     }
-    assert sum(counts['category_counts'].values()) == counts['visible']
+    assert sum(counts['category_counts'].values()) == counts['works_visible'], 'مجموع الأقسام = الأعمال المعروضة'
     dump(os.path.join(root, 'counts.json'), counts)
 
-    print('سجلات %d · مخفي %d · ظاهر %d · عربي %d · أقسام %d · أجزاء البحث %d'
+    # الرقم الكبير بيفضل من غير المكرر (المخفي بس)، والعرض بيستخدم المجموعة المنقّاة
+    big = [r for k, r in rows.items() if k not in hidden]
+    counts['visible'] = len(big)
+    counts['arabic_visible'] = sum(1 for r in big if len(r) > 4 and r[4] == 'ar')
+    counts['other_language_visible'] = len(big) - counts['arabic_visible']
+    counts['works'] = counts['works_visible']
+    dump(os.path.join(root, 'counts.json'), counts)
+    print('سجلات %d · مخفي %d · الرقم الكبير %d · عربي %d · معروض للعرض %d · أجزاء البحث %d'
           % (counts['records'], counts['hidden'], counts['visible'],
-             counts['arabic_visible'], counts['categories'], len(parts)))
+             counts['arabic_visible'], counts['works_visible'], len(parts)))
 
 
 if __name__ == '__main__':
