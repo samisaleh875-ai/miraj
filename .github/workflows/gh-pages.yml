@@ -390,22 +390,32 @@ jobs:
       - name: فوتر موحّد — «تطبيقاتي» و«كل روابطي» في كل صفحة
         run: |
           python3 - <<'PY8'
-          import glob
-          APPS = '<a href="https://samisaleh875-ai.github.io/sami-apps" target="_blank" rel="noopener">تطبيقاتي</a>'
-          LINKS = '<a href="https://samisaleh875-ai.github.io/rawabti/" target="_blank" rel="noopener">كل روابطي</a>'
+          import glob, re
+          APPS_URL = 'https://samisaleh875-ai.github.io/sami-apps/'
+          LINKS_URL = 'https://samisaleh875-ai.github.io/rawabti/'
+          APPS = '<a href="' + APPS_URL + '" target="_blank" rel="noopener">تطبيقاتي</a>'
+          LINKS = '<a href="' + LINKS_URL + '" target="_blank" rel="noopener">كل روابطي</a>'
           BLOCK = '<div class="sami-foot-apps" style="text-align:center;padding:10px 12px">' + APPS + ' · ' + LINKS + '</div>'
+          apps_re = re.compile(r'<a\b[^>]*>\s*تطبيقاتي\s*</a>')
+          links_re = re.compile(r'<a\b[^>]*>\s*كل روابطي\s*</a>')
+          href_re = re.compile(r'href="[^"]*"')
+          def norm(m, url):
+              return href_re.sub('href="' + url + '"', m.group(0), count=1)
           n = 0
           for f in glob.glob('out/**/*.html', recursive=True):
               try:
                   t = open(f, encoding='utf-8', errors='ignore').read()
               except Exception:
                   continue
-              if 'تطبيقاتي' in t and 'كل روابطي' in t:
-                  continue
-              t = t.replace('</body>', BLOCK + '</body>', 1) if '</body>' in t else t + BLOCK
-              open(f, 'w', encoding='utf-8').write(t)
-              n += 1
-          print('فوتر: اتضاف في', n, 'صفحة')
+              o = t
+              t = apps_re.sub(lambda m: norm(m, APPS_URL), t)
+              t = links_re.sub(lambda m: norm(m, LINKS_URL), t)
+              if 'تطبيقاتي' not in t or 'كل روابطي' not in t:
+                  t = t.replace('</body>', BLOCK + '</body>', 1) if '</body>' in t else t + BLOCK
+              if t != o:
+                  open(f, 'w', encoding='utf-8').write(t)
+                  n += 1
+          print('فوتر: اتظبط في', n, 'صفحة')
           PY8
 
       - uses: actions/upload-pages-artifact@v3
