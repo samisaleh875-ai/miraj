@@ -167,6 +167,10 @@ const NUM_CHECK = '(' + numbersCheck.toString() + ')()';
 const PAGE_CHECKS = `(() => {
   const vw = window.innerWidth, vh = window.innerHeight;
   const fixed = [];
+  // طبقات/مودالات مقصودة: تراكبها مع الصفحة مش عطل. القايمة بأسماء صريحة،
+  // وأي تراكب بيتسجل في overlays (تحذير) مش في الفشل.
+  const OVERLAY_SEL = '#nmov, .nmov, [data-overlay], [role="dialog"], dialog[open], .modal, .sami-modal, #samiModal';
+  const overlays = [];
   for (const el of document.querySelectorAll('body *')) {
     const cs = getComputedStyle(el);
     if (cs.position !== 'fixed' && cs.position !== 'sticky') continue;
@@ -174,14 +178,19 @@ const PAGE_CHECKS = `(() => {
     const r = el.getBoundingClientRect();
     if (r.width < 4 || r.height < 4) continue;
     if (r.bottom < 0 || r.top > vh) continue;
-    fixed.push({ tag: el.tagName.toLowerCase(), id: el.id || '', cls: (el.className || '').toString().slice(0, 40), x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height), z: cs.zIndex });
+    fixed.push({ tag: el.tagName.toLowerCase(), id: el.id || '', cls: (el.className || '').toString().slice(0, 40), x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height), z: cs.zIndex,
+      overlay: !!(el.matches(OVERLAY_SEL) || el.closest(OVERLAY_SEL)) });
   }
   const overlaps = [];
   for (let i = 0; i < fixed.length; i++) for (let j = i + 1; j < fixed.length; j++) {
     const a = fixed[i], b = fixed[j];
     const ix = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
     const iy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
-    if (ix > 2 && iy > 2 && ix * iy > 200) overlaps.push({ a: a.tag + (a.id ? '#' + a.id : '') + (a.cls ? '.' + a.cls.split(' ')[0] : ''), b: b.tag + (b.id ? '#' + b.id : '') + (b.cls ? '.' + b.cls.split(' ')[0] : ''), px: ix + 'x' + iy });
+    if (ix > 2 && iy > 2 && ix * iy > 200) {
+      const pair = { a: a.tag + (a.id ? '#' + a.id : '') + (a.cls ? '.' + a.cls.split(' ')[0] : ''), b: b.tag + (b.id ? '#' + b.id : '') + (b.cls ? '.' + b.cls.split(' ')[0] : ''), px: ix + 'x' + iy };
+      if (a.overlay || b.overlay) overlays.push(pair);
+      else overlaps.push(pair);
+    }
   }
   const offscreen = [];
   for (const el of document.querySelectorAll('main *, body > *')) {
@@ -200,6 +209,7 @@ const PAGE_CHECKS = `(() => {
     innerWidth: vw,
     fixedCount: fixed.length,
     overlaps,
+    overlays,
     offscreen,
     swController: !!(navigator.serviceWorker && navigator.serviceWorker.controller)
   });
@@ -238,6 +248,7 @@ for (const site of targets) {
       if (d.loads > 1) rec.fails.push(`الصفحة عملت reload لنفسها ${d.loads} مرات`);
       if (d.redirectCount > 3) rec.fails.push(`تحويلات كتير: ${d.redirectCount}`);
       if (d.overlaps.length) rec.fails.push('عناصر ثابتة متراكبة: ' + JSON.stringify(d.overlaps.slice(0, 3)));
+      if (d.overlays && d.overlays.length) rec.warns.push('تراكب طبقة مقصودة (مش عطل): ' + JSON.stringify(d.overlays.slice(0, 3)));
       if (d.scrollWidth > d.innerWidth + 2) rec.fails.push(`سحب أفقي: ${d.scrollWidth} > ${d.innerWidth}`);
       if (d.offscreen.length) rec.warns.push('عناصر طالعة برّه: ' + d.offscreen.slice(0, 3).join(' | '));
       const sw = await S('Runtime.evaluate', { expression: SW_CHECK, awaitPromise: true, returnByValue: true });
