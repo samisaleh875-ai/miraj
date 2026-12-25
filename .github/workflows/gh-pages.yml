@@ -649,6 +649,11 @@ jobs:
             echo "مفيش ملف كتب جديد — تخطي"
           fi
 
+      - name: إعادة بناء البحث من الشاردات (تغطية ١٠٠٪)
+        run: |
+          set -euo pipefail
+          python3 scripts/rebuild_index.py out --parts 16
+
       - name: بوابة النشر — أي رفض = مفيش نشر
         run: |
           set -euo pipefail

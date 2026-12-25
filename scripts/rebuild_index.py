@@ -1,0 +1,130 @@
+#!/usr/bin/env python3
+"""إعادة بناء فهرس مِعراج وبحثه وتصنيفاته من الشاردات نفسها (out/data/meta/*.json).
+
+بيتولّد منه:
+  • out/books-index.json                     (كل سجل ظاهر — ٧ حقول زي الشارد)
+  • out/data/search.json + search-N.json      (٣ حقول: id، عنوان، مؤلف)
+  • out/data/search-parts.json                (عدد الأجزاء)
+  • out/data/cat/<قسم>.json + <قسم>-N.json    (نفس صفوف البحث لكل قسم)
+  • out/data/cat/parts.json                   ({قسم: عدد الأجزاء})
+  • out/counts.json                           (من نفس المجموعة الظاهرة)
+
+الاستخدام: python3 scripts/rebuild_index.py out [--chunk 20000]
+"""
+import argparse
+import glob
+import json
+import os
+import sys
+
+
+def load(p, default=None):
+    try:
+        with open(p, encoding='utf-8') as f:
+            return json.load(f)
+    except Exception:
+        return default
+
+
+def dump(p, obj):
+    tmp = p + '.tmp'
+    with open(tmp, 'w', encoding='utf-8') as f:
+        json.dump(obj, f, ensure_ascii=False, separators=(',', ':'))
+    os.replace(tmp, p)
+
+
+def chunks(seq, n):
+    for i in range(0, len(seq), n):
+        yield seq[i:i + n]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('root')
+    ap.add_argument('--chunk', type=int, default=20000)
+    ap.add_argument('--parts', type=int, default=0, help='عدد أجزاء البحث — 16 يماشي app.js الحالي')
+    a = ap.parse_args()
+    root = a.root
+
+    files = sorted(glob.glob(os.path.join(root, 'data', 'meta', '*.json')),
+                   key=lambda p: int(os.path.basename(p)[:-5]) if os.path.basename(p)[:-5].isdigit() else 0)
+    if not files:
+        sys.exit('FAIL: مفيش /data/meta')
+    rows = {}
+    for f in files:
+        d = load(f, {})
+        if isinstance(d, dict):
+            rows.update(d)
+
+    hidden = set(load(os.path.join(root, 'hidden.json'), []))
+    vis = [r for k, r in rows.items() if k not in hidden]
+    vis.sort(key=lambda r: r[0])
+    if not vis:
+        sys.exit('FAIL: مفيش سجلات ظاهرة')
+
+    # ١) الفهرس
+    dump(os.path.join(root, 'books-index.json'), vis)
+
+    # ٢) البحث
+    dd = os.path.join(root, 'data')
+    os.makedirs(dd, exist_ok=True)
+    search_rows = [[r[0], r[1], r[2]] for r in vis]
+    if a.parts and a.parts > 1:
+        n = a.parts
+        size = (len(search_rows) + n - 1) // n
+        parts = [search_rows[i:i + size] for i in range(0, len(search_rows), size)]
+    else:
+        parts = list(chunks(search_rows, a.chunk))
+    for i, ch in enumerate(parts, start=1):
+        name = 'search.json' if i == 1 else 'search-%d.json' % i
+        dump(os.path.join(dd, name), ch)
+    for old in glob.glob(os.path.join(dd, 'search-*.json')):
+        n = os.path.basename(old)[len('search-'):-5]
+        if n.isdigit() and int(n) > len(parts):
+            os.remove(old)
+    dump(os.path.join(dd, 'search-parts.json'), len(parts))
+
+    # ٣) التصنيفات
+    cd = os.path.join(dd, 'cat')
+    os.makedirs(cd, exist_ok=True)
+    bycat = {}
+    for r in vis:
+        cat = r[3] if len(r) > 3 else ''
+        if cat:
+            bycat.setdefault(cat, []).append([r[0], r[1], r[2]])
+    catparts = {}
+    for cat, rs in bycat.items():
+        cps = list(chunks(rs, a.chunk))
+        catparts[cat] = len(cps)
+        for i, ch in enumerate(cps, start=1):
+            name = '%s.json' % cat if i == 1 else '%s-%d.json' % (cat, i)
+            dump(os.path.join(cd, name), ch)
+    dump(os.path.join(cd, 'parts.json'), catparts)
+
+    # ٤) العدّاد
+    langs = {}
+    for r in vis:
+        lg = r[4] if len(r) > 4 else ''
+        langs[lg] = langs.get(lg, 0) + 1
+    counts = {
+        'records': len(rows),
+        'hidden': len(hidden),
+        'visible': len(vis),
+        'arabic_visible': sum(1 for r in vis if len(r) > 4 and r[4] == 'ar'),
+        'other_language_visible': sum(1 for r in vis if not (len(r) > 4 and r[4] == 'ar')),
+        'works': len({((r[1] or '').strip(), (r[2] or '').strip()) for r in vis}),
+        'categories': len(bycat),
+        'category_counts': dict(sorted(((k, len(v)) for k, v in bycat.items()), key=lambda kv: -kv[1])),
+        'languages': dict(sorted(langs.items(), key=lambda kv: -kv[1])),
+        'shards': len(files),
+    }
+    assert sum(counts['category_counts'].values()) == counts['visible']
+    dump(os.path.join(root, 'counts.json'), counts)
+
+    print('سجلات %d · مخفي %d · ظاهر %d · عربي %d · أقسام %d · أجزاء البحث %d'
+          % (counts['records'], counts['hidden'], counts['visible'],
+             counts['arabic_visible'], counts['categories'], len(parts)))
+
+
+if __name__ == '__main__':
+    main()
