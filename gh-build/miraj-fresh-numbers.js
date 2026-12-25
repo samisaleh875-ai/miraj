@@ -6,17 +6,7 @@
   var m = src.match(/^(https?:\/\/[^\/]+)(\/[^?]*\/)/);
   var base = m ? m[2] : '/';
 
-  /* ١) service worker: نسخة جديدة باسم مختلف عشان تحل محل أي نسخة قديمة مثبّتة على جهاز الزائر */
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function () {
-      var opts = { scope: base, updateViaCache: 'none' };
-      navigator.serviceWorker.register(base + 'sw-v2.js', opts).then(function (r) {
-        try { r.update(); } catch (e) {}
-      }).catch(function () {
-        navigator.serviceWorker.register(base + 'sw.js', opts).catch(function () {});
-      });
-    });
-  }
+  /* ١) مفيش service worker — اتشال بقرار ٢٥ ديسمبر: التحديث يظهر على طول */
 
   /* ٢) فحص نسخة: لو الـbuild اتغير، reload مرة واحدة */
   function checkVersion() {
