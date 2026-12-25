@@ -578,6 +578,24 @@ jobs:
           # نسخة SW باسم جديد: بتحل محل أي service worker قديم مثبّت على جهاز الزائر
           if [ -f out/sw.js ]; then cp -f out/sw.js out/sw-v2.js; echo 'sw-v2.js: اتحط'; fi
 
+      - name: تعطيل تسجيل service worker (عطل حلقة reload)
+        run: |
+          set -euo pipefail
+          python3 - <<'PY_SW'
+          import glob
+          STUB = ("/* تعطيل تسجيل service worker */\n"
+                  "try{if(navigator.serviceWorker){navigator.serviceWorker.register=function(){return Promise.reject(new Error('sw disabled'))};}}catch(e){}\n")
+          n = 0
+          for p in glob.glob('out/**/*.js', recursive=True):
+              s = open(p, encoding='utf-8', errors='replace').read()
+              if 'sw disabled' in s:
+                  continue
+              if 'serviceWorker.register' in s:
+                  open(p, 'w', encoding='utf-8').write(STUB + s)
+                  n += 1
+          print('ملفات اتغطّت بـstub:', n)
+          PY_SW
+
       - name: app.js — بحث يكمّل أجزاء الفهرس
         run: |
           set -euo pipefail
