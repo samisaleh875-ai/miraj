@@ -17,6 +17,16 @@ BASE = 'https://samisaleh875-ai.github.io/miraj/'
 SKIP_DIRS = {'book'}
 
 
+def ascii_url(u):
+    """جيت هاب بيرجّع 400/404 للروابط اللي فيها حروف غير ASCII (أسماء مؤلفين بالحركات)،
+    فمش بنحطها في الخريطة أصلًا."""
+    try:
+        u.encode('ascii')
+        return True
+    except UnicodeEncodeError:
+        return False
+
+
 def page_urls(out):
     """كل صفحة HTML حقيقية في شجرة البناء، بالشكل اللي بيرد 200."""
     urls = set()
@@ -94,12 +104,12 @@ def rebuild_pages_sitemap(out):
         f = url_to_file(out, u)
         if not f or f in by_file:
             continue
-        if is_noindex(f):
+        if is_noindex(f) or not ascii_url(u):
             continue
         by_file[f] = u
         added.append(u)
 
-    final = sorted(by_file.values())
+    final = sorted(u for u in by_file.values() if ascii_url(u))
     body = '\n'.join('  <url><loc>%s</loc></url>' % u for u in final)
     xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -110,6 +120,9 @@ def rebuild_pages_sitemap(out):
           % (len(old), len(final), len(added), len(dropped)))
     for u in added:
         print('  +', u)
+    skipped_nonascii = len([u for u in kept if not ascii_url(u)])
+    if skipped_nonascii:
+        print('  اتشال %d رابط فيه حروف غير ASCII (جيت هاب بيرفضها)' % skipped_nonascii)
     for u in dropped[:20]:
         print('  -', u)
     return old, final, added, dropped
