@@ -1,0 +1,278 @@
+/* © سامي صالح — منظومة ألوان مِعراج (v1، ٢٦ ديسمبر ٢٠٢٦)
+   الرموز (tokens) هي المرجع: كل عنصر في الصفحة بياخد لونه من --s-*.
+   وضعين بس: html[data-mode="dark"] و html[data-mode="light"] — مفيش !important هنا خالص. */
+
+/* ===== ١) الرموز ===== */
+:root{
+  color-scheme:dark;
+  --s-bg:#0f1f38;
+  --s-surface:#182b4d;
+  --s-surface-2:#1e3459;
+  --s-border:rgba(228,192,121,.22);
+  --s-border-strong:rgba(228,192,121,.55);
+  --s-text:#f9fbff;
+  --s-text-muted:#c9d6e8;
+  --s-brand:#e4c079;
+  --s-brand-2:#f4e6c2;
+  --s-brand-3:#d8b877;
+  --s-brand-soft:rgba(228,192,121,.22);
+  --s-accent:#9ec6ee;
+  --s-on-brand:#12213a;
+  --s-hdr:rgba(15,31,56,.86);
+  --s-glow:rgba(40,72,120,.55);
+  --s-shadow:0 18px 40px -28px rgba(0,0,0,.75);
+  --s-shadow-soft:0 10px 26px -20px rgba(0,0,0,.6);
+  --s-ink-on-gold:#231806;
+}
+html[data-mode="light"]{
+  color-scheme:light;
+  --s-bg:#f4f1ea;
+  --s-surface:#ffffff;
+  --s-surface-2:#faf7f1;
+  --s-border:rgba(29,36,48,.14);
+  --s-border-strong:rgba(138,101,32,.45);
+  --s-text:#16202e;
+  --s-text-muted:#525d6b;
+  --s-brand:#8a6520;
+  --s-brand-2:#6b4d16;
+  --s-brand-3:#8a6520;
+  --s-brand-soft:rgba(138,101,32,.16);
+  --s-accent:#1f5f8b;
+  --s-on-brand:#fffdf8;
+  --s-hdr:rgba(255,255,255,.92);
+  --s-glow:rgba(255,255,255,.9);
+  --s-shadow:0 18px 40px -30px rgba(29,36,48,.35);
+  --s-shadow-soft:0 10px 26px -22px rgba(29,36,48,.3);
+}
+
+/* ===== ٢) ربط متغيّرات الموقع القديمة بالرموز =====
+   (نفس الأسماء القديمة، فكل القواعد الموجودة بتتلوّن لوحدها) */
+:root,html[data-theme],html[data-color],html[data-jqt]{
+  --bg:var(--s-bg);
+  --bg-2:var(--s-surface-2);
+  --panel:var(--s-surface);
+  --panel-2:var(--s-surface-2);
+  --hdr:var(--s-hdr);
+  --ink:var(--s-text);
+  --muted:var(--s-text-muted);
+  --line:var(--s-border);
+  --gold:var(--s-brand);
+  --gold-2:var(--s-brand-2);
+  --gold-3:var(--s-brand-3);
+  --gold-soft:var(--s-brand-soft);
+  --card-1:var(--s-surface);
+  --card-2:var(--s-surface-2);
+  --glow:var(--s-glow);
+  --glow-0:transparent;
+}
+html[data-mode="light"] body{
+  background:radial-gradient(1000px 500px at 50% -8%,rgba(255,255,255,.9) 0%,rgba(255,255,255,0) 60%),var(--s-bg);
+}
+
+/* ===== ٣) الوضع الفاتح: الأسطح اللي كانت مكتوبة ألوانها بالهيكس ===== */
+html[data-mode="light"] .pv{
+  background:linear-gradient(90deg,rgba(138,101,32,.10),rgba(138,101,32,.03));
+  color:#5c4313;
+}
+html[data-mode="light"] header{background:rgba(255,255,255,.92)}
+html[data-mode="light"] .hero{
+  background-color:var(--s-bg);
+  background-image:
+    radial-gradient(70% 60% at 50% 0%,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 62%),
+    linear-gradient(180deg,#faf7f0 0%,#f2ece0 62%,#ece5d6 100%);
+}
+html[data-mode="light"] .hero h1{
+  background:linear-gradient(180deg,#8a6520 0%,#6b4d16 52%,#4b3710 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  filter:none;
+}
+html[data-mode="light"] .tagline{color:#3b3018}
+html[data-mode="light"] .lead{color:#3d4753;text-shadow:none}
+html[data-mode="light"] .eyebrow{color:#7d5c1c}
+html[data-mode="light"] .eyebrow::before{background:linear-gradient(90deg,transparent,#8a6520)}
+html[data-mode="light"] .eyebrow::after{background:linear-gradient(90deg,#8a6520,transparent)}
+html[data-mode="light"] .hsearch{
+  background:#ffffff;
+  border-color:rgba(138,101,32,.35);
+  box-shadow:0 18px 40px -32px rgba(29,36,48,.45);
+}
+html[data-mode="light"] .hsearch input{color:var(--s-text)}
+html[data-mode="light"] .hsearch input::placeholder{color:#6b7684}
+html[data-mode="light"] .shortcuts{color:#4a5462}
+html[data-mode="light"] .shortcuts a{border-bottom-color:rgba(138,101,32,.45)}
+html[data-mode="light"] .stats li{
+  background:var(--s-surface);
+  border-color:rgba(138,101,32,.22);
+  box-shadow:0 18px 40px -34px rgba(29,36,48,.4);
+}
+html[data-mode="light"] .card:hover{box-shadow:0 18px 40px -30px rgba(29,36,48,.4)}
+html[data-mode="light"] .sheetbox{box-shadow:0 30px 70px -40px rgba(29,36,48,.5)}
+html[data-mode="light"] .shot{box-shadow:0 26px 60px -40px rgba(29,36,48,.45)}
+html[data-mode="light"] footer .sadaqa{color:#7a5a18}
+html[data-mode="light"] .drawer .scrim,
+html[data-mode="light"] .sheet .scrim{background:rgba(20,26,36,.45)}
+
+/* ===== ٤) لوحة المظهر (فاتح / غامق / تلقائي) ===== */
+.sc-panel{
+  position:fixed;z-index:2147483600;top:72px;right:14px;left:auto;
+  width:min(320px,calc(100vw - 24px));max-height:76vh;overflow:auto;
+  background:var(--s-surface);color:var(--s-text);
+  border:1px solid var(--s-border);border-radius:16px;
+  box-shadow:0 24px 60px -26px rgba(0,0,0,.55);
+  padding:14px;direction:rtl;text-align:right;
+  font-family:var(--ff-t,"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif);
+}
+.sc-panel[hidden]{display:none}
+.sc-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px;padding:0 0 10px;border-bottom:1px solid var(--s-border)}
+.sc-head b{font-size:16px;font-weight:700;color:var(--s-text)}
+.sc-x{
+  width:30px;height:30px;border-radius:9px;border:1px solid var(--s-border);background:var(--s-surface-2);
+  color:var(--s-text);font-size:15px;line-height:1;cursor:pointer;display:grid;place-items:center;
+}
+.sc-x:hover{border-color:var(--s-border-strong);color:var(--s-brand-2)}
+.sc-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0}
+.sc-mode{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:11px 4px 9px;border-radius:11px;border:1px solid var(--s-border);
+  background:var(--s-surface-2);color:var(--s-text);font-size:13px;font-weight:600;cursor:pointer;
+  font-family:inherit;
+}
+.sc-mode svg{width:20px;height:20px;margin-bottom:6px;display:block;color:var(--s-text-muted)}
+.sc-mode:hover{border-color:var(--s-border-strong)}
+.sc-mode[aria-pressed="true"]{border-color:var(--s-brand);color:var(--s-brand-2);background:var(--s-brand-soft)}
+.sc-mode[aria-pressed="true"] svg{color:var(--s-brand)}
+.sc-note{margin:11px 0 0;font-size:12.5px;line-height:1.7;color:var(--s-text-muted)}
+@media (max-width:600px){
+  .sc-panel{top:64px;left:10px;right:10px;width:auto;max-width:none;max-height:70vh}
+  .sc-mode{font-size:12.5px}
+}
+
+/* ===== ٥) تعطيل بقايا نظام data-theme القديم (صفحات بتحطّ data-theme=light من نفسها) ===== */
+html[data-theme] header{background:var(--s-hdr)}
+html[data-theme] .pv{color:var(--s-brand-2)}
+html[data-theme] .stats li{background:var(--s-surface);box-shadow:var(--s-shadow)}
+html[data-theme] footer .sadaqa{color:var(--s-brand-3)}
+html[data-theme] body{background:radial-gradient(1200px 600px at 50% -10%,var(--s-glow) 0%,transparent 60%),var(--s-bg)}
+
+/* ===== ٦) عناوين الصفحات الداخلية (الأقسام/الكتب) ===== */
+.rdt{
+  font-family:var(--ff-d);font-size:clamp(34px,5vw,54px);line-height:1.25;margin:8px 0 6px;
+  background:none;-webkit-text-fill-color:currentColor;color:var(--s-brand-2);filter:none;letter-spacing:0;
+}
+.crumb{font-size:15px;color:var(--s-text-muted);margin:10px 0 0}
+.crumb a{color:var(--s-brand-2)}
+.mut{color:var(--s-text-muted)}
+.mdlist{padding-inline-start:18px}
+.mdlist a{color:var(--s-text)}
+.mdlist a:hover{color:var(--s-brand-2)}
+
+/* ===== ٧) صفحة الكتاب (SSR): إطار مقروء بدل النص المفرود ===== */
+.ssr-detail{
+  max-width:860px;margin:26px auto 0;padding:26px 24px;
+  background:var(--s-surface);border:1px solid var(--s-border);border-radius:18px;box-shadow:var(--s-shadow);
+}
+.ssr-detail>a:first-child{display:inline-block;font-size:14px;color:var(--s-text-muted);margin-bottom:6px}
+.ssr-detail h1{
+  font-family:var(--ff-d);font-size:clamp(26px,3.4vw,40px);line-height:1.4;margin:6px 0 12px;
+  background:none;-webkit-text-fill-color:currentColor;color:var(--s-brand-2);filter:none;letter-spacing:0;
+}
+.ssr-detail p{margin:10px 0;color:var(--s-text-muted);font-size:16.5px;line-height:1.95}
+.ssr-detail a{color:var(--s-brand-2)}
+.ssr-detail a.btn,.ssr-detail a.cta,.ssr-detail a.dl{color:#231806}
+.ssr-detail .acts{display:flex;flex-wrap:wrap;margin:16px 0 4px}
+.ssr-detail .acts .btn{margin:0 0 8px 8px}
+.ssr-detail h2,.ssr-detail h3{
+  font-family:var(--ff-d);font-size:clamp(20px,2.4vw,26px);margin:22px 0 8px;color:var(--s-brand-2);
+}
+.ssr-detail ul{padding-inline-start:20px;margin:8px 0}
+.ssr-detail li{margin:6px 0;line-height:1.9;color:var(--s-text)}
+.ssr-detail li a{color:var(--s-text)}
+.ssr-detail li a:hover{color:var(--s-brand-2)}
+.ssr-detail details,.ssr-detail .shn{
+  margin-top:18px;padding:12px 14px;border:1px solid var(--s-border);border-radius:12px;background:var(--s-surface-2);
+}
+.ssr-detail summary{cursor:pointer;font-weight:700;color:var(--s-text)}
+.ssr-detail .mut{color:var(--s-text-muted)}
+@media (max-width:600px){
+  .ssr-detail{margin:14px 10px 0;padding:18px 14px;border-radius:14px}
+  .ssr-detail h1{font-size:24px}
+}
+
+/* ============================================================
+   ٨) الهيدر على الموبايل: اللوجو الأول، والبحث سطر تحته
+   (صفحة الكتاب فيها .sbox جوّه .bar من غير order، فكان بيطلع فوق اللوجو)
+   ============================================================ */
+@media (max-width:900px){
+  header .bar{flex-wrap:wrap}
+  header .bar .brand{order:1}
+  header .bar .lang,
+  header .bar .fsz,
+  header .bar .fsz-slot,
+  header .bar .burger,
+  header .bar .tools,
+  header .bar .sc-colorbtn{order:2}
+  header .bar .sbox{order:3;flex:1 1 100%;width:100%;min-width:0;margin:0}
+}
+
+/* ============================================================
+   ٩) زر إغلاق اللوحة ✕ — مقاس لمس ٤٤×٤٤ في الوضعين
+   ============================================================ */
+.sc-panel .sc-x{
+  width:44px;height:44px;min-width:44px;min-height:44px;
+  display:grid;place-items:center;
+  font-size:22px;line-height:1;font-weight:600;
+  border-radius:12px;border:1px solid var(--s-border);
+  background:var(--s-surface-2);color:var(--s-text);
+  cursor:pointer;padding:0;
+}
+.sc-panel .sc-x:hover{background:var(--s-surface);color:var(--s-brand)}
+.sc-panel .sc-x:focus-visible{outline:2px solid var(--s-brand);outline-offset:2px}
+
+/* ============================================================
+   ١٠) شريط تنقل ثابت للصفحات اللي مفيهاش app.js
+   (صفحات الأقسام والكتاب: كانت طريق مسدود — اللوجو بس)
+   ============================================================ */
+header .nav{
+  display:flex;gap:4px;align-items:center;
+  padding:0 0 10px;margin:0;
+  overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+  white-space:nowrap;
+}
+header .nav::-webkit-scrollbar{display:none}
+header .nav a{
+  flex:0 0 auto;
+  font-size:14.5px;font-weight:600;line-height:1;
+  color:var(--s-text);text-decoration:none;
+  padding:9px 11px;border-radius:10px;
+  border:1px solid transparent;
+}
+header .nav a:hover{background:var(--s-surface-2);border-color:var(--s-border);color:var(--s-brand)}
+header .nav a[aria-current="page"]{
+  background:linear-gradient(180deg,var(--s-brand-2),var(--s-brand));
+  color:var(--s-on-brand);border-color:transparent;font-weight:700;
+}
+@media (max-width:600px){
+  header .nav{gap:2px;padding-bottom:8px}
+  header .nav a{font-size:13.5px;padding:8px 9px}
+}
+
+/* ============================================================
+   ١١) زر فتح لوحة المظهر (الأيقونة اللي جوه الزر)
+   ============================================================ */
+.sc-colorbtn{
+  width:42px;height:42px;min-width:42px;min-height:42px;
+  display:inline-grid;place-items:center;
+  padding:0;margin:0;cursor:pointer;
+  border:1px solid var(--s-border);border-radius:12px;
+  background:var(--s-surface);color:var(--s-text);
+  line-height:1;
+}
+.sc-colorbtn:hover{background:var(--s-surface-2);color:var(--s-brand);border-color:var(--s-brand)}
+.sc-colorbtn:focus-visible{outline:2px solid var(--s-brand);outline-offset:2px}
+.sc-colorbtn svg{width:21px;height:21px;display:block}
+@media (max-width:600px){
+  .sc-colorbtn{width:38px;height:38px;min-width:38px;min-height:38px;border-radius:10px}
+  .sc-colorbtn svg{width:19px;height:19px}
+}
