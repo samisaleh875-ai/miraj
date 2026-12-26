@@ -1073,6 +1073,29 @@ jobs:
                   open(p, 'w', encoding='utf-8').write(t); n += 1; print('patched', p)
           print('css patched:', n)
           PY
+      - name: رقم نسخة الـservice worker من بصمة البناء (مِعراج + وِثاق)
+        run: |
+          set -euo pipefail
+          BID="$(date -u +%Y%m%d-%H%M%S)-${GITHUB_SHA::7}"
+          python3 - "$BID" <<'PYEOF'
+          import os, re, sys
+          bid = sys.argv[1]
+          targets = [('out/sw.js', r"const V = '[^']*'", "const V = 'miraj-v-%s'"),
+                     ('out/withaq/sw.js', r'var CACHE = "[^"]*"', 'var CACHE = "mq-app-%s"')]
+          for path, pat, rep in targets:
+              try:
+                  if not os.path.exists(path):
+                      print('skip (not found):', path); continue
+                  s = open(path, encoding='utf-8').read()
+                  s2 = re.sub(pat, rep % bid, s, count=1)
+                  if s2 != s:
+                      open(path, 'w', encoding='utf-8').write(s2)
+                      print('sw version stamped:', path, '->', bid)
+                  else:
+                      print('pattern not found in', path)
+              except Exception as e:
+                  print('warn:', path, e)
+          PYEOF
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
