@@ -42,7 +42,8 @@ LANG = {'ar': 'العربية', 'en': 'الإنجليزية', 'fr': 'الفرن�
 LIC = {'pd-us': 'ملكية عامة', 'public-domain': 'ملكية عامة', 'cc0': 'CC0', 'cc-by': 'CC BY',
        'cc-by-sa': 'CC BY-SA', 'pd': 'ملكية عامة', 'none': 'غير محددة'}
 SRC = {'pg': 'مشروع جوتنبرج', 'ia': 'أرشيف الإنترنت', 'ws': 'ويكي مصدر', 'hw': 'مكتبة هنداوية',
-       'aco': 'الأرشيف العربي', 'aozora': 'أوزورا', 'doab': 'DOAB', 'jps': 'JPS'}
+       'aco': 'الأرشيف العربي', 'aozora': 'أوزورا', 'doab': 'DOAB', 'jps': 'JPS',
+       'gal': 'مكتبة فرنسا الوطنية (Gallica)'}
 
 CSS = ("*{box-sizing:border-box}body{margin:0;background:#0d1117;color:#e6edf3;font:16px/1.7 system-ui,'Segoe UI',Tahoma,sans-serif}"
        "main{max-width:760px;margin:0 auto;padding:22px 18px 40px}a{color:#e4c079}h1{font-size:24px;line-height:1.45;margin:14px 0 6px}"
@@ -147,6 +148,8 @@ def build_page(rid, row, extra, base, author_books, base_url=''):
     import urllib.parse as _u
     acts = ['<a class="btn" href="%s/#/search/%s">ابحث عنه في المكتبة</a>' % (base, _u.quote(title, safe=''))]
     _is_aco = bool(re.match(r'^(?:[a-z]+_aco\d+|aco_.+)$', rid))
+    if not url and (src or '') == 'gal' and rid.startswith('gal_'):
+        url = 'https://gallica.bnf.fr/ark:/12148/' + rid[4:]
     if url and not _is_aco:
         acts.append('<a class="btn alt" href="%s" rel="noopener nofollow">صفحة الكتاب في المصدر</a>' % E(url))
     acts.append('<a class="btn alt" href="%s/">تصفّح المكتبة</a>' % base)
