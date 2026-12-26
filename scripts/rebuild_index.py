@@ -15,7 +15,42 @@ import argparse
 import glob
 import json
 import os
+import re
 import sys
+
+AR_DIGITS = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
+
+
+def ar(n):
+    return f"{int(n):,}".replace(',', '٬').translate(AR_DIGITS)
+
+
+def fix_html(text, counts):
+    """نفس الأرقام اللي في counts.json تتكتب في HTML وقت البناء — مفيش رقم مكتوب بالإيد."""
+    cat = counts['category_counts']
+    text = re.sub(r'(<p class="bc-num">)[^<]*(</p>)',
+                  lambda m: m.group(1) + ar(counts['visible']) + m.group(2), text)
+    cards = len(re.findall(r'<a class="catcard" href="/cat/', text))
+    fields = [('بالعربية', counts['arabic_visible']),
+              ('بلغات أخرى', counts['other_language_visible']),
+              ('عملًا فريدًا', counts['works_visible']),
+              ('عملًا', counts['works_visible']),
+              ('قسمًا', cards or None)]
+    for label, val in fields:
+        if val is None:
+            continue
+        text = re.sub(r'(<li><b>)[^<]*(</b><span>)' + re.escape(label) + r'(</span></li>)',
+                      lambda m, v=val, lb=label: m.group(1) + ar(v) + m.group(2) + lb + m.group(3), text)
+    def card(m):
+        cid, inner = m.group(1), m.group(2)
+        if cid not in cat:
+            return m.group(0)
+        newinner = re.sub(r'^\s*[٠-٩0-9٬,\.]*\s*', ar(cat[cid]) + ' ', inner).strip()
+        if 'كتابًا' not in newinner:
+            newinner = ar(cat[cid]) + ' كتابًا'
+        return m.group(0)[:m.start(2) - m.start(0)] + newinner + m.group(0)[m.end(2) - m.start(0):]
+    return re.sub(r'<a class="catcard" href="/cat/([A-Za-z0-9_\-]+)">(?:(?!</a>).)*?<span class="n"[^>]*>([^<]*)</span>',
+                  card, text, flags=re.S)
 
 
 def load(p, default=None):
@@ -142,6 +177,14 @@ def main():
     counts['other_language_visible'] = len(big) - counts['arabic_visible']
     counts['works'] = counts['works_visible']
     dump(os.path.join(root, 'counts.json'), counts)
+    changed = 0
+    for f in glob.glob(os.path.join(root, '**', '*.html'), recursive=True):
+        t0 = open(f, encoding='utf-8').read()
+        t1 = fix_html(t0, counts)
+        if t1 != t0:
+            open(f, 'w', encoding='utf-8').write(t1)
+            changed += 1
+    print('صفحات اتصلّحت:', changed)
     print('سجلات %d · مخفي %d · الرقم الكبير %d · عربي %d · معروض للعرض %d · أجزاء البحث %d'
           % (counts['records'], counts['hidden'], counts['visible'],
              counts['arabic_visible'], counts['works_visible'], len(parts)))
