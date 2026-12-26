@@ -97,6 +97,7 @@
       '<p class="sc-note">تلقائي معناها إن الموقع يتبع إعداد الجهاز نفسه.</p>';
     document.body.appendChild(panel);
 
+    try { if (mq && mq.addEventListener) mq.addEventListener('change', function () { paint(readMode()); }); } catch (e1) {}
     function open() {
       panel.hidden = false;
       btn.setAttribute('aria-expanded', 'true');
@@ -135,6 +136,13 @@
       close(false);
     });
 
+    function paintBtn() {
+      var m = readMode();
+      btn.innerHTML = ICONS[m] || ICONS.auto;
+    }
+    var _setMode = setMode;
+    setMode = function (m) { _setMode(m); paintBtn(); };
+    paintBtn();
     paint(readMode());
   }
 
