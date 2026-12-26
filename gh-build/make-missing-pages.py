@@ -82,8 +82,15 @@ FOOT = """
 made = 0
 for slug, name in CAT_NAMES.items():
     dst_dir = os.path.join(OUT, 'cat', slug)
-    if os.path.exists(os.path.join(dst_dir, 'index.html')):
-        continue
+    dst = os.path.join(dst_dir, 'index.html')
+    if os.path.exists(dst):
+        # صفحة موجودة: لو كانت «لسه بيتبني» وبقى فيه كتب، بنعيد بناءها
+        try:
+            old = open(dst, encoding='utf-8').read()
+        except Exception:
+            old = ''
+        if 'لسه بيتبني' not in old or not by_cat.get(slug):
+            continue
     items = by_cat.get(slug, [])
     if items:
         lead = f'{len(items):,} كتاب في قسم {name}.'

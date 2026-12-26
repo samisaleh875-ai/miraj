@@ -701,6 +701,8 @@ jobs:
             cat out/gen-report-cats.json
           fi
           echo "صفحات book بعد التعبئة: $(find out/book -name index.html | wc -l)"
+          # الأقسام اللي كانت «لسه بيتبني» وبقى فيها كتب: تتولّد صفحتها من جديد
+          python3 gh-build/make-missing-pages.py out
 
       - name: رقم «متاح للقراءة الآن» + تحويل السلاش في 404
         run: |
