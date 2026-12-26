@@ -133,6 +133,9 @@ def counts_only(root):
     rid = load(os.path.join(root, 'readable-ids.json'), [])
     rset = set(rid) if isinstance(rid, list) else set()
     readable = [r for r in vis if r[0] in rset]
+    # ٢٦ ديسمبر ٢٠٢٦: visible كان محسوب من meta قبل ما ١٦٦٩ كتاب يدخلوا الفهرس،
+    # فالطرح «visible − display_hidden = works_visible» بقى غلط. بنعيد اشتقاقه من نفس مجموعة الفهرس.
+    counts['visible'] = len(vis) + int(counts.get('display_hidden') or 0)
     counts['readable'] = len(readable)
     counts['arabic_readable'] = sum(1 for r in readable if len(r) > 4 and r[4] == 'ar')
     counts['other_language_readable'] = counts['readable'] - counts['arabic_readable']
