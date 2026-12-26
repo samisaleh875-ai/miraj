@@ -129,6 +129,13 @@ def counts_only(root):
     counts['shards'] = nfiles
     counts['works'] = counts['works_visible']
     counts['counted_from'] = 'index'
+    # الأرقام اللي الزائر بيفتحها فعلًا: متاحة للقراءة ∩ الفهرس
+    rid = load(os.path.join(root, 'readable-ids.json'), [])
+    rset = set(rid) if isinstance(rid, list) else set()
+    readable = [r for r in vis if r[0] in rset]
+    counts['readable'] = len(readable)
+    counts['arabic_readable'] = sum(1 for r in readable if len(r) > 4 and r[4] == 'ar')
+    counts['other_language_readable'] = counts['readable'] - counts['arabic_readable']
     dump(base_p, counts)
     changed = 0
     for f in glob.glob(os.path.join(root, '**', '*.html'), recursive=True):

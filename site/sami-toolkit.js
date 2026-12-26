@@ -72,8 +72,9 @@
     }));
     box.appendChild(mk('share', 'مشاركة الصفحة', SVG.share, share));
 
-    // على الموبايل الشريط بياخد سطر لوحده تحت البحث؛ على الكمبيوتر بيدخل مع بقية الأدوات
-    tools.insertBefore(box, tools.firstChild);
+    // ٢٦ ديسمبر ٢٠٢٦ (سامي): المجموعة مكانها في الشمال مع بقية الأدوات، مش في اليمين جنب الشعار.
+    // appendChild = آخر عنصر في السطر = الشمال في RTL.
+    tools.appendChild(box);
     document.documentElement.classList.add('has-stk');
   }
 
