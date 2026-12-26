@@ -16,6 +16,11 @@
     return /^(\/miraj)?$/.test(p) || /index\.html$/.test(p);
   }
 
+  function catKey() {
+    var m = location.pathname.match(/\/cat\/([^\/\.]+)/);
+    return m ? decodeURIComponent(m[1]) : null;
+  }
+
   function card(b) {
     var a = document.createElement('a');
     a.className = 'cr-card';
@@ -79,7 +84,44 @@
     else main.insertBefore(sec, main.firstChild);
   }
 
+  function renderCat(list) {
+    if (!list || !list.length) return;
+    if (document.querySelector('.covers-rail')) return;
+    var main = document.querySelector('main') || document.body;
+    var mdlist = main.querySelector('ul.mdlist, ol.mdlist');
+
+    var sec = document.createElement('section');
+    sec.className = 'covers-rail wrap covers-cat';
+    var h = document.createElement('h2');
+    h.className = 'cr-title';
+    h.textContent = 'كتب القسم — بأغلفتها';
+    var sub = document.createElement('p');
+    sub.className = 'cr-sub';
+    sub.textContent = 'ابدأ من هنا مباشرة: غلاف الكتاب يفتح صفحته للقراءة أو التحميل.';
+    var grid = document.createElement('div');
+    grid.className = 'cr-grid';
+    list.forEach(function (b) { grid.appendChild(card(b)); });
+
+    var more = document.createElement('a');
+    more.className = 'cr-more';
+    more.href = root() + 'library';
+    more.textContent = 'افتح القسم كامل في المكتبة ←';
+
+    sec.appendChild(h); sec.appendChild(sub); sec.appendChild(grid); sec.appendChild(more);
+
+    if (mdlist && mdlist.parentNode) mdlist.parentNode.insertBefore(sec, mdlist);
+    else main.insertBefore(sec, main.firstChild);
+  }
+
   function start() {
+    var key = catKey();
+    if (key) {
+      fetch(root() + 'covers-by-cat.json?v=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (map) { if (map && map[key]) renderCat(map[key]); })
+        .catch(function () {});
+      return;
+    }
     if (!isHome()) return;
     fetch(root() + 'covers.json?v=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
