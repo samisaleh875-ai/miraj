@@ -100,8 +100,11 @@ def count_visible(vis, shown):
 
 def index_rows(root):
     """الفهرس النهائي كما هو على القرص — كل الأجزاء، بلا مكرر (المفتاح هو المعرّف)."""
-    files = sorted(glob.glob(os.path.join(root, 'books-index*.json')),
-                   key=lambda p: int((os.path.basename(p)[len('books-index'):-5] or '1')))
+    def _no(p):
+        m = re.match(r'^books-index(?:-(\d+))?\.json$', os.path.basename(p))
+        return int(m.group(1)) if (m and m.group(1)) else 1
+    files = sorted((p for p in glob.glob(os.path.join(root, 'books-index*.json'))
+                    if re.match(r'^books-index(?:-\d+)?\.json$', os.path.basename(p))), key=_no)
     seen = {}
     for f in files:
         for r in load(f, []):
