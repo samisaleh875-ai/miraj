@@ -16,8 +16,11 @@ function box(){
     var host=document.querySelector('main')||document.body; host.insertBefore(BOX, host.firstChild||null); }
   return BOX;
 }
+var READ=null;
+try{fetch('/miraj/readable-ids.json').then(function(r){return r.json()}).then(function(a){if(a&&a.length){READ={};for(var i=0;i<a.length;i++)READ[a[i]]=1;if(LAST)run(LAST)}}).catch(function(){})}catch(e){}
+function rOk(id){return !READ||READ[id]}
 function match(q){
-  return (IDX||[]).filter(function(b){ return (b[1]&&String(b[1]).toLowerCase().indexOf(q)>-1)||(b[2]&&String(b[2]).toLowerCase().indexOf(q)>-1); });
+  return (IDX||[]).filter(function(b){ if(!rOk(b[0]))return false; return (b[1]&&String(b[1]).toLowerCase().indexOf(q)>-1)||(b[2]&&String(b[2]).toLowerCase().indexOf(q)>-1); });
 }
 function render(v,q){
   var all=match(q), hits=all.slice(0,40);

@@ -94,7 +94,11 @@ function applyChrome(){buildSites();
 }
 /* ---------- views ---------- */
 var COMMENT_RE=/^(شرح|حاشيه|حاشية|مختصر|تعليق|تهذيب|نظم|تحقيق|تلخيص)/;
-function vis(){return BOOKS.filter(function(b){return !HIDDEN[b.id]})}
+/* قائمة الكتب اللي ليها صفحة فعلية على الموقع (readable-ids.json من البناء).
+   الفلترة هنا بتمنع أي كارت أو نتيجة بحث إنها تكتب لينك لكتاب مش موجود. */
+var READABLE=null;
+function rOk(id){return !READABLE||READABLE[id]===1}
+function vis(){return BOOKS.filter(function(b){return !HIDDEN[b.id]&&rOk(b.id)})}
 function isOther(b){return !!b.l&&b.l!=='ar'}
 function visAr(){return vis().filter(function(b){return !isOther(b)})}
 function nKey(s){return (s||'').toString().toLowerCase().replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[\u0623\u0625\u0622]/g,'\u0627').replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647').replace(/[\u0624\u0626]/g,'\u0621').replace(/[^A-Za-z0-9_\u0600-\u06FF]+/g,' ').replace(/\s+/g,' ').trim()}
@@ -1675,6 +1679,7 @@ var _HEADP=null;try{_HEADP=getJSON('books-head.json?v='+BUILD).catch(function(){
 getJSON('i18n/langs.json').then(function(l){LANGS=l;return setLang(pickLang())})
  .then(function(){return (_COVP||Promise.resolve(null)).then(function(a){COV={};(a||[]).forEach(function(i){COV[i]=1})}).catch(function(){COV={}}).then(function(){try{window.COVN=Object.keys(COV).length}catch(e){}try{if(BOOKS.length)render()}catch(e){}})})
  .then(function(){if(BOOKS.length||!_HEADP)return null;return _HEADP.then(function(h){if(!h||!h.books||!h.books.length)return;HS=h.stats||null;HCAT=h.cat||{};HEAD=expandIndex(h.books);HEAD.forEach(function(b){BYID[b.id]=b});if(!BOOKS.length)try{window._ssrHome=0;render()}catch(e){}}).catch(function(){})})
+ .then(function(){return getJSON('readable-ids.json?v='+BUILD).then(function(a){if(a&&a.length){READABLE={};for(var i=0;i<a.length;i++)READABLE[a[i]]=1}}).catch(function(){})})
  .then(function(){return _IDXP||loadIndex()}).then(function(d){BOOKS=d;d.forEach(function(b){BYID[b.id]=b});buildGroups();
   (function(){
     var KEY='mhid_130',TTL=5*60*1000,now=Date.now(),cached=null,done=false;
