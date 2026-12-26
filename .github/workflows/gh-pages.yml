@@ -704,6 +704,11 @@ jobs:
           # الأقسام اللي كانت «لسه بيتبني» وبقى فيها كتب: تتولّد صفحتها من جديد
           python3 gh-build/make-missing-pages.py out
 
+      - name: المحتوى المكرر — canonical + noindex (دفعة ٥٠)
+        run: |
+          set -euo pipefail
+          python3 scripts/mark_duplicate_pages.py out --limit 50
+
       - name: رقم «متاح للقراءة الآن» + تحويل السلاش في 404
         run: |
           set -euo pipefail
