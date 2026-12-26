@@ -229,3 +229,50 @@ html[data-theme] body{background:radial-gradient(1200px 600px at 50% -10%,var(--
 }
 .sc-panel .sc-x:hover{background:var(--s-surface);color:var(--s-brand)}
 .sc-panel .sc-x:focus-visible{outline:2px solid var(--s-brand);outline-offset:2px}
+
+/* ============================================================
+   ١٠) شريط تنقل ثابت للصفحات اللي مفيهاش app.js
+   (صفحات الأقسام والكتاب: كانت طريق مسدود — اللوجو بس)
+   ============================================================ */
+header .nav{
+  display:flex;gap:4px;align-items:center;
+  padding:0 0 10px;margin:0;
+  overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+  white-space:nowrap;
+}
+header .nav::-webkit-scrollbar{display:none}
+header .nav a{
+  flex:0 0 auto;
+  font-size:14.5px;font-weight:600;line-height:1;
+  color:var(--s-text);text-decoration:none;
+  padding:9px 11px;border-radius:10px;
+  border:1px solid transparent;
+}
+header .nav a:hover{background:var(--s-surface-2);border-color:var(--s-border);color:var(--s-brand)}
+header .nav a[aria-current="page"]{
+  background:linear-gradient(180deg,var(--s-brand-2),var(--s-brand));
+  color:var(--s-on-brand);border-color:transparent;font-weight:700;
+}
+@media (max-width:600px){
+  header .nav{gap:2px;padding-bottom:8px}
+  header .nav a{font-size:13.5px;padding:8px 9px}
+}
+
+/* ============================================================
+   ١١) زر فتح لوحة المظهر (الأيقونة اللي جوه الزر)
+   ============================================================ */
+.sc-colorbtn{
+  width:42px;height:42px;min-width:42px;min-height:42px;
+  display:inline-grid;place-items:center;
+  padding:0;margin:0;cursor:pointer;
+  border:1px solid var(--s-border);border-radius:12px;
+  background:var(--s-surface);color:var(--s-text);
+  line-height:1;
+}
+.sc-colorbtn:hover{background:var(--s-surface-2);color:var(--s-brand);border-color:var(--s-brand)}
+.sc-colorbtn:focus-visible{outline:2px solid var(--s-brand);outline-offset:2px}
+.sc-colorbtn svg{width:21px;height:21px;display:block}
+@media (max-width:600px){
+  .sc-colorbtn{width:38px;height:38px;min-width:38px;min-height:38px;border-radius:10px}
+  .sc-colorbtn svg{width:19px;height:19px}
+}
