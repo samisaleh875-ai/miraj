@@ -317,3 +317,31 @@ sami-a11y{
   --sami-a11y-bottom: max(14px, env(safe-area-inset-bottom));
   --sami-a11y-edge: 14px;
 }
+
+/* ============================================================
+   ١٦) طقم أدوات الهيدر (sami-toolkit.js): رجوع · تقدم · أعلى · أسفل · مشاركة
+   أزرار من رموز المنظومة، حد أدنى للمس ٤٠ بكسل، وعلى الموبايل سطر لوحده
+   ============================================================ */
+.stk{display:flex;align-items:center;gap:4px;flex:0 0 auto}
+.stk-b{
+  width:40px;height:40px;min-width:40px;min-height:40px;
+  display:inline-grid;place-items:center;padding:0;margin:0;cursor:pointer;
+  background:var(--s-surface);color:var(--s-text);
+  border:1px solid var(--s-border);border-radius:12px;line-height:1;
+}
+.stk-b:hover{background:var(--s-surface-2);color:var(--s-brand);border-color:var(--s-brand)}
+.stk-b:focus-visible{outline:2px solid var(--s-brand);outline-offset:2px}
+.stk-b svg{width:20px;height:20px;display:block}
+.stk-toast{
+  position:fixed;inset-block-end:24px;inset-inline-start:50%;transform:translateX(50%) translateY(8px);
+  background:var(--s-surface);color:var(--s-text);border:1px solid var(--s-border);
+  border-radius:12px;padding:10px 16px;font:600 14px/1.4 var(--ff, system-ui);
+  box-shadow:0 12px 30px -18px rgba(0,0,0,.5);opacity:0;pointer-events:none;
+  transition:opacity .18s ease, transform .18s ease;z-index:2147483001;max-width:min(90vw,420px);
+}
+.stk-toast.on{opacity:1;transform:translateX(50%) translateY(0)}
+@media (max-width:600px){
+  .stk{order:3;flex:1 1 100%;justify-content:center;gap:6px}
+  .stk-b{width:42px;height:42px;min-width:42px;min-height:42px;border-radius:11px}
+  .stk-b svg{width:19px;height:19px}
+}
