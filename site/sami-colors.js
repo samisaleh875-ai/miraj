@@ -152,3 +152,34 @@
     mount();
   }
 })();
+
+/* لوحة الأدوات (حجم الخط والتباين والألوان): زرار في صف أدوات الهيدر (.tools)،
+   واللوحة بتتركّب على السلوت — مش عايمة ومش جوه أي عنصر فيه backdrop-filter. */
+(function () {
+  function mountA11y() {
+    var host = document.querySelector('header .tools') || document.querySelector('.tools');
+    if (!host) return false;
+    var slot = document.getElementById('accessibility-slot');
+    if (!slot) {
+      slot = document.createElement('span');
+      slot.id = 'accessibility-slot';
+      slot.className = 'a11y-slot';
+    }
+    if (slot.parentElement !== host && !host.contains(slot) && !slot.contains(host)) host.appendChild(slot);
+    if (document.querySelector('script[data-a11y]')) return true;
+    var s = document.createElement('script');
+    s.src = '/miraj/sami-a11y.js?v=20261226a11y';
+    s.defer = true;
+    s.setAttribute('data-mount', 'accessibility-slot');
+    s.setAttribute('data-a11y', '1');
+    (document.body || document.head).appendChild(s);
+    return true;
+  }
+  if (!mountA11y()) {
+    var n = 0;
+    var t = setInterval(function () {
+      n++;
+      if (mountA11y() || n > 40) clearInterval(t);
+    }, 150);
+  }
+})();
