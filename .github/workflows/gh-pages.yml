@@ -672,6 +672,14 @@ jobs:
           echo "== أكبر المجلدات =="; du -sb out/* 2>/dev/null | sort -rn | head -12 | awk '{printf "%.1f MB  %s\n", $1/1048576, $2}' 
           cat out/gen-report.json
 
+      - name: توليد صفحات دفعة Gallica (٢٦ مخطوطة) — بالمعرّف
+        run: |
+          set -euo pipefail
+          python3 scripts/gen_book_pages.py --meta out/data/meta --out out \
+            --books out/data/books.json --years site/data/ia-years.json \
+            --ids-file site/data/new/gal_batch_records.json --report out/gen-report-gal.json
+          cat out/gen-report-gal.json
+
       - name: بوابة النشر — أي رفض = مفيش نشر
         run: |
           set -euo pipefail
