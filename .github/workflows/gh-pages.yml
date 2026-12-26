@@ -658,6 +658,11 @@ jobs:
             if [ -f "$f" ]; then python3 scripts/merge_miraj.py --live out --records "$f"; fi
           done
 
+      - name: الأقسام اليتيمة — نقل ٢٠ عمل من history/language/poetry لـhist/lang/adab
+        run: |
+          set -euo pipefail
+          python3 scripts/fix_orphan_cats.py out
+
       - name: إعادة بناء البحث من الشاردات (تغطية ١٠٠٪)
         run: |
           set -euo pipefail
