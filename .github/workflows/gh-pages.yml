@@ -686,7 +686,7 @@ jobs:
       - name: تعبئة الأقسام الفاضية — ١٠٠ كتاب على الأقل لكل قسم
         run: |
           set -euo pipefail
-          python3 scripts/pick_cat_ids.py out --per 100 --out /tmp/cat-ids.json
+          python3 scripts/pick_cat_ids.py out --per 100 --ids-out /tmp/cat-ids.json
           if [ -s /tmp/cat-ids.json ]; then
             python3 scripts/gen_book_pages.py --meta out/data/meta --out out \
               --books out/data/books.json --years site/data/ia-years.json \

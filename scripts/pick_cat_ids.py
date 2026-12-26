@@ -13,7 +13,7 @@ def main():
     ap.add_argument('out')
     ap.add_argument('--per', type=int, default=100)
     ap.add_argument('--min-per-cat', type=int, default=100, help='الحد الأدنى المطلوب لكل قسم')
-    ap.add_argument('--out', default='/tmp/cat-ids.json')
+    ap.add_argument('--ids-out', default='/tmp/cat-ids.json')
     a = ap.parse_args()
 
     meta = os.path.join(a.out, 'data', 'meta')
@@ -46,7 +46,7 @@ def main():
             picked.append(rid)
 
     thin = {c: n for c, n in per_cat.items() if n}
-    json.dump(picked, open(a.out, 'w', encoding='utf-8'), ensure_ascii=False)
+    json.dump(picked, open(a.ids_out, 'w', encoding='utf-8'), ensure_ascii=False)
     print('صفحات موجودة: %d · مخفي: %d · هيتولّد: %d' % (len(have), len(hidden), len(picked)))
     print('أقسام هتاخد صفحات: %d → %s' % (len(thin), ', '.join('%s:%d' % (k, v) for k, v in sorted(thin.items()))[:300]))
 
