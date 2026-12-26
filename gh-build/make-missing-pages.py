@@ -35,6 +35,28 @@ by_cat = {}
 for b in books:
     by_cat.setdefault(b.get('c') or '', []).append(b)
 
+# احتياطي: لو books.json مقصوص ومفيهوش القسم، ناخد من الفهرس الكامل (books-index*.json)
+idx_by_cat = {}
+try:
+    import glob as _glob
+    for _f in sorted(_glob.glob(os.path.join(OUT, 'books-index*.json'))):
+        try:
+            _d = json.load(open(_f, encoding='utf-8'))
+        except Exception as _e:
+            print('تخطّي %s — %s' % (os.path.basename(_f), str(_e)[:50]))
+            continue
+        if isinstance(_d, dict):
+            _d = list(_d.values())
+        if not isinstance(_d, list):
+            print('تخطّي %s — نوع مش متوقع (%s)' % (os.path.basename(_f), type(_d).__name__))
+            continue
+        for _r in _d:
+            if isinstance(_r, list) and len(_r) > 3:
+                idx_by_cat.setdefault(_r[3], []).append({'id': _r[0], 't': _r[1], 'a': _r[2] if len(_r) > 2 else ''})
+except Exception as _e:
+    print('تحذير: الفهرس الاحتياطي ما اتحمّلش:', _e)
+print('فهرس احتياطي: %d قسم' % len(idx_by_cat))
+
 
 def card(b):
     t = html.escape((b.get('t') or '').strip() or 'بدون عنوان')
@@ -89,9 +111,9 @@ for slug, name in CAT_NAMES.items():
             old = open(dst, encoding='utf-8').read()
         except Exception:
             old = ''
-        if 'لسه بيتبني' not in old or not by_cat.get(slug):
+        if 'لسه بيتبني' not in old or not (by_cat.get(slug) or idx_by_cat.get(slug)):
             continue
-    items = by_cat.get(slug, [])
+    items = by_cat.get(slug) or idx_by_cat.get(slug, [])
     if items:
         lead = f'{len(items):,} كتاب في قسم {name}.'
         body = '<div class="pg-grid">\n' + '\n'.join(card(b) for b in items[:120]) + '\n</div>'
