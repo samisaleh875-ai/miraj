@@ -649,6 +649,13 @@ jobs:
             echo "مفيش ملف كتب جديد — تخطي"
           fi
 
+      - name: دمج دفعات الكتب الجديدة (ويكيسورس)
+        run: |
+          set -euo pipefail
+          for f in out/data/new/ws_batch1_records.json out/data/new/ws_batch_other_records.json; do
+            if [ -f "$f" ]; then python3 scripts/merge_miraj.py --live out --records "$f"; fi
+          done
+
       - name: إعادة بناء البحث من الشاردات (تغطية ١٠٠٪)
         run: |
           set -euo pipefail
