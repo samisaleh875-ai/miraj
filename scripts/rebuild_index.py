@@ -28,11 +28,13 @@ def ar(n):
 def fix_html(text, counts):
     """نفس الأرقام اللي في counts.json تتكتب في HTML وقت البناء — مفيش رقم مكتوب بالإيد."""
     cat = counts['category_counts']
+    # ٢٦ ديسمبر ٢٠٢٦: الرقم الكبير في HTML الثابت لازم يساوي اللي miraj-fresh-numbers.js بيحطه
+    # (readable)، وإلا بوابة النشر بتشوف رقمين مختلفين قبل ما السكربت يشتغل.
     text = re.sub(r'(<p class="bc-num">)[^<]*(</p>)',
-                  lambda m: m.group(1) + ar(counts['visible']) + m.group(2), text)
+                  lambda m: m.group(1) + ar(counts.get('readable', counts['visible'])) + m.group(2), text)
     cards = len(re.findall(r'<a class="catcard" href="/cat/', text))
-    fields = [('بالعربية', counts['arabic_visible']),
-              ('بلغات أخرى', counts['other_language_visible']),
+    fields = [('بالعربية', counts.get('arabic_readable', counts['arabic_visible'])),
+              ('بلغات أخرى', counts.get('other_language_readable', counts['other_language_visible'])),
               ('عملًا فريدًا', counts['works_visible']),
               ('عملًا', counts['works_visible']),
               ('قسمًا', cards or None)]
