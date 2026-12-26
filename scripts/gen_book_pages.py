@@ -151,7 +151,7 @@ def build_page(rid, row, extra, base, author_books, base_url=''):
     acts.append('<a class="btn alt" href="%s/">تصفّح المكتبة</a>' % base)
 
     ld = {"@context": "https://schema.org", "@type": "Book", "name": title, "author": {"@type": "Person", "name": author},
-          "inLanguage": lang or "ar", "url": "%s/book/%s" % (base_url.rstrip('/'), rid)}
+          "inLanguage": lang or "ar", "url": "%s/book/%s.html" % (base_url.rstrip('/'), rid)}
     if o:
         ld["alternateName"] = o
     if cat_ar:
@@ -165,7 +165,7 @@ def build_page(rid, row, extra, base, author_books, base_url=''):
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
             '<title>%s — %s | مِعراج</title>'
             '<meta name="description" content="%s">'
-            '<link rel="canonical" href="%s/book/%s">'
+            '<link rel="canonical" href="%s/book/%s.html">'
             '<style>%s</style></head><body><main>'
             '<a href="%s/">مِعراج — المكتبة</a>'
             '<h1 dir="auto">%s</h1>'
@@ -221,9 +221,9 @@ def main():
         html_text = build_page(rid, row, ex, a.base, by_author, a.base_url)
         if html_text is None:
             skipped_thin += 1; continue
-        d = os.path.join(a.out, 'book', rid)
+        d = os.path.join(a.out, 'book')
         os.makedirs(d, exist_ok=True)
-        open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(html_text)
+        open(os.path.join(d, rid + '.html'), 'w', encoding='utf-8').write(html_text)
         made += 1
     rep = {'candidates': len(cand), 'batch': len(batch), 'written': made,
            'skipped_duplicate': skipped_dup, 'skipped_thin': skipped_thin,
