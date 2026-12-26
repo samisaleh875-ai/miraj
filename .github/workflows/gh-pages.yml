@@ -661,15 +661,6 @@ jobs:
           set -euo pipefail
           python3 scripts/rebuild_index.py out --parts 16
 
-      - name: توليد صفحات الكتب — الدفعة الأولى (١٠ آلاف عربي)
-        run: |
-          set -euo pipefail
-          python3 scripts/gen_book_pages.py --meta out/data/meta --out out \
-            --books out/data/books.json --years site/data/ia-years.json \
-            --limit 10000 --offset 0 --lang ar --report out/gen-report.json
-          echo "صفحات book/: $(find out/book -name index.html | wc -l)"
-          cat out/gen-report.json
-
       - name: بوابة النشر — أي رفض = مفيش نشر
         run: |
           set -euo pipefail
@@ -803,6 +794,9 @@ jobs:
               s = re.sub(r'<script\b[^>]*src="[^"]*sami-header\.js[^"]*"[^>]*>\s*</script>', '', s)
               if rel.startswith('book/'):
                   s = re.sub(r'<script\b[^>]*src="[^"]*app\.js[^"]*"[^>]*>\s*</script>', '', s)
+                  # زرار التثبيت مش مكانه في هيدر صفحة الكتاب (بيفضل في الرئيسية)
+                  s = re.sub(r'<script\b[^>]*src="[^"]*install-app\.js[^"]*"[^>]*>\s*</script>', '', s)
+                  s = re.sub(r'<button\b[^>]*id="inst"[^>]*>.*?</button>', '', s, flags=re.S)
                   if 'book-static.js' not in s:
                       s = s.replace('</head>', '<script src="/miraj/book-static.js" defer></script></head>', 1)
               if 'sami.mode' not in s and 'data-mode' not in s.split('</head>')[0]:
