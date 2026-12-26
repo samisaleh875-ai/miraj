@@ -716,23 +716,23 @@ jobs:
               n = float(len(px))
               white = sum(1 for r, g, b in px if r > 240 and g > 240 and b > 240) / n
               lum = [0.299 * r + 0.587 * g + 0.114 * b for r, g, b in px]
-              # شريط HathiTrust البرتقالي (وأي شعار مكتبة رقمية بنفس اللون) = مش غلاف كتاب
+              mean = sum(lum) / n
+              sd = statistics.pstdev(lum)
+              ink = sum(1 for v in lum if v < 180) / n
               orange = sum(1 for r, g, b in px if r > 190 and 60 < g < 175 and b < 95 and (r - b) > 110) / n
-              # شريط رمادي/أزرق فاتح زي Internet Archive وGoogle في آخر الصورة
-              band = sum(1 for r, g, b in px if 150 < r < 245 and 150 < g < 245 and 150 < b < 245) / n
-              return white, statistics.pstdev(lum), orange, band
+              return white, sd, orange, mean, ink
 
           picked, rejected = [], []
           for c in cand:
               if len(picked) >= 18: break
               url = 'https://archive.org/services/img/' + c['id']
               try:
-                  white, sd, orange, band = measure(url)
+                  white, sd, orange, mean, ink = measure(url)
               except Exception as e:
                   rejected.append((c['id'], 'err', str(e)[:40]))
                   continue
-              if white > 0.85 or sd < 12:
-                  rejected.append((c['id'], 'blank', round(white, 3), round(sd, 1)))
+              if white > 0.85 or sd < 15 or mean < 25 or ink < 0.05:
+                  rejected.append((c['id'], 'flat', round(white, 3), round(sd, 1), round(mean, 1), round(ink, 3)))
                   continue
               if orange > 0.04:
                   rejected.append((c['id'], 'library-strip-orange', round(orange, 3)))
@@ -741,6 +741,8 @@ jobs:
               c['w'] = round(white, 3)
               c['sd'] = round(sd, 1)
               c['o'] = round(orange, 3)
+              c['m'] = round(mean, 1)
+              c['i'] = round(ink, 3)
               picked.append(c)
 
           io.open(os.path.join(OUT, 'covers.json'), 'w', encoding='utf-8').write(
@@ -765,15 +767,16 @@ jobs:
                       budget[0] -= 1
                       url = 'https://archive.org/services/img/' + bid
                       try:
-                          white, sd, orange, band = measure(url)
+                          white, sd, orange, mean, ink = measure(url)
                       except Exception:
                           cache[bid] = None
                           continue
-                      if white > 0.85 or sd < 12 or orange > 0.04:
+                      if white > 0.85 or sd < 15 or mean < 25 or ink < 0.05 or orange > 0.04:
                           cache[bid] = None
                           continue
                       c = {'id': bid, 't': str(title), 'a': str(author), 'c': url,
-                           'w': round(white, 3), 'sd': round(sd, 1), 'o': round(orange, 3)}
+                           'w': round(white, 3), 'sd': round(sd, 1), 'o': round(orange, 3),
+                           'm': round(mean, 1), 'i': round(ink, 3)}
                       cache[bid] = c
                   if not c: continue
                   row.append({'id': c['id'], 't': c['t'], 'a': c['a'], 'c': c['c']})
