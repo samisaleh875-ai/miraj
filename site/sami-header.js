@@ -29,6 +29,8 @@
     + 'border-radius:12px!important;border:1px solid rgba(255,255,255,.42)!important;background:rgba(255,255,255,.16)!important;color:#fff!important;padding:0!important;margin:0!important;cursor:pointer!important;'
     + 'box-shadow:none!important;text-decoration:none!important;line-height:1!important}'
     + '.sh-tools>*:hover,.sh-tools>*:focus-visible{background:rgba(255,255,255,.3)!important}'
+    + '#accessibility-slot{display:inline-flex!important;align-items:center!important;justify-content:center!important}'
+    + '#accessibility-slot sami-a11y{display:inline-flex!important;position:static!important;inset:auto!important;z-index:auto!important;color:inherit!important}'
     + '.sh-tools svg{width:22px!important;height:22px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.9!important;stroke-linecap:round!important;stroke-linejoin:round!important}'
     + '.sh-tools svg *{fill:none!important;stroke:currentColor!important}'
     + '.sh-brand{display:inline-flex!important;align-items:center!important;gap:10px!important;min-width:0!important;flex:0 0 auto!important}'
@@ -131,6 +133,19 @@
 
     var tools = document.createElement('div');
     tools.className = 'sh-tools';
+
+    /* ٤) لوحة الأدوات (حجم الخط والتباين والألوان) — في نفس صف الأدوات، مش عايمة */
+    var a11ySlot = document.createElement('span');
+    a11ySlot.id = 'accessibility-slot';
+    tools.appendChild(a11ySlot);
+    if (!document.querySelector('script[data-a11y]')) {
+      var a11yS = document.createElement('script');
+      a11yS.src = '/miraj/sami-a11y.js?v=20261226a11y';
+      a11yS.defer = true;
+      a11yS.setAttribute('data-mount', 'accessibility-slot');
+      a11yS.setAttribute('data-a11y', '1');
+      document.body.appendChild(a11yS);
+    }
 
     // ١) الألوان
     var existing = null;
