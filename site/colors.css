@@ -342,7 +342,8 @@ sami-a11y{
 .stk-toast.on{opacity:1;transform:translateX(50%) translateY(0)}
 @media (max-width:600px){
   /* ٢٦ ديسمبر ٢٠٢٦: مابقاش سطر كامل بيلف حوالين الصفحة — بقى مجموعة على الشمال */
-  .stk{order:0;flex:0 0 auto;justify-content:flex-end;gap:6px;margin-inline-end:0}
+  /* ٢٦ ديسمبر ٢٠٢٦: أقصى الشمال في السطر العلوي (auto على جهة البداية في RTL بتدفعه للشمال)، ومن غير لفّ */
+  .stk{order:0;flex:0 0 auto;justify-content:flex-end;gap:6px;margin-inline-start:auto;margin-inline-end:0;flex-wrap:nowrap}
   .stk-b{width:42px;height:42px;min-width:42px;min-height:42px;border-radius:11px}
   .stk-b svg{width:19px;height:19px}
 }
