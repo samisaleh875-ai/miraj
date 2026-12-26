@@ -685,6 +685,11 @@ window.MIRAJ_SRC2 = window.MIRAJ_SRC2 || {
     }
     function loadWiki(title, lang) {
       if (!title) return Promise.resolve(null);
+      /* تطبيع عنوان ويكي مصدر: شيل لاحقة (قصيدة)/(شعر) وحوّل الأرقام العربية-الهندية */
+      var _rawTitle = String(title);
+      var _normTitle = _rawTitle.replace(/\s*\((?:قصيدة|شعر|قصيدة شعرية)\)\s*$/, '')
+        .replace(/[\u0660-\u0669]/g, function (d) { return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)); }).trim();
+      if (_normTitle) title = _normTitle;
       var host = 'https://' + (/^[a-z]{2,3}$/.test(lang || '') ? lang : 'ar') + '.wikisource.org';
       return wikiParse(host, title).then(function (t) {
         if (t) return t;
