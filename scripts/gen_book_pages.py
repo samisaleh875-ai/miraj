@@ -199,6 +199,7 @@ def main():
     ap.add_argument('--limit', type=int, default=10000)
     ap.add_argument('--offset', type=int, default=0)
     ap.add_argument('--lang', default='')
+    ap.add_argument('--ids-file', default='', help='ملف JSON فيه معرّفات (أو سجلات) لتوليد صفحاتها بالاسم')
     ap.add_argument('--report', default='')
     a = ap.parse_args()
 
@@ -218,7 +219,12 @@ def main():
         by_author.setdefault((row[2] or '').strip(), []).append((rid, (row[1] or '').strip()))
 
     seen = set(); made = 0; skipped_dup = 0; skipped_thin = 0
-    batch = cand[a.offset:a.offset + a.limit]
+    if a.ids_file:
+        raw = json.load(open(a.ids_file, encoding='utf-8'))
+        ids = [r[0] if isinstance(r, (list, tuple)) else (r.get('id') if isinstance(r, dict) else r) for r in raw]
+        batch = [(i, rows[i]) for i in ids if i in rows and i not in hidden]
+    else:
+        batch = cand[a.offset:a.offset + a.limit]
     for rid, row in batch:
         key = (norm(row[1]), norm(row[2]), (row[3] or ''))
         if key in seen:
@@ -236,7 +242,8 @@ def main():
         made += 1
     rep = {'candidates': len(cand), 'batch': len(batch), 'written': made,
            'skipped_duplicate': skipped_dup, 'skipped_thin': skipped_thin,
-           'offset': a.offset, 'limit': a.limit, 'lang': a.lang or 'all'}
+           'offset': a.offset, 'limit': a.limit, 'lang': a.lang or 'all',
+           'ids_file': bool(a.ids_file)}
     if a.report:
         json.dump(rep, open(a.report, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(json.dumps(rep, ensure_ascii=False))
