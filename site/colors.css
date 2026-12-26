@@ -304,3 +304,16 @@ footer{padding-bottom:12px}
    ============================================================ */
 html[data-jqt] header .bname{color:var(--s-brand)}
 html[data-jqt] header .lang #lsel{display:none}
+
+/* ============================================================
+   ١٥) زرار «Aa» العائم (sami-a11y): يبان في الوضعين ويبعد عن الحرف
+   الودجت بيقرأ متغيراته من --si-* وبيفضل ثابت، فبنصبغه من رموزنا
+   ============================================================ */
+sami-a11y{
+  --si-ink: var(--s-text);
+  --si-card: var(--s-surface);
+  --si-hd1: var(--s-brand);
+  --si-line: var(--s-border);
+  --sami-a11y-bottom: max(14px, env(safe-area-inset-bottom));
+  --sami-a11y-edge: 14px;
+}
