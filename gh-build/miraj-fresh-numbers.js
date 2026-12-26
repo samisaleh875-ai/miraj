@@ -29,10 +29,9 @@
     .then(function (c) {
       if (!c) return;
       var num = document.querySelector('.bc-num');
-      var worksN = (typeof c.works_visible === 'number') ? c.works_visible : c.visible;
-      if (num && typeof worksN === 'number') num.textContent = ar(worksN);
-      var recEl = document.getElementById('bcRecords'), dupEl = document.getElementById('bcDup');
-      if (recEl && typeof c.visible === 'number') recEl.textContent = ar(c.visible);
+      if (num && typeof c.visible === 'number') num.textContent = ar(c.visible);
+      var worksEl = document.getElementById('bcWorks'), dupEl = document.getElementById('bcDup');
+      if (worksEl && typeof c.works_visible === 'number') worksEl.textContent = ar(c.works_visible);
       if (dupEl && typeof c.display_hidden === 'number') dupEl.textContent = ar(c.display_hidden);
       var cells = document.querySelectorAll('.bc-grid b');
       /* «أقسام» = عدد كروت الأقسام المعروضة على الصفحة نفسها، مش مفتاح في الملف */
