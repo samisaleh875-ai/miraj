@@ -901,6 +901,19 @@ jobs:
               raise SystemExit('::error::colors.css مش متلزق في style.css')
           print('style.css', len(css), 'bytes · فيها منظومة الألوان')
           PY
+      - name: هيدر صفحات الكتاب — الأبيض القديم يمشي (من غير !important)
+        run: |
+          python3 - <<'PY'
+          import re, glob
+          pat = re.compile(r'(html\[data-jqt\][^{}]*header[^{}]*\{[^{}]*?)#fdf9ee!important')
+          n = 0
+          for p in glob.glob('out/**/*.css', recursive=True):
+              s = open(p, encoding='utf-8').read()
+              t = pat.sub(r'\1var(--s-brand)', s)
+              if t != s:
+                  open(p, 'w', encoding='utf-8').write(t); n += 1; print('patched', p)
+          print('css patched:', n)
+          PY
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
