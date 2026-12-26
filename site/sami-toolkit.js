@@ -205,12 +205,15 @@
     var btn = document.querySelector('form.tsearch button[aria-label="ابحث"]') ||
               document.querySelector('form.tsearch button');
     if (!q || !btn) return false;
-    q.style.setProperty('padding-inline-end', '44px', 'important');
+    /* في RTL بداية السطر = اليمين: الأيقونة على inline-start والنص ياخد مساحة منها */
+    q.style.setProperty('padding-inline-start', '44px', 'important');
     q.style.setProperty('padding-right', '44px', 'important');
-    btn.style.setProperty('left', 'auto', 'important');
+    q.style.setProperty('padding-inline-end', '8px', 'important');
+    q.style.setProperty('padding-left', '8px', 'important');
+    btn.style.setProperty('inset-inline-start', '6px', 'important');
     btn.style.setProperty('right', '6px', 'important');
-    btn.style.setProperty('inset-inline-start', 'auto', 'important');
-    btn.style.setProperty('inset-inline-end', '6px', 'important');
+    btn.style.setProperty('inset-inline-end', 'auto', 'important');
+    btn.style.setProperty('left', 'auto', 'important');
     btn.style.setProperty('position', 'absolute', 'important');
     btn.style.setProperty('top', '50%', 'important');
     btn.style.setProperty('transform', 'translateY(-50%)', 'important');
