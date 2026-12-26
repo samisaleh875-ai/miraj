@@ -1,3 +1,4 @@
 sami-colors.js
 book-static.js
 sami-toolkit.js
+sami-covers.js
