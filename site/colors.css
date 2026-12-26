@@ -297,3 +297,10 @@ header .nav a[aria-current="page"]{
    ============================================================ */
 footer{padding-bottom:12px}
 .sami-foot-apps{margin-top:-4px}
+
+/* ============================================================
+   ١٤) صفحات الكتاب (html[data-jqt]): الاسم على خلفية فاتحة
+   الاسم كان أبيض على أبيض — رجع ذهبي المِعراج، واللغة القديمة المخفية اتشالت
+   ============================================================ */
+html[data-jqt] header .bname{color:var(--s-brand)}
+html[data-jqt] header .lang #lsel{display:none}
