@@ -34,6 +34,9 @@
     + '.sc-grid button[aria-pressed="true"]{border-color:#0b5a46!important;box-shadow:0 0 0 2px #cfe6dc inset!important}'
     + '.sc-grid .sw{width:24px!important;height:24px!important;border-radius:50%!important;border:1px solid rgba(0,0,0,.18)!important}'
     + '.sc-reset{display:block!important;width:100%!important;font:700 15px/1.2 inherit!important;padding:10px!important;border-radius:12px!important;border:1px solid #d9d2c2!important;background:#faf7f0!important;color:#5d6470!important;cursor:pointer!important}'
+    + '.sc-x{flex:0 0 auto!important;width:40px!important;height:40px!important;min-width:40px!important;border-radius:50%!important;border:1px solid #d9d2c2!important;background:#faf7f0!important;color:#14202b!important;font:800 22px/1 inherit!important;cursor:pointer!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:0!important}'
+    + '.sc-x:hover{background:#efe9dc!important}'
+    + '.sc-head>div{flex:1 1 auto!important;min-width:0!important}'
     + '.sc-hide{display:none!important}'
     + 'body>.si-bar,body>.saminav,body>.sami-nav,body>.samiui-nav,.si-bar,.saminav,.samiui-nav{display:none!important}'
     + 'sami-a11y{display:none!important}'
@@ -77,7 +80,7 @@
     var panel = document.createElement('div');
     panel.className = 'sc-panel'; panel.hidden = true;
     panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'لون الموقع');
-    var head = '<div class="sc-head"><span class="sc-face" style="display:block;width:72px;height:72px;border-radius:16px;flex:0 0 auto;background-image:url(\'' + icon + '\');background-size:cover;background-position:center;border:1px solid #e2dccb"></span><div><b>' + name + '</b><small>اللون والوضع الليلي</small></div></div>';
+    var head = '<div class="sc-head"><span class="sc-face" style="display:block;width:72px;height:72px;border-radius:16px;flex:0 0 auto;background-image:url(\'' + icon + '\');background-size:cover;background-position:center;border:1px solid #e2dccb"></span><div><b>' + name + '</b><small>اللون والوضع الليلي</small></div><button type="button" class="sc-x" aria-label="إغلاق" title="إغلاق">✕</button></div>';
     var dn = '<div class="sc-dn"><button type="button" data-dn="light">نهاري</button><button type="button" data-dn="night">ليلي</button></div>';
     var fs = '<div class="sc-fs"><button type="button" data-fs="0">حجم عادي</button><button type="button" data-fs="1">أكبر</button><button type="button" data-fs="2">الأكبر</button></div>';
     var grid = '<div class="sc-grid">';
@@ -99,6 +102,7 @@
     }
     panel.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
+      if (b.classList.contains('sc-x')) { panel.hidden = true; setAria(false); return; }
       if (b.dataset.fs !== undefined) { fsi = parseInt(b.dataset.fs, 10); applyFont(); }
       else if (b.dataset.dn) apply(b.dataset.dn === 'night' ? 'night' : '');
       else if (b.dataset.id) apply(b.dataset.id);
