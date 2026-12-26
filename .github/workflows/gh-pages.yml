@@ -823,7 +823,8 @@ jobs:
                       s = s.replace('</head>', '<script src="/miraj/book-static.js" defer></script></head>', 1)
               # طقم أدوات الهيدر: رجوع/تقدم/أعلى/أسفل/مشاركة — على كل الصفحات
               if 'sami-toolkit.js' not in s:
-                  s = s.replace('</head>', '<script src="/miraj/sami-toolkit.js" defer></script></head>', 1)
+                  _tk = '/miraj/sami-toolkit.js?v=' + os.environ.get('GITHUB_RUN_NUMBER', '1')
+                  s = s.replace('</head>', '<script src="' + _tk + '" defer></script></head>', 1)
               if 'sami.mode' not in s and 'data-mode' not in s.split('</head>')[0]:
                   s = s.replace('<head>', '<head>' + BOOT, 1) if '<head>' in s else BOOT + s
               if s != o: write(p, s); n += 1
