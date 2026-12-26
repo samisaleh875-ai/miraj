@@ -22,6 +22,8 @@ def main():
     for p in glob.glob(os.path.join(a.out, 'books-index*.json')):
         try: d = json.load(open(p, encoding='utf-8'))
         except Exception: continue
+        if isinstance(d, dict): d = list(d.values())
+        if not isinstance(d, list): continue
         for r in d:
             if isinstance(r, list) and len(r) > 3:
                 cat_of[r[0]] = r[3]
