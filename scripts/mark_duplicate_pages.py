@@ -23,9 +23,17 @@ def main():
 
     idx = {}
     known = set()
-    for p in glob.glob(os.path.join(a.out, 'books-index*.json')):
-        try: d = json.load(open(p, encoding='utf-8'))
-        except Exception: continue
+    for p in sorted(glob.glob(os.path.join(a.out, 'books-index*.json'))):
+        try:
+            d = json.load(open(p, encoding='utf-8'))
+        except Exception as e:
+            print('تخطّي %s — مش JSON صالح (%s)' % (os.path.basename(p), str(e)[:60]))
+            continue
+        if isinstance(d, dict):
+            d = list(d.values())
+        if not isinstance(d, list):
+            print('تخطّي %s — نوع مش متوقع (%s)' % (os.path.basename(p), type(d).__name__))
+            continue
         for r in d:
             if isinstance(r, list) and len(r) > 1:
                 known.add(r[0])
