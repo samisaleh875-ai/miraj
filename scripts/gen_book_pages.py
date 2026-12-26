@@ -146,7 +146,8 @@ def build_page(rid, row, extra, base, author_books, base_url=''):
 
     import urllib.parse as _u
     acts = ['<a class="btn" href="%s/#/search/%s">ابحث عنه في المكتبة</a>' % (base, _u.quote(title, safe=''))]
-    if url:
+    _is_aco = bool(re.match(r'^(?:[a-z]+_aco\d+|aco_.+)$', rid))
+    if url and not _is_aco:
         acts.append('<a class="btn alt" href="%s" rel="noopener nofollow">صفحة الكتاب في المصدر</a>' % E(url))
     acts.append('<a class="btn alt" href="%s/">تصفّح المكتبة</a>' % base)
 
@@ -176,6 +177,7 @@ def build_page(rid, row, extra, base, author_books, base_url=''):
             '<h1 dir="auto">%s</h1>'
             '<p class="mut" dir="auto">%s</p>'
             '<p dir="auto">%s</p>'
+            '%s'
             '<div class="acts">%s</div>'
             '%s'
             '<footer>مِعراج مكتبة رقمية مجانية للقراءة والتحميل. بيانات هذا الكتاب من %s.</footer>'
@@ -183,7 +185,7 @@ def build_page(rid, row, extra, base, author_books, base_url=''):
         E(title), E(author), E(meta_desc), base_url.rstrip('/'), E(rid),
         E(title), E(author), E(meta_desc), base_url.rstrip('/'),
         CSS, base, E(title), E(short), E(body_desc),
-        ''.join(acts), rel, E(src_ar or 'مصدره المذكور'), json.dumps(ld, ensure_ascii=False))
+        ('<p class="mut" style="color:#e0b84a">المصدر الأصلي مش متاح حاليًا — الكتاب متاح للقراءة من المكتبة.</p>' if _is_aco else ''), ''.join(acts), rel, E(src_ar or 'مصدره المذكور'), json.dumps(ld, ensure_ascii=False))
 
 def main():
     ap = argparse.ArgumentParser()
