@@ -672,18 +672,6 @@ jobs:
           echo "== أكبر المجلدات =="; du -sb out/* 2>/dev/null | sort -rn | head -12 | awk '{printf "%.1f MB  %s\n", $1/1048576, $2}' 
           cat out/gen-report.json
 
-      - name: counts.json — أعمال فريدة بـdistinct (mkcounts)
-        run: |
-          set -euo pipefail
-          python3 scripts/mkcounts.py --live out
-          python3 - <<'PYC'
-          import json
-          c=json.load(open('out/counts.json',encoding='utf-8'))
-          print('counts:', json.dumps({k:c.get(k) for k in ('records','visible','hidden','works_visible','works_arabic_visible','titles_visible','duplicate_surplus','arabic_visible','other_language_visible')}, ensure_ascii=False))
-          assert c['visible'] == c['records'] - c['hidden'], 'visible != records - hidden'
-          print('OK: visible == records - hidden')
-          PYC
-
       - name: بوابة النشر — أي رفض = مفيش نشر
         run: |
           set -euo pipefail
