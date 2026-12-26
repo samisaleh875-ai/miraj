@@ -54,4 +54,13 @@ document.addEventListener('submit',function(e){ var f=e.target; if(!f||!f.queryS
   var q=f.querySelector('#q')||f.querySelector('input[name=q]')||f.querySelector('input[type=search]');
   if(!q) return; e.preventDefault(); e.stopPropagation(); run(q.value); },true);
 document.addEventListener('DOMContentLoaded',bind); window.addEventListener('load',bind);
+function fromUrl(){
+  var q=null;
+  try{ q=new URLSearchParams(location.search).get('q'); }
+  catch(e){ var m=location.search.match(/[?&]q=([^&]*)/); if(m) q=decodeURIComponent(m[1].replace(/\+/g,' ')); }
+  if(!q) return; q=String(q).replace(/^\s+|\s+$/g,''); if(q.length<2) return;
+  var inp=document.querySelector('input[type=search],input[name=q],#q'); if(inp) inp.value=q;
+  run(q);
+}
+document.addEventListener('DOMContentLoaded',fromUrl); window.addEventListener('load',fromUrl);
 })();
