@@ -4,6 +4,9 @@
    الاختيار بيتحفظ على جهاز الزائر في sami.mode. */
 (function () {
   'use strict';
+  /* الصفحات بتحمّل sami-colors.js أكتر من مرة — نشتغل مرة واحدة بس */
+  if (window.__samiColorsBooted) return;
+  window.__samiColorsBooted = 1;
 
   var KEY = 'sami.mode';
   var root = document.documentElement;
