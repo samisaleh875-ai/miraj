@@ -276,3 +276,14 @@ header .nav a[aria-current="page"]{
   .sc-colorbtn{width:38px;height:38px;min-width:38px;min-height:38px;border-radius:10px}
   .sc-colorbtn svg{width:19px;height:19px}
 }
+
+/* ============================================================
+   ١٢) الهيدر على الشاشات الصغيرة: من غير زنقة
+   زرار التثبيت مش مكانه في هيدر صفحات الكتاب — الاسم بيفضل كامل
+   ============================================================ */
+@media (max-width:600px){
+  header .bar{flex-wrap:wrap;row-gap:8px;column-gap:6px}
+  header .bar .brand{flex:0 1 auto;min-width:0}
+  header .bar .fsz,header .bar .lang,header .bar .sc-colorbtn{flex:0 0 auto}
+  header .bar .tools{gap:4px}
+}
