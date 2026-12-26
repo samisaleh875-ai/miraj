@@ -652,7 +652,7 @@ jobs:
       - name: دمج دفعات الكتب الجديدة (ويكيسورس + أرشيف الإنترنت)
         run: |
           set -euo pipefail
-          for f in out/data/new/ws_batch1_records.json out/data/new/ws_batch_other_records.json out/data/new/ia_batch_big_records.json out/data/new/ia_batch_hijri_records.json; do
+          for f in out/data/new/ws_batch1_records.json out/data/new/ws_batch_other_records.json out/data/new/ia_batch_big_records.json out/data/new/ia_batch_hijri_records.json out/data/new/ia_batch3_records.json; do
             if [ -f "$f" ]; then python3 scripts/merge_miraj.py --live out --records "$f"; fi
           done
 
@@ -660,6 +660,15 @@ jobs:
         run: |
           set -euo pipefail
           python3 scripts/rebuild_index.py out --parts 16
+
+      - name: توليد صفحات الكتب — الدفعة الأولى (١٠ آلاف عربي)
+        run: |
+          set -euo pipefail
+          python3 scripts/gen_book_pages.py --meta out/data/meta --out out \
+            --books out/data/books.json --years site/data/ia-years.json \
+            --limit 10000 --offset 0 --lang ar --report out/gen-report.json
+          echo "صفحات book/: $(find out/book -name index.html | wc -l)"
+          cat out/gen-report.json
 
       - name: بوابة النشر — أي رفض = مفيش نشر
         run: |
