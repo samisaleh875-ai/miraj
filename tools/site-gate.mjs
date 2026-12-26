@@ -159,7 +159,8 @@ function numbersCheck() {
       const r = await fetch(m[1] + 'counts.json?v=' + Date.now(), { cache: 'no-store' });
       if (r.ok) {
         const c = await r.json();
-        out.jsonTotal = typeof c.visible === 'number' ? c.visible : null;
+        // ٢٦ ديسمبر ٢٠٢٦: الرقم الكبير بقى «المتاح للقراءة» مش إجمالي السجلات
+        out.jsonTotal = typeof c.readable === 'number' ? c.readable : (typeof c.visible === 'number' ? c.visible : null);
         if (out.total !== null && out.jsonTotal !== null && out.jsonTotal !== out.total) {
           out.problems.push('\u0627\u0644\u0625\u062c\u0645\u0627\u0644\u064a \u0627\u0644\u0645\u0639\u0631\u0648\u0636 ' + out.total + ' \u2260 counts.json ' + out.jsonTotal);
         }
