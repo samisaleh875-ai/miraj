@@ -1946,3 +1946,14 @@ body.miraj-category-page .crow button{min-height:38px!important;display:inline-f
 .miraj-color-options button[aria-pressed="true"]{outline:2px solid var(--gold2);outline-offset:1px}
 .miraj-color-options i{display:block;width:17px;height:17px;flex:0 0 17px;border-radius:50%;border:1px solid #0002}
 @media(max-width:560px){.miraj-color-button{width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important}.miraj-color-panel{inset-inline-end:auto!important;inset-inline-start:0!important}}
+
+/* ٢٦ ديسمبر ٢٠٢٦ — أيقونة البحث في الهيدر كانت راكبة على أول حرف من النص:
+   تثبيت الزرار على حافة الحقل + مساحة للنص في الاتجاهين. */
+header.top .sbox, header.top .tsearch, #topSearch{position:relative}
+header.top button[aria-label="ابحث"]{
+  position:absolute!important;
+  inset-inline-start:auto!important; inset-inline-end:6px!important;
+  left:auto!important; right:6px!important;
+  top:50%!important; transform:translateY(-50%)!important;
+}
+header.top #q, header.top .sbox input{padding-inline-end:44px!important}
