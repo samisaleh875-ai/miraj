@@ -683,6 +683,24 @@ jobs:
             --base-url https://samisaleh875-ai.github.io/miraj --report out/gen-report-gal.json
           cat out/gen-report-gal.json
 
+      - name: تعبئة الأقسام الفاضية — ١٠٠ كتاب على الأقل لكل قسم
+        run: |
+          set -euo pipefail
+          python3 scripts/pick_cat_ids.py out --per 100 --out /tmp/cat-ids.json
+          if [ -s /tmp/cat-ids.json ]; then
+            python3 scripts/gen_book_pages.py --meta out/data/meta --out out \
+              --books out/data/books.json --years site/data/ia-years.json \
+              --ids-file /tmp/cat-ids.json \
+              --base-url https://samisaleh875-ai.github.io/miraj --report out/gen-report-cats.json
+            cat out/gen-report-cats.json
+          fi
+          echo "صفحات book بعد التعبئة: $(find out/book -name index.html | wc -l)"
+
+      - name: رقم «متاح للقراءة الآن» + تحويل السلاش في 404
+        run: |
+          set -euo pipefail
+          python3 scripts/mark_readable.py out
+
       - name: أغلفة حقيقية — قياس كل غلاف ورفض الفاضي
         run: |
           python3 -m pip install --quiet --disable-pip-version-check pillow
