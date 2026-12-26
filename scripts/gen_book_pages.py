@@ -158,6 +158,8 @@ def build_page(rid, row, extra, base, author_books, base_url=''):
         ld["genre"] = cat_ar
     if lic:
         ld["license"] = lic_ar
+    if year:
+        ld["datePublished"] = str(year)
 
     return ('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
@@ -182,6 +184,7 @@ def main():
     ap.add_argument('--out', required=True)
     ap.add_argument('--books', default='')
     ap.add_argument('--hidden', default='')
+    ap.add_argument('--years', default='')
     ap.add_argument('--base', default='/miraj')
     ap.add_argument('--base-url', default='https://miraj-7ng.pages.dev')
     ap.add_argument('--limit', type=int, default=10000)
@@ -192,6 +195,7 @@ def main():
 
     hidden = set(json.load(open(a.hidden, encoding='utf-8'))) if a.hidden and os.path.exists(a.hidden) else set()
     extra = json.load(open(a.books, encoding='utf-8')) if a.books and os.path.exists(a.books) else {}
+    years = json.load(open(a.years, encoding='utf-8')) if a.years and os.path.exists(a.years) else {}
     rows = load_shards(a.meta)
     cand = []
     for rid, row in rows.items():
@@ -211,7 +215,10 @@ def main():
         if key in seen:
             skipped_dup += 1; continue
         seen.add(key)
-        html_text = build_page(rid, row, extra.get(rid), a.base, by_author, a.base_url)
+        ex = dict(extra.get(rid) or {})
+        if rid in years and not ex.get('y'):
+            ex['y'] = years[rid]
+        html_text = build_page(rid, row, ex, a.base, by_author, a.base_url)
         if html_text is None:
             skipped_thin += 1; continue
         d = os.path.join(a.out, 'book', rid)
