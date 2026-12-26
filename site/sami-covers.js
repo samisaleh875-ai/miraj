@@ -97,7 +97,12 @@
     h.textContent = 'كتب القسم — بأغلفتها';
     var sub = document.createElement('p');
     sub.className = 'cr-sub';
-    sub.textContent = 'ابدأ من هنا مباشرة: غلاف الكتاب يفتح صفحته للقراءة أو التحميل.';
+    sub.textContent = 'أول ' + list.length + ' كتابًا بأغلفة حقيقية — الغلاف يفتح صفحة الكتاب للقراءة أو التحميل.';
+    // الرقم القديم «N كتابًا من هذا القسم» بيكذّب الرفّ — بيتشال
+    var stale = [].slice.call(main.querySelectorAll('p, div, span')).filter(function (e) {
+      return e.children.length === 0 && /كتابًا من هذا القسم|كتاب من هذا القسم/.test(e.textContent || '');
+    });
+    stale.forEach(function (e) { e.style.display = 'none'; });
     var grid = document.createElement('div');
     grid.className = 'cr-grid';
     list.forEach(function (b) { grid.appendChild(card(b)); });
