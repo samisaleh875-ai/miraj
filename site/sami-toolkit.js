@@ -197,26 +197,16 @@
   }
 })();
 
-/* ٢٦ ديسمبر ٢٠٢٦ — أيقونة البحث في الهيدر كانت راكبة على النص (left بيكسب على right).
-   بنظبطها بالستايل المباشر بـimportant لأن ورقة البناء بتتحمّل بعدنا. */
+/* ٢٦ ديسمبر ٢٠٢٦ — أيقونة البحث في الهيدر كانت راكبة على أول حرف من النص.
+   القياس على الحيّ: الحقل #hq جوّه form.tsearch، والأيقونة على حافة الفورم اليمين،
+   وpadding الحقل 13px فالنص يبدأ تحت الأيقونة. الحل: مساحة 44px لبداية النص. */
 (function () {
   function fixSearch() {
-    var q = document.getElementById('q');
-    var btn = document.querySelector('form.tsearch button[aria-label="ابحث"]') ||
-              document.querySelector('form.tsearch button');
-    if (!q || !btn) return false;
-    /* في RTL بداية السطر = اليمين: الأيقونة على inline-start والنص ياخد مساحة منها */
-    q.style.setProperty('padding-inline-start', '44px', 'important');
-    q.style.setProperty('padding-right', '44px', 'important');
-    q.style.setProperty('padding-inline-end', '8px', 'important');
-    q.style.setProperty('padding-left', '8px', 'important');
-    btn.style.setProperty('inset-inline-start', '6px', 'important');
-    btn.style.setProperty('right', '6px', 'important');
-    btn.style.setProperty('inset-inline-end', 'auto', 'important');
-    btn.style.setProperty('left', 'auto', 'important');
-    btn.style.setProperty('position', 'absolute', 'important');
-    btn.style.setProperty('top', '50%', 'important');
-    btn.style.setProperty('transform', 'translateY(-50%)', 'important');
+    var f = document.querySelector('form.tsearch');
+    var inp = f ? f.querySelector('input') : document.getElementById('hq');
+    if (!inp) return false;
+    inp.style.setProperty('padding-inline-start', '44px', 'important');
+    inp.style.setProperty('padding-right', '44px', 'important');
     return true;
   }
   fixSearch();
