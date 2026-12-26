@@ -58,9 +58,14 @@ except Exception as _e:
 print('فهرس احتياطي: %d قسم' % len(idx_by_cat))
 
 
+def arn(n):
+    return ('{:,}'.format(int(n)).replace(',', '\u066c')
+            .translate(str.maketrans('0123456789', '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669')))
+
+
 def card(b):
     t = html.escape((b.get('t') or '').strip() or 'بدون عنوان')
-    a = html.escape((b.get('a') or b.get('ae') or '').strip())
+    a = html.escape((b.get('a') or b.get('ae') or '').strip() or 'غير منسوب')
     return (f'<a class="card" href="/miraj/book/{html.escape(b["id"])}.html">'
             f'<span class="t">{t}</span><span class="a">{a}</span></a>')
 
@@ -115,7 +120,7 @@ for slug, name in CAT_NAMES.items():
             continue
     items = by_cat.get(slug) or idx_by_cat.get(slug, [])
     if items:
-        lead = f'{len(items):,} كتاب في قسم {name}.'
+        lead = f'{arn(len(items))} كتاب في قسم {name}.'
         body = '<div class="pg-grid">\n' + '\n'.join(card(b) for b in items[:120]) + '\n</div>'
         if len(items) > 120:
             body += f'<p class="lead">وباقي الكتب في صفحة القسم الكاملة.</p>'
