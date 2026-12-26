@@ -745,6 +745,49 @@ jobs:
 
           io.open(os.path.join(OUT, 'covers.json'), 'w', encoding='utf-8').write(
               json.dumps(picked, ensure_ascii=False))
+          # ---- أغلفة صفحات الأقسام: من روابط الكتب اللي في كل صفحة قسم ----
+          import glob, re
+          by_title = {}
+          for rec in idx:
+              if isinstance(rec, list) and len(rec) >= 7 and rec[5] == 'ia' and rec[1] and rec[2]:
+                  by_title.setdefault(str(rec[1]).strip(), str(rec[0]))
+          cache = {c['id']: c for c in picked}
+          budget = [140]
+          by_cat = {}
+          for f in sorted(glob.glob(os.path.join(OUT, 'cat', '*.html'))):
+              key = os.path.basename(f)[:-5]
+              try:
+                  html = io.open(f, encoding='utf-8').read()
+              except Exception:
+                  continue
+              titles = re.findall(r'<li><a href="/miraj/book/[^"]+">([^<]+)</a>', html)
+              row = []
+              for t in titles:
+                  t = t.strip()
+                  bid = by_title.get(t)
+                  if not bid: continue
+                  if bid in cache:
+                      c = cache[bid]
+                  else:
+                      if budget[0] <= 0: continue
+                      budget[0] -= 1
+                      url = 'https://archive.org/services/img/' + bid
+                      try:
+                          white, sd, orange, band = measure(url)
+                      except Exception:
+                          continue
+                      if white > 0.85 or sd < 12 or orange > 0.04:
+                          cache[bid] = None
+                          continue
+                      c = {'id': bid, 't': t, 'a': '', 'c': url, 'w': round(white, 3), 'sd': round(sd, 1), 'o': round(orange, 3)}
+                      cache[bid] = c
+                  if not c: continue
+                  row.append({'id': c['id'], 't': c['t'], 'a': c.get('a', ''), 'c': c['c']})
+                  if len(row) >= 12: break
+              if row: by_cat[key] = row
+          io.open(os.path.join(OUT, 'covers-by-cat.json'), 'w', encoding='utf-8').write(
+              json.dumps(by_cat, ensure_ascii=False))
+          print('covers-by-cat.json: أقسام', len(by_cat), '— قياسات مستهلكة', 140 - budget[0])
           print('covers.json: قبلنا', len(picked), 'ورفضنا', len(rejected))
           for r in rejected[:10]: print('  رفض:', r)
           for c in picked: print('  غلاف:', c['id'], 'white=', c['w'], 'sd=', c['sd'], 'orange=', c['o'])
