@@ -652,7 +652,9 @@ jobs:
       - name: دمج دفعات الكتب الجديدة (ويكيسورس + أرشيف الإنترنت)
         run: |
           set -euo pipefail
-          for f in out/data/new/ws_batch1_records.json out/data/new/ws_batch_other_records.json out/data/new/ia_batch_big_records.json out/data/new/ia_batch_hijri_records.json out/data/new/ia_batch3_records.json; do
+          mkdir -p out/data/new
+          cp -f site/data/new/gal_batch_records.json out/data/new/ 2>/dev/null || true
+          for f in out/data/new/ws_batch1_records.json out/data/new/ws_batch_other_records.json out/data/new/ia_batch_big_records.json out/data/new/ia_batch_hijri_records.json out/data/new/ia_batch3_records.json out/data/new/gal_batch_records.json; do
             if [ -f "$f" ]; then python3 scripts/merge_miraj.py --live out --records "$f"; fi
           done
 
