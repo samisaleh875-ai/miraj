@@ -120,10 +120,17 @@ for slug, name in CAT_NAMES.items():
             continue
     items = by_cat.get(slug) or idx_by_cat.get(slug, [])
     if items:
-        lead = f'{arn(len(items))} كتاب في قسم {name}.'
-        body = '<div class="pg-grid">\n' + '\n'.join(card(b) for b in items[:120]) + '\n</div>'
-        if len(items) > 120:
-            body += f'<p class="lead">وباقي الكتب في صفحة القسم الكاملة.</p>'
+        shown = items[:120]
+        if len(items) > len(shown):
+            lead = (f'أول {arn(len(shown))} من {arn(len(items))} كتاب في قسم {name}. '
+                    f'الباقي في <a href="/miraj/library">المكتبة الكاملة</a> بالبحث.')
+        else:
+            lead = f'{arn(len(items))} كتاب في قسم {name}.'
+        body = '<div class="pg-grid">\n' + '\n'.join(card(b) for b in shown) + '\n</div>'
+        if len(items) > len(shown):
+            body += ('<p class="lead">الصفحة دي بتعرض أول %s كتاب من %s. '
+                     'للباقي استخدم <a href="/miraj/library">المكتبة الكاملة</a> وابحث باسم القسم.</p>'
+                     % (arn(len(shown)), arn(len(items))))
     else:
         lead = f'قسم {name} لسه بيتبني — مفيش كتب منشورة فيه على النسخة دي لحد الآن.'
         body = ('<p class="lead">تقدر تتفرّج على الأقسام المليانة من '
