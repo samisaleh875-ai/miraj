@@ -821,6 +821,9 @@ jobs:
                   s = re.sub(r'<button\b[^>]*id="inst"[^>]*>.*?</button>', '', s, flags=re.S)
                   if 'book-static.js' not in s:
                       s = s.replace('</head>', '<script src="/miraj/book-static.js" defer></script></head>', 1)
+              # طقم أدوات الهيدر: رجوع/تقدم/أعلى/أسفل/مشاركة — على كل الصفحات
+              if 'sami-toolkit.js' not in s:
+                  s = s.replace('</head>', '<script src="/miraj/sami-toolkit.js" defer></script></head>', 1)
               if 'sami.mode' not in s and 'data-mode' not in s.split('</head>')[0]:
                   s = s.replace('<head>', '<head>' + BOOT, 1) if '<head>' in s else BOOT + s
               if s != o: write(p, s); n += 1
@@ -890,7 +893,7 @@ jobs:
           print('شريط تنقل في', nav_pages, 'صفحة')
 
           # ٥) تأكيد إن اللي لازم يكسب موجود فعلًا في المخرجات
-          must = ['sami-colors.js', 'book-static.js']
+          must = ['sami-colors.js', 'book-static.js', 'sami-toolkit.js']
           for f in must:
               t = read(os.path.join(OUT, f)) if os.path.isfile(os.path.join(OUT, f)) else ''
               print(f, len(t), 'bytes')
