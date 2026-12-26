@@ -29,13 +29,16 @@
     .then(function (c) {
       if (!c) return;
       var num = document.querySelector('.bc-num');
-      if (num && typeof c.visible === 'number') num.textContent = ar(c.visible);
+      var worksN = (typeof c.works_visible === 'number') ? c.works_visible : c.visible;
+      if (num && typeof worksN === 'number') num.textContent = ar(worksN);
+      var recEl = document.getElementById('bcRecords'), dupEl = document.getElementById('bcDup');
+      if (recEl && typeof c.visible === 'number') recEl.textContent = ar(c.visible);
+      if (dupEl && typeof c.display_hidden === 'number') dupEl.textContent = ar(c.display_hidden);
       var cells = document.querySelectorAll('.bc-grid b');
       /* «أقسام» = عدد كروت الأقسام المعروضة على الصفحة نفسها، مش مفتاح في الملف */
       var shownCats = document.querySelectorAll('.catcard').length;
       var catsN = shownCats || null;
-      var vals = [c.arabic_visible, c.other_language_visible,
-        (typeof c.works_visible === 'number' ? c.works_visible : c.works), catsN];
+      var vals = [c.arabic_visible, c.other_language_visible, catsN];
       for (var i = 0; i < cells.length && i < vals.length; i++) {
         if (typeof vals[i] === 'number') cells[i].textContent = ar(vals[i]);
       }
