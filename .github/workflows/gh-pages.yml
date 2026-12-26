@@ -707,6 +707,88 @@ jobs:
                   open(f, 'w', encoding='utf-8').write(s); n += 1
           print('بصمة البناء:', bid, '— صفحات:', n)
           PYEOF
+      # ٢٦ ديسمبر ٢٠٢٦ — منظومة الألوان الجديدة + صفحات الكتاب الثابتة + إصلاح البناء
+      - name: منظومة الألوان (فاتح/غامق/تلقائي) + صفحات الكتاب الثابتة + ملفات لازم تكسب
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import glob, io, os, re, shutil
+
+          OUT = 'out'
+          def read(p):
+              with io.open(p, encoding='utf-8', errors='replace') as f: return f.read()
+          def write(p, s):
+              d = os.path.dirname(p)
+              if d and not os.path.isdir(d): os.makedirs(d)
+              with io.open(p, 'w', encoding='utf-8') as f: f.write(s)
+
+          # ١) ملفات مستثناة من قاعدة «نملأ الناقص بس» — أسماء صريحة، مفيش *
+          listed = []
+          if os.path.isfile('site/deploy-overwrite.txt'):
+              for ln in read('site/deploy-overwrite.txt').splitlines():
+                  ln = ln.strip()
+                  if ln and not ln.startswith('#'): listed.append(ln)
+          for rel in listed:
+              src = os.path.join('site', rel)
+              if os.path.isfile(src):
+                  write(os.path.join(OUT, rel), read(src))
+                  print('كسب على اللايف:', rel)
+              else:
+                  print('::warning::مش موجود في site/:', rel)
+
+          # ٢) colors.css بيتلزق في آخر style.css + شيل قواعد زر الألوان القديمة
+          css_src = 'site/colors.css'
+          if os.path.isfile(css_src) and os.path.isfile(os.path.join(OUT, 'style.css')):
+              base = read(os.path.join(OUT, 'style.css'))
+              keep, skip = [], 0
+              for ln in base.splitlines():
+                  if skip:
+                      if '}' in ln: skip = 0
+                      continue
+                  if 'sc-colorbtn' in ln:
+                      if '}' not in ln: skip = 1
+                      continue
+                  keep.append(ln)
+              write(os.path.join(OUT, 'style.css'), '\n'.join(keep) + '\n\n' + read(css_src))
+              print('colors.css اتلزق في style.css')
+
+          # ٣) sami-colors.css القديم يتفرّغ
+          if os.path.isfile(os.path.join(OUT, 'sami-colors.css')):
+              write(os.path.join(OUT, 'sami-colors.css'), '/* replaced by colors.css */\n')
+
+          # ٤) الصفحات: بوت الوضع، مسح السمات القديمة، كاش جديد، صفحة كتاب ثابتة
+          BOOT = ('<script>(function(){try{var m=localStorage.getItem("sami.mode")||"dark";'
+                  'var l=(m==="auto")?(window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches):(m==="light");'
+                  'document.documentElement.setAttribute("data-mode",l?"light":"dark");}catch(e){}})();</script>')
+          n = 0
+          for p in glob.glob(OUT + '/**/*.html', recursive=True):
+              s = read(p); o = s
+              s = re.sub(r'<html\b[^>]*>', lambda m: re.sub(r'\s(?:data-theme|data-color|data-jqt)="[^"]*"', '', m.group(0)), s, count=1)
+              s = s.replace('color:#0f2a2e', 'color:var(--s-text)')
+              s = re.sub(r'style\.css\?v=[0-9a-zA-Z._-]+', 'style.css?v=20261226colors', s)
+              rel = os.path.relpath(p, OUT)
+              if rel.startswith('book/'):
+                  # هيدر الصفحة الثابت بيحقن أيقونة براند تانية وزرار ألوان قديم — نشيله
+                  s = re.sub(r'<script\b[^>]*src="[^"]*sami-header\.js[^"]*"[^>]*>\s*</script>', '', s)
+                  s = re.sub(r'<script\b[^>]*src="[^"]*app\.js[^"]*"[^>]*>\s*</script>', '', s)
+                  if 'book-static.js' not in s:
+                      s = s.replace('</head>', '<script src="/miraj/book-static.js" defer></script></head>', 1)
+              if 'sami.mode' not in s and 'data-mode' not in s.split('</head>')[0]:
+                  s = s.replace('<head>', '<head>' + BOOT, 1) if '<head>' in s else BOOT + s
+              if s != o: write(p, s); n += 1
+          print('صفحات اتعدّلت:', n)
+
+          # ٥) تأكيد إن اللي لازم يكسب موجود فعلًا في المخرجات
+          must = ['sami-colors.js', 'book-static.js']
+          for f in must:
+              t = read(os.path.join(OUT, f)) if os.path.isfile(os.path.join(OUT, f)) else ''
+              print(f, len(t), 'bytes')
+              if len(t) < 100: raise SystemExit('::error::' + f + ' مش في المخرجات')
+          css = read(os.path.join(OUT, 'style.css'))
+          if '--s-mode' not in css and 'data-mode="light"' not in css and 'html[data-mode' not in css:
+              raise SystemExit('::error::colors.css مش متلزق في style.css')
+          print('style.css', len(css), 'bytes · فيها منظومة الألوان')
+          PY
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
