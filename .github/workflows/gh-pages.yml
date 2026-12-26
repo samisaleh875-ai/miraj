@@ -14,6 +14,7 @@ on:
       - 'site/**'
       - 'gh-overlay/**'
       - 'gh-build/**'
+      - 'scripts/**'
       - 'extra-gh.tar.gz'
   workflow_dispatch:
 
