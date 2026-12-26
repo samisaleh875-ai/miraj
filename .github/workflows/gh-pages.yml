@@ -652,7 +652,7 @@ jobs:
       - name: دمج دفعات الكتب الجديدة (ويكيسورس + أرشيف الإنترنت)
         run: |
           set -euo pipefail
-          for f in out/data/new/ws_batch1_records.json out/data/new/ws_batch_other_records.json out/data/new/ia_batch_big_records.json out/data/new/ia_batch_hijri_records.json out/data/new/ia_batch3_records.json; do
+          for f in out/data/new/ws_batch1_records.json out/data/new/ws_batch_other_records.json out/data/new/ia_batch_big_records.json out/data/new/ia_batch_hijri_records.json; do
             if [ -f "$f" ]; then python3 scripts/merge_miraj.py --live out --records "$f"; fi
           done
 
@@ -803,6 +803,20 @@ jobs:
                   s = s.replace('<head>', '<head>' + BOOT, 1) if '<head>' in s else BOOT + s
               if s != o: write(p, s); n += 1
           print('صفحات اتعدّلت:', n)
+
+          # ٦) كتلة window.MIRAJ_SRCURL كانت بتبدأ من غير <script> فاتحة — فتظهر كنص على الصفحة
+          src_fixed = 0
+          for p in glob.glob(OUT + '/**/*.html', recursive=True):
+              s2 = read(p)
+              i = s2.find('window.MIRAJ_SRCURL')
+              if i < 0: continue
+              head = s2[:i]
+              if head.rfind('<script') > head.rfind('</script>'):
+                  continue
+              s2 = s2[:i] + '<script>' + s2[i:]
+              write(p, s2)
+              src_fixed += 1
+          print('MIRAJ_SRCURL اتقفل في سكريبت:', src_fixed, 'صفحة')
 
           # ٦) شريط تنقل ثابت في كل صفحة (لينكات عادية، من غير app.js)
           NAV_ITEMS = [('/miraj/', 'الرئيسية'), ('/miraj/library', 'المكتبة'), ('/miraj/sections', 'الأقسام'),
