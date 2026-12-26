@@ -28,16 +28,23 @@
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (c) {
       if (!c) return;
+      /* ٢٦ ديسمبر ٢٠٢٦ — الرقم الكبير = اللي الزائر يقدر يفتحه فعلًا (readable)، مش كل سجل عندنا.
+         وكل الأرقام دي بتتحسب في scripts/rebuild_index.py --counts-only من الفهرس + readable-ids. */
       var num = document.querySelector('.bc-num');
-      if (num && typeof c.visible === 'number') num.textContent = ar(c.visible);
+      if (num && typeof c.readable === 'number') num.textContent = ar(c.readable);
       var worksEl = document.getElementById('bcWorks'), dupEl = document.getElementById('bcDup');
+      var allEl = document.getElementById('bcAll');
       if (worksEl && typeof c.works_visible === 'number') worksEl.textContent = ar(c.works_visible);
       if (dupEl && typeof c.display_hidden === 'number') dupEl.textContent = ar(c.display_hidden);
+      if (allEl && typeof c.visible === 'number') allEl.textContent = ar(c.visible);
+      /* الرقم الكبير بقى هو نفسه «متاح للقراءة»، فالسطر المكرر بيتشال */
+      var rd = document.querySelector('.bc-read');
+      if (rd) rd.style.display = 'none';
       var cells = document.querySelectorAll('.bc-grid b');
       /* «أقسام» = عدد كروت الأقسام المعروضة على الصفحة نفسها، مش مفتاح في الملف */
       var shownCats = document.querySelectorAll('.catcard').length;
       var catsN = shownCats || null;
-      var vals = [c.arabic_visible, c.other_language_visible, catsN];
+      var vals = [c.arabic_readable, c.other_language_readable, catsN];
       for (var i = 0; i < cells.length && i < vals.length; i++) {
         if (typeof vals[i] === 'number') cells[i].textContent = ar(vals[i]);
       }
