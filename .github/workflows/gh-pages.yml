@@ -679,7 +679,8 @@ jobs:
           set -euo pipefail
           python3 scripts/gen_book_pages.py --meta out/data/meta --out out \
             --books out/data/books.json --years site/data/ia-years.json \
-            --ids-file site/data/new/gal_batch_records.json --report out/gen-report-gal.json
+            --ids-file site/data/new/gal_batch_records.json \
+            --base-url https://samisaleh875-ai.github.io/miraj --report out/gen-report-gal.json
           cat out/gen-report-gal.json
 
       - name: بوابة النشر — أي رفض = مفيش نشر
