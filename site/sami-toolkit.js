@@ -196,3 +196,28 @@
     start();
   }
 })();
+
+/* ٢٦ ديسمبر ٢٠٢٦ — أيقونة البحث في الهيدر كانت راكبة على النص (left بيكسب على right).
+   بنظبطها بالستايل المباشر بـimportant لأن ورقة البناء بتتحمّل بعدنا. */
+(function () {
+  function fixSearch() {
+    var q = document.getElementById('q');
+    var btn = document.querySelector('form.tsearch button[aria-label="ابحث"]') ||
+              document.querySelector('form.tsearch button');
+    if (!q || !btn) return false;
+    q.style.setProperty('padding-inline-end', '44px', 'important');
+    q.style.setProperty('padding-right', '44px', 'important');
+    btn.style.setProperty('left', 'auto', 'important');
+    btn.style.setProperty('right', '6px', 'important');
+    btn.style.setProperty('inset-inline-start', 'auto', 'important');
+    btn.style.setProperty('inset-inline-end', '6px', 'important');
+    btn.style.setProperty('position', 'absolute', 'important');
+    btn.style.setProperty('top', '50%', 'important');
+    btn.style.setProperty('transform', 'translateY(-50%)', 'important');
+    return true;
+  }
+  fixSearch();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fixSearch);
+  var n = 0;
+  var t = setInterval(function () { if (fixSearch() || ++n > 60) clearInterval(t); }, 250);
+})();
