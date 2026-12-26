@@ -133,10 +133,6 @@ jobs:
                 done )
           fi
 
-          # ١ب) الأقسام اليتيمة: ٢٠ عمل كانوا على مفاتيح إنجليزية مالهاش كارت ولا صفحة
-          # (history/language/poetry) — بيتنقلوا لأقسامهم (hist/lang/adab) والأرقام بتتولد من counts.json
-          python3 scripts/fix_orphan_cats.py out
-
           # ٢) صور الغلاف الناقصة + موجّه 404
           if [ -d gh-overlay ]; then
             cp -a gh-overlay/. out/
@@ -661,6 +657,11 @@ jobs:
           for f in out/data/new/ws_batch1_records.json out/data/new/ws_batch_other_records.json out/data/new/ia_batch_big_records.json out/data/new/ia_batch_hijri_records.json out/data/new/ia_batch3_records.json out/data/new/gal_batch_records.json; do
             if [ -f "$f" ]; then python3 scripts/merge_miraj.py --live out --records "$f"; fi
           done
+
+      - name: الأقسام اليتيمة — نقل ٢٠ عمل من history/language/poetry لـhist/lang/adab
+        run: |
+          set -euo pipefail
+          python3 scripts/fix_orphan_cats.py out
 
       - name: إعادة بناء البحث من الشاردات (تغطية ١٠٠٪)
         run: |

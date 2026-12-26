@@ -53,40 +53,8 @@ def main():
     if not left:
         print('مفيش مفاتيح يتيمة — السكربت اشتغل قبل كده')
 
-    # counts.json: نفس الأرقام، المفاتيح التلاتة بس بتتدمج في أقسامها — من غير إعادة عدّ
-    cpath = os.path.join(root, 'counts.json')
-    if not os.path.exists(cpath):
-        print('مفيش counts.json — مش هكتب أرقام')
-        return
-    with open(cpath, encoding='utf-8') as fh:
-        counts = json.load(fh)
-    cc = dict(counts.get('category_counts') or {})
-    old_sum = sum(cc.values())
-    old_len = len(cc)
-    for src, dst in MAP.items():
-        n = cc.pop(src, 0)
-        if n:
-            cc[dst] = cc.get(dst, 0) + n
-    counts['category_counts'] = cc
-    counts['categories'] = len(cc)
-    with open(cpath, 'w', encoding='utf-8') as fh:
-        json.dump(counts, fh, ensure_ascii=False, indent=1)
-    print('أقسام: %d (كانت %d) · مجموع المواد: %d (كان %d)' % (len(cc), old_len, sum(cc.values()), old_sum))
-    if sum(cc.values()) != old_sum:
-        sys.exit('FAIL: مجموع المواد اتغير %d → %d' % (old_sum, sum(cc.values())))
-
-    # رقم واحد على الرئيسية — من counts.json، في كل مكان
-    idx = os.path.join(root, 'index.html')
-    if os.path.exists(idx):
-        import re
-        with open(idx, encoding='utf-8') as fh:
-            html = fh.read()
-        ar = str(len(cc)).translate(str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩'))
-        new_html, n = re.subn(r'<b>[٠-٩0-9]+</b><span>قسمًا</span>', '<b>%s</b><span>قسمًا</span>' % ar, html)
-        if n:
-            with open(idx, 'w', encoding='utf-8') as fh:
-                fh.write(new_html)
-        print('رقم الأقسام على الرئيسية: %s في %d موضع' % (ar, n))
+    # counts.json والرئيسية بيتولّدوا بعد كده في البناء من scripts/rebuild_index.py
+    # (بيقرا نفس الشاردات ويكتب الأرقام في counts.json وHTML) — مفيش رقم مكتوب هنا.
 
 if __name__ == '__main__':
     main()
