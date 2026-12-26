@@ -914,3 +914,18 @@ fetch('/data/covers.json?v=2', { cache: 'force-cache' })
     }
   });
 })();
+
+/* --- تصليح روابط ACO ---
+   الكتب اللي معرّفها <جهة>_aco<رقم> موجودة على موقع ACO نفسه،
+   وأرشيف الإنترنت شال المجموعة. الباقي بيفضل على السلوك القديم. */
+(function () {
+  try {
+    var old = window.MIRAJ_SRCURL && window.MIRAJ_SRCURL.aco;
+    if (typeof old !== 'function') return;
+    window.MIRAJ_SRCURL.aco = function (i) {
+      var m = /^(?:aco_)?([a-z]+_aco\d+)$/.exec(i || '');
+      if (m) return 'https://aco.dlib.nyu.edu/book/' + m[1] + '/1';
+      return old(i);
+    };
+  } catch (e) {}
+})();

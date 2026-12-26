@@ -166,6 +166,11 @@ def build_page(rid, row, extra, base, author_books, base_url=''):
             '<title>%s — %s | مِعراج</title>'
             '<meta name="description" content="%s">'
             '<link rel="canonical" href="%s/book/%s.html">'
+            '<meta property="og:type" content="book">'
+            '<meta property="og:title" content="%s — %s">'
+            '<meta property="og:description" content="%s">'
+            '<meta property="og:image" content="%s/og.png">'
+            '<meta name="twitter:card" content="summary_large_image">'
             '<style>%s</style></head><body><main>'
             '<a href="%s/">مِعراج — المكتبة</a>'
             '<h1 dir="auto">%s</h1>'
@@ -175,7 +180,9 @@ def build_page(rid, row, extra, base, author_books, base_url=''):
             '%s'
             '<footer>مِعراج مكتبة رقمية مجانية للقراءة والتحميل. بيانات هذا الكتاب من %s.</footer>'
             '</main><script type="application/ld+json">%s</script></body></html>') % (
-        E(title), E(author), E(meta_desc), base_url.rstrip('/'), E(rid), CSS, base, E(title), E(short), E(body_desc),
+        E(title), E(author), E(meta_desc), base_url.rstrip('/'), E(rid),
+        E(title), E(author), E(meta_desc), base_url.rstrip('/'),
+        CSS, base, E(title), E(short), E(body_desc),
         ''.join(acts), rel, E(src_ar or 'مصدره المذكور'), json.dumps(ld, ensure_ascii=False))
 
 def main():
