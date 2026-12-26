@@ -144,7 +144,7 @@
       a11yS.defer = true;
       a11yS.setAttribute('data-mount', 'accessibility-slot');
       a11yS.setAttribute('data-a11y', '1');
-      document.body.appendChild(a11yS);
+      (document.body || document.head).appendChild(a11yS);
     }
 
     // ١) الألوان
