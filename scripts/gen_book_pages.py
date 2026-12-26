@@ -1,0 +1,229 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""توليد صفحات كتب ثابتة (SSR) لمِعراج — دفعات، بصفحة مخفّفة ~٢–٣ ك.ب.
+
+بيقرأ شاردات الفهرس (data/meta/*.json) + اختياريًا books.json لتفاصيل أغنى،
+وبيكتب out/book/<id>/index.html لكل سجل عنده عنوان ومؤلف.
+
+قواعد الجودة (بترفض السجل، مش بتعمل صفحة فاضية):
+  • لازم عنوان ومؤلف.
+  • ممنوع تكرار: الوصف بيتبني من حقول السجل نفسه، والسجلات المتطابقة في
+    (عنوان+مؤلف+قسم) بتتخطى بعد أول واحد.
+  • الصفحة لازم يكون فيها على الأقل ٣ حقول حقيقية غير العنوان.
+
+الاستخدام:
+  python3 scripts/gen_book_pages.py --meta out/data/meta --out out \
+      --limit 10000 --offset 0 [--lang ar] [--hidden out/hidden.json] [--report out/gen-report.json]
+"""
+import argparse, glob, json, os, re, sys, unicodedata
+from html import escape as E
+
+CAT = {
+    'hist': 'التاريخ', 'sci': 'العلوم', 'novel': 'الروايات', 'atfal': 'كتب الأطفال', 'lit': 'الأدب',
+    'sawtiya': 'الصوتيات', 'heritage': 'التراث', 'foreign': 'الكتب الأجنبية', 'soc': 'المجتمع',
+    'yabani': 'اليابانية', 'phil': 'الفلسفة', 'tabii': 'الطبيعة', 'lang': 'اللغة', 'language': 'اللغة',
+    'chech': 'الشيشانية', 'shi3r_en': 'الشعر الإنجليزي', 'biz': 'الأعمال', 'adab': 'الأدب',
+    'dawriyat': 'الدوريات', 'qanun': 'القانون', 'qanun_hadith': 'القانون الحديث', 'rel': 'الدين',
+    'yabani_musawwar': 'اليابانية المصوّرة', 'fiqh': 'الفقه', 'makhtutat': 'المخطوطات', 'bulac': 'بولاق',
+    'tibb_arabi': 'الطب العربي', 'matbuat_nadira': 'المطبوعات النادرة', 'yunani': 'اليونانية',
+    'tafsir': 'التفسير', 'kids': 'كتب الأطفال', 'hadith': 'الحديث', 'latini': 'اللاتينية',
+    'lawhat': 'اللوحات', 'iqtisad': 'الاقتصاد', 'poetry': 'الشعر', 'history': 'التاريخ',
+    'geo': 'الجغرافيا', 'med': 'الطب', 'art': 'الفنون', 'pol': 'السياسة', 'tech': 'التقنية',
+    'ref': 'المراجع', 'misc': 'متفرقات', 'aqida': 'العقيدة', 'nahw': 'النحو', 'balagha': 'البلاغة',
+    'quran': 'القرآن وعلومه', 'sira': 'السيرة', 'falsafa': 'الفلسفة', 'tibb': 'الطب',
+    'riyadiyat': 'الرياضيات', 'lugha': 'اللغة', 'siasa': 'السياسة', 'ijtima': 'المجتمع',
+    'rihla': 'الرحلات', 'shi3r': 'الشعر', 'qissa': 'القصص', 'masrah': 'المسرح',
+    'tarbiya': 'التربية', 'iqtisad': 'الاقتصاد',
+}
+LANG = {'ar': 'العربية', 'en': 'الإنجليزية', 'fr': 'الفرنسية', 'de': 'الألمانية', 'es': 'الإسبانية',
+        'it': 'الإيطالية', 'ru': 'الروسية', 'tr': 'التركية', 'fa': 'الفارسية', 'ur': 'الأردية',
+        'bn': 'البنغالية', 'id': 'الإندونيسية', 'nl': 'الهولندية', 'pt': 'البرتغالية', 'hi': 'الهندية',
+        'sw': 'السواحيلية', 'ku': 'الكردية', 'ms': 'الملايوية', 'sv': 'السويدية', 'la': 'اللاتينية'}
+LIC = {'pd-us': 'ملكية عامة', 'public-domain': 'ملكية عامة', 'cc0': 'CC0', 'cc-by': 'CC BY',
+       'cc-by-sa': 'CC BY-SA', 'pd': 'ملكية عامة', 'none': 'غير محددة'}
+SRC = {'pg': 'مشروع جوتنبرج', 'ia': 'أرشيف الإنترنت', 'ws': 'ويكي مصدر', 'hw': 'مكتبة هنداوية',
+       'aco': 'الأرشيف العربي', 'aozora': 'أوزورا', 'doab': 'DOAB', 'jps': 'JPS'}
+
+CSS = ("*{box-sizing:border-box}body{margin:0;background:#0d1117;color:#e6edf3;font:16px/1.7 system-ui,'Segoe UI',Tahoma,sans-serif}"
+       "main{max-width:760px;margin:0 auto;padding:22px 18px 40px}a{color:#e4c079}h1{font-size:24px;line-height:1.45;margin:14px 0 6px}"
+       ".mut{color:#9aa7b4;font-size:14px}.acts{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}"
+       ".btn{display:inline-block;padding:10px 16px;border-radius:10px;background:#e4c079;color:#14181d;text-decoration:none;font-weight:700}"
+       ".btn.alt{background:#243040;color:#e6edf3}ul.rel{padding-inline-start:18px}ul.rel li{margin:6px 0}"
+       "footer{margin-top:26px;border-top:1px solid #243040;padding-top:14px;font-size:13px;color:#9aa7b4}")
+
+
+AR_MAP = str.maketrans({'أ':'ا','إ':'ا','آ':'ا','ى':'ي','ة':'ه','ؤ':'و','ئ':'ي'})
+
+def _norm_name(x):
+    x = re.sub(r'[\u064B-\u0652\u0640\u200e\u200f\u202a-\u202e\u2066-\u2069]', '', x or '')
+    x = x.translate(AR_MAP)
+    x = re.sub(r'[^\w\s]', ' ', x)
+    return [t for t in re.split(r'\s+', x) if len(t) > 1]
+
+def _name_match(seg, author):
+    a = set(_norm_name(author)); sgs = _norm_name(seg)
+    if not a or not sgs: return False
+    if len(sgs) < 2:                      # كلمة واحدة مش اسم — مش بنشيلها
+        return ' '.join(sgs) == ' '.join(_norm_name(author))
+    return len(a & set(sgs)) / len(sgs) >= 0.6
+
+def clean_title(title, author):
+    """يشيل من آخر العنوان أي جزء بيكرر اسم المؤلف أو محققه بعد - / —"""
+    title = title.strip()
+    for sep in (' — ', ' – ', ' - ', ' / '):
+        if sep in title:
+            parts = [x.strip() for x in title.split(sep) if x.strip()]
+            if len(parts) < 2: continue
+            keep = [parts[0]]
+            for seg in parts[1:]:
+                if _name_match(seg, author) or _name_match(seg, parts[0]):
+                    break
+                # جزء فيه أسماء أشخاص (٣ كلمات أو أكتر) وآخر جزء — نسيبه لو مش مطابق
+                keep.append(seg)
+            if len(keep) >= 1:
+                title = sep.join(keep)
+    return re.sub(r'[\s/\-:]+$', '', title).strip()
+
+def slugq(s):
+    return re.sub(r'\s+', '-', (s or '').strip())
+
+def load_shards(meta_dir):
+    rows = {}
+    for f in sorted(glob.glob(os.path.join(meta_dir, '*.json'))):
+        try:
+            d = json.load(open(f, encoding='utf-8'))
+        except Exception:
+            continue
+        for k, v in d.items():
+            rows[k] = v
+    return rows
+
+def norm(s):
+    s = unicodedata.normalize('NFKC', s or '')
+    return re.sub(r'[\u064B-\u0652\u0640]', '', s).strip()
+
+def build_page(rid, row, extra, base, author_books, base_url=''):
+    title, author, cat, lang, src, lic = (row + [None] * 7)[1:7]
+    title = re.sub(r'[\u200e\u200f\u202a-\u202e\u2066-\u2069]', '', (title or '')).strip()
+    title = re.sub(r'[\s/\-:]+$', '', title)
+    title = clean_title(title, author)
+    author = re.sub(r'[\u200e\u200f\u202a-\u202e\u2066-\u2069]', '', (author or '')).strip()
+    author = re.sub(r'[\s،,\.\-:]+$', '', author)
+    cat_ar = CAT.get(cat, '')
+    lang_ar = LANG.get(lang, lang or '')
+    src_ar = SRC.get(src, src or '')
+    o = (extra.get('o') or '').strip() if extra else ''
+    tr = (extra.get('tr') or '').strip() if extra else ''
+    url = (extra.get('u') or '').strip() if extra else ''
+    year = extra.get('y') if extra else None
+
+    facts = [f for f in (author, cat_ar, lang_ar, src_ar, lic, o, tr) if f]
+    if not title or not author or len(facts) < 3:
+        return None
+
+    # وصف حقيقي مبني على حقول السجل — ميكررش العنوان، بيضيف معلومة
+    d1 = []
+    if cat_ar: d1.append('كتاب في %s' % cat_ar)
+    if lang_ar: d1.append('باللغة %s' % lang_ar)
+    if src_ar: d1.append('مصدره %s' % src_ar)
+    desc1 = ('، '.join(d1) + '.') if d1 else ''
+    d2 = ['المؤلف: %s' % author]
+    if o and norm(o).rstrip('. ') != norm(title).rstrip('. '): d2.append('النص الأصلي بعنوان «%s»' % o)
+    if tr: d2.append('ترجمه %s' % tr)
+    if year: d2.append('سنة النشر %s' % year)
+    _lk = (lic or '').lower()
+    lic_ar = LIC.get(_lk) or ('ملكية عامة' if _lk.endswith('-pd') or _lk.startswith('pd') else (lic or ''))
+    if lic_ar: d2.append('الرخصة: %s' % lic_ar)
+    desc2 = (' · '.join(d2) + '.') if d2 else ''
+    body_desc = (desc1 + ' ' + desc2).strip()
+    meta_desc = ('%s — %s. %s%s اقرأ أو حمّل مجانًا من مِعراج.' % (title, author, cat_ar and ('قسم %s. ' % cat_ar) or '', lang_ar and ('اللغة: %s. ' % lang_ar) or '')).strip()
+    short = ' · '.join([x for x in (author, cat_ar, lang_ar, src_ar) if x])
+    rel = ''
+    others = [x for x in author_books.get(author, []) if x[0] != rid][:5]
+    if others:
+        rel = ('<h2 style="font-size:18px;margin:22px 0 6px">كتب أخرى لـ%s</h2><ul class="rel">' % E(author) +
+               ''.join('<li><a href="%s/book/%s">%s</a></li>' % (base, E(x[0]), E(x[1])) for x in others) + '</ul>')
+
+    import urllib.parse as _u
+    acts = ['<a class="btn" href="%s/#/search/%s">ابحث عنه في المكتبة</a>' % (base, _u.quote(title, safe=''))]
+    if url:
+        acts.append('<a class="btn alt" href="%s" rel="noopener nofollow">صفحة الكتاب في المصدر</a>' % E(url))
+    acts.append('<a class="btn alt" href="%s/">تصفّح المكتبة</a>' % base)
+
+    ld = {"@context": "https://schema.org", "@type": "Book", "name": title, "author": {"@type": "Person", "name": author},
+          "inLanguage": lang or "ar", "url": "%s/book/%s" % (base_url.rstrip('/'), rid)}
+    if o:
+        ld["alternateName"] = o
+    if cat_ar:
+        ld["genre"] = cat_ar
+    if lic:
+        ld["license"] = lic_ar
+
+    return ('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
+            '<meta name="viewport" content="width=device-width,initial-scale=1">'
+            '<title>%s — %s | مِعراج</title>'
+            '<meta name="description" content="%s">'
+            '<link rel="canonical" href="%s/book/%s">'
+            '<style>%s</style></head><body><main>'
+            '<a href="%s/">مِعراج — المكتبة</a>'
+            '<h1 dir="auto">%s</h1>'
+            '<p class="mut" dir="auto">%s</p>'
+            '<p dir="auto">%s</p>'
+            '<div class="acts">%s</div>'
+            '%s'
+            '<footer>مِعراج مكتبة رقمية مجانية للقراءة والتحميل. بيانات هذا الكتاب من %s.</footer>'
+            '</main><script type="application/ld+json">%s</script></body></html>') % (
+        E(title), E(author), E(meta_desc), base_url.rstrip('/'), E(rid), CSS, base, E(title), E(short), E(body_desc),
+        ''.join(acts), rel, E(src_ar or 'مصدره المذكور'), json.dumps(ld, ensure_ascii=False))
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--meta', required=True)
+    ap.add_argument('--out', required=True)
+    ap.add_argument('--books', default='')
+    ap.add_argument('--hidden', default='')
+    ap.add_argument('--base', default='/miraj')
+    ap.add_argument('--base-url', default='https://miraj-7ng.pages.dev')
+    ap.add_argument('--limit', type=int, default=10000)
+    ap.add_argument('--offset', type=int, default=0)
+    ap.add_argument('--lang', default='')
+    ap.add_argument('--report', default='')
+    a = ap.parse_args()
+
+    hidden = set(json.load(open(a.hidden, encoding='utf-8'))) if a.hidden and os.path.exists(a.hidden) else set()
+    extra = json.load(open(a.books, encoding='utf-8')) if a.books and os.path.exists(a.books) else {}
+    rows = load_shards(a.meta)
+    cand = []
+    for rid, row in rows.items():
+        if rid in hidden: continue
+        if a.lang and (row[4] if len(row) > 4 else '') != a.lang: continue
+        if not (row[1] or '').strip() or not (row[2] or '').strip(): continue
+        cand.append((rid, row))
+    cand.sort()
+    by_author = {}
+    for rid, row in cand:
+        by_author.setdefault((row[2] or '').strip(), []).append((rid, (row[1] or '').strip()))
+
+    seen = set(); made = 0; skipped_dup = 0; skipped_thin = 0
+    batch = cand[a.offset:a.offset + a.limit]
+    for rid, row in batch:
+        key = (norm(row[1]), norm(row[2]), (row[3] or ''))
+        if key in seen:
+            skipped_dup += 1; continue
+        seen.add(key)
+        html_text = build_page(rid, row, extra.get(rid), a.base, by_author, a.base_url)
+        if html_text is None:
+            skipped_thin += 1; continue
+        d = os.path.join(a.out, 'book', rid)
+        os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(html_text)
+        made += 1
+    rep = {'candidates': len(cand), 'batch': len(batch), 'written': made,
+           'skipped_duplicate': skipped_dup, 'skipped_thin': skipped_thin,
+           'offset': a.offset, 'limit': a.limit, 'lang': a.lang or 'all'}
+    if a.report:
+        json.dump(rep, open(a.report, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print(json.dumps(rep, ensure_ascii=False))
+
+if __name__ == '__main__':
+    main()
