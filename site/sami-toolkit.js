@@ -74,7 +74,8 @@
 
     // ٢٦ ديسمبر ٢٠٢٦ (سامي): المجموعة مكانها في الشمال مع بقية الأدوات، مش في اليمين جنب الشعار.
     // appendChild = آخر عنصر في السطر = الشمال في RTL.
-    tools.appendChild(box);
+    // ٢٦ ديسمبر ٢٠٢٦: بره الهيدر — الهيدر صف واحد، والأسهم عائمة تحت
+    document.body.appendChild(box);
     document.documentElement.classList.add('has-stk');
   }
 
