@@ -282,8 +282,18 @@ header .nav a[aria-current="page"]{
    زرار التثبيت مش مكانه في هيدر صفحات الكتاب — الاسم بيفضل كامل
    ============================================================ */
 @media (max-width:600px){
-  header .bar{flex-wrap:wrap;row-gap:8px;column-gap:6px}
-  header .bar .brand{flex:0 1 auto;min-width:0}
-  header .bar .fsz,header .bar .lang,header .bar .sc-colorbtn{flex:0 0 auto}
+  header .bar{flex-wrap:wrap;row-gap:8px;column-gap:4px}
+  /* الاسم بياخد مساحته كاملة ومايتقصّش — لو السطر طفح، الأيقونات تلف لسطر تاني */
+  header .bar .brand{flex:0 0 auto;min-width:0}
+  header .bar .fsz,header .bar .lang{flex:0 0 auto;width:34px;height:34px;border-radius:9px}
+  header .bar .sc-colorbtn{flex:0 0 auto;width:34px;height:34px;min-width:34px;min-height:34px;border-radius:9px}
+  header .bar .sc-colorbtn svg{width:17px;height:17px}
   header .bar .tools{gap:4px}
 }
+
+/* ============================================================
+   ١٣) آخر الصفحة: نقفل الفراغ اللي كان فيه كود مِعراج
+   المسافة بين سطر الحقوق وسطر «كل روابطي» بقت زي باقي الأسطر
+   ============================================================ */
+footer{padding-bottom:12px}
+.sami-foot-apps{margin-top:-4px}
