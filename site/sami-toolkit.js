@@ -77,9 +77,91 @@
     document.documentElement.classList.add('has-stk');
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', build);
-  } else {
+
+  // ---- عدادات الموقع: الزيارات · التحميلات · الكتب · الأقسام ----
+  // الرقم ماينزلش أبدًا: بنحفظ أعلى قيمة شوفناها لكل عداد، ولو الحالي أقل بنعرض الأعلى
+  // ونكتب الفرق في سطر تحت. مفيش تصفير ومفيش إعادة بناء لأي عداد موجود.
+  function arNum(t) {
+    return String(t || '').replace(/[\u0660-\u0669]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }).replace(/[^0-9]/g, '');
+  }
+  function fmtNum(v, en) {
+    var n = Number(v);
+    if (!isFinite(n)) return String(v || '0');
+    try { return n.toLocaleString(en ? 'en-US' : 'ar-EG'); } catch (e) { return String(n); }
+  }
+  function keepMax(key, v) {
+    if (v === null || v === '' || !isFinite(Number(v))) return null;
+    var n = Number(v);
+    var prev = 0;
+    try { prev = Number(localStorage.getItem('stk.max.' + key) || 0); } catch (e) {}
+    if (n > prev) { try { localStorage.setItem('stk.max.' + key, String(n)); } catch (e) {} return { value: n, diff: 0 }; }
+    return { value: prev, diff: prev - n };
+  }
+
+  function counters() {
+    if (document.querySelector('.stk-counts')) return;
+    var en = (document.documentElement.lang || 'ar').toLowerCase().indexOf('en') === 0;
+    var L = en
+      ? { views: 'Visits', installs: 'Downloads', books: 'Books', sections: 'Sections', less: 'down since last check' }
+      : { views: 'زيارة', installs: 'تحميل', books: 'كتابًا', sections: 'قسمًا', less: 'أقل من آخر قياس' };
+
+    var src = document.querySelector('.cntline[data-counters]');
+    var rows = [];
+    if (src) {
+      var v = keepMax('views', src.getAttribute('data-views'));
+      var i = keepMax('installs', src.getAttribute('data-installs'));
+      if (v) rows.push({ label: L.views, value: v.value, diff: v.diff });
+      if (i) rows.push({ label: L.installs, value: i.value, diff: i.diff });
+    }
+    var big = document.querySelector('.bc-num, [data-count="total"]');
+    if (big && arNum(big.textContent)) rows.push({ label: L.books, value: Number(arNum(big.textContent)), diff: 0, raw: big.textContent.trim() });
+
+    var secEl = null;
+    var lis = document.querySelectorAll('.statbar li, .bc-grid li');
+    for (var k = 0; k < lis.length; k++) {
+      if (/قسم|sections?/i.test(lis[k].textContent || '')) { secEl = lis[k]; break; }
+    }
+    var secVal = secEl ? arNum((secEl.querySelector('b') || secEl).textContent) : '';
+    if (!secVal) secVal = String(document.querySelectorAll('.catcard').length || '');
+    if (secVal) rows.push({ label: L.sections, value: Number(secVal), diff: 0 });
+
+    if (!rows.length) return;
+
+    var box = document.createElement('div');
+    box.className = 'stk-counts';
+    box.setAttribute('role', 'group');
+    box.setAttribute('aria-label', en ? 'Site counters' : 'عدادات الموقع');
+    rows.forEach(function (r) {
+      var c = document.createElement('div');
+      c.className = 'stk-count';
+      var b = document.createElement('b');
+      b.textContent = r.raw || fmtNum(r.value, en);
+      var sp = document.createElement('span');
+      sp.textContent = r.label;
+      c.appendChild(b);
+      c.appendChild(sp);
+      if (r.diff > 0) {
+        var d = document.createElement('i');
+        d.className = 'stk-count-diff';
+        d.textContent = (en ? '-' + r.diff + ' ' : '−' + fmtNum(r.diff, en) + ' ') + L.less;
+        c.appendChild(d);
+      }
+      box.appendChild(c);
+    });
+
+    var foot = (src && src.closest('footer')) || document.querySelector('footer');
+    if (foot && foot.parentNode) foot.parentNode.insertBefore(box, foot);
+    else document.body.appendChild(box);
+  }
+
+  function start() {
     build();
+    counters();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start);
+  } else {
+    start();
   }
 })();

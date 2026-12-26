@@ -345,3 +345,21 @@ sami-a11y{
   .stk-b{width:42px;height:42px;min-width:42px;min-height:42px;border-radius:11px}
   .stk-b svg{width:19px;height:19px}
 }
+
+/* ============================================================
+   ١٧) شريط العدادات (زيارة · تحميل) — نفس أرقام الفوتر، ظاهرة فوقه
+   ============================================================ */
+.stk-counts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:24px auto 0;max-width:920px;padding:0 16px}
+.stk-count{
+  flex:1 1 180px;max-width:280px;text-align:center;
+  background:var(--s-surface);border:1px solid var(--s-border);border-radius:16px;
+  padding:16px 12px;box-shadow:0 10px 26px -22px rgba(0,0,0,.45);
+}
+.stk-count b{display:block;font-family:var(--ff-d, inherit);font-size:30px;line-height:1.1;color:var(--s-brand)}
+.stk-count span{display:block;margin-top:6px;font-size:14px;color:var(--s-text-muted)}
+@media (max-width:600px){
+  .stk-counts{gap:8px;margin-top:18px;padding:0 12px}
+  .stk-count{flex:1 1 120px;padding:12px 8px;border-radius:14px}
+  .stk-count b{font-size:24px}
+}
+.stk-count-diff{display:block;margin-top:6px;font-size:12px;font-style:normal;color:var(--s-text-muted);opacity:.9}
