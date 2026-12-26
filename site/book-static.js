@@ -1,5 +1,9 @@
 /* مِعراج — البحث في صفحات الكتاب الثابتة (بدون app.js) */
 (function () {
+  function root() {
+    var m = String(document.baseURI).match(/^(.*\/)book\/[^\/]*$/);
+    return m ? m[1] : String(document.baseURI);
+  }
   function go(form) {
     if (form.__mjStatic) return;
     form.__mjStatic = 1;
@@ -9,7 +13,8 @@
       if (!v) return;
       e.preventDefault();
       e.stopPropagation();
-      location.assign(document.baseURI + '#/search/' + encodeURIComponent(v));
+      // ٢٦ ديسمبر ٢٠٢٦: الهاش على صفحة الكتاب مكانش بيتقرا من حد — البحث بيروح لصفحة المكتبة
+      location.assign(root() + '?q=' + encodeURIComponent(v));
     }, true);
   }
   function ready() {
