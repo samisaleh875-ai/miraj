@@ -715,6 +715,11 @@ jobs:
           set -euo pipefail
           python3 gh-build/prune-dead-cards.py out
 
+      - name: قايمة المعرّفات المتاحة للقراءة (من الصفحات الفعلية)
+        run: |
+          set -euo pipefail
+          python3 gh-build/make-readable-ids.py out
+
       - name: رقم «متاح للقراءة الآن» + تحويل السلاش في 404
         run: |
           set -euo pipefail
