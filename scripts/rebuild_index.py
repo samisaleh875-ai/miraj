@@ -73,13 +73,86 @@ def chunks(seq, n):
         yield seq[i:i + n]
 
 
+
+def count_visible(vis, shown):
+    """الأرقام اللي بتتحسب من الفهرس نفسه. نفس الدالة بتُستخدم في البناء وفي إعادة العدّ
+    في آخر الخط (بعد add-unindexed) — عشان الرقم المعروض يفضل مقيس من الفهرس مش معدّل بالإيد."""
+    bycat = {}
+    for r in vis:
+        cat = r[3] if len(r) > 3 else ''
+        if cat:
+            bycat.setdefault(cat, []).append([r[0], r[1], r[2]])
+    langs = {}
+    for r in vis:
+        lg = r[4] if len(r) > 4 else ''
+        langs[lg] = langs.get(lg, 0) + 1
+    out = {
+        'visible': len(vis),
+        'arabic_visible': sum(1 for r in vis if len(r) > 4 and r[4] == 'ar'),
+        'other_language_visible': sum(1 for r in vis if not (len(r) > 4 and r[4] == 'ar')),
+        'works_visible': len(shown),
+        'categories': len(bycat),
+        'category_counts': dict(sorted(((k, len(v)) for k, v in bycat.items()), key=lambda kv: -kv[1])),
+        'languages': dict(sorted(langs.items(), key=lambda kv: -kv[1])),
+    }
+    return out, bycat
+
+
+def index_rows(root):
+    """الفهرس النهائي كما هو على القرص — كل الأجزاء، بلا مكرر (المفتاح هو المعرّف)."""
+    files = sorted(glob.glob(os.path.join(root, 'books-index*.json')),
+                   key=lambda p: int((os.path.basename(p)[len('books-index'):-5] or '1')))
+    seen = {}
+    for f in files:
+        for r in load(f, []):
+            seen[r[0]] = r
+    return list(seen.values()), len(files)
+
+
+def counts_only(root):
+    """إعادة كتابة counts.json من الفهرس النهائي، في آخر خط البناء."""
+    base_p = os.path.join(root, 'counts.json')
+    base = load(base_p, {})
+    vis, nfiles = index_rows(root)
+    if not vis:
+        print('FAIL: الفهرس فاضي — مفيش عدّ')
+        return 1
+    idx, _ = count_visible(vis, vis)
+    counts = dict(base)
+    counts['works_visible'] = idx['works_visible']
+    counts['category_counts'] = idx['category_counts']
+    counts['languages'] = idx['languages']
+    counts['categories'] = idx['categories']
+    counts['shards'] = nfiles
+    counts['works'] = counts['works_visible']
+    counts['counted_from'] = 'index'
+    dump(base_p, counts)
+    changed = 0
+    for f in glob.glob(os.path.join(root, '**', '*.html'), recursive=True):
+        t0 = open(f, encoding='utf-8').read()
+        t1 = fix_html(t0, counts)
+        if t1 != t0:
+            open(f, 'w', encoding='utf-8').write(t1)
+            changed += 1
+    s = sum(counts['category_counts'].values())
+    print('عدّ من الفهرس: صفوف %d · معروض %d · أقسام %d · صفحات اتصلّحت %d'
+          % (len(vis), counts['works_visible'], s, changed))
+    if s != counts['works_visible']:
+        print('تنبيه: مجموع الأقسام %d ≠ المعروض %d (فرق %d عمل من غير قسم)'
+              % (s, counts['works_visible'], counts['works_visible'] - s))
+    return 0
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('root')
     ap.add_argument('--chunk', type=int, default=20000)
     ap.add_argument('--parts', type=int, default=0, help='عدد أجزاء البحث — 16 يماشي app.js الحالي')
+    ap.add_argument('--counts-only', action='store_true',
+                    help='يعيد كتابة counts.json من الفهرس النهائي (بعد add-unindexed) ويحدّث أرقام الصفحات')
     a = ap.parse_args()
     root = a.root
+    if a.counts_only:
+        sys.exit(counts_only(root))
 
     files = sorted(glob.glob(os.path.join(root, 'data', 'meta', '*.json')),
                    key=lambda p: int(os.path.basename(p)[:-5]) if os.path.basename(p)[:-5].isdigit() else 0)
@@ -149,24 +222,12 @@ def main():
             dump(os.path.join(cd, name), ch)
     dump(os.path.join(cd, 'parts.json'), catparts)
 
-    # ٤) العدّاد
-    langs = {}
-    for r in vis:
-        lg = r[4] if len(r) > 4 else ''
-        langs[lg] = langs.get(lg, 0) + 1
-    counts = {
-        'records': len(rows),
-        'hidden': len(hidden),
-        'visible': len(vis),
-        'arabic_visible': sum(1 for r in vis if len(r) > 4 and r[4] == 'ar'),
-        'other_language_visible': sum(1 for r in vis if not (len(r) > 4 and r[4] == 'ar')),
-        'works_visible': len(shown),
-        'display_hidden': len(dh),
-        'categories': len(bycat),
-        'category_counts': dict(sorted(((k, len(v)) for k, v in bycat.items()), key=lambda kv: -kv[1])),
-        'languages': dict(sorted(langs.items(), key=lambda kv: -kv[1])),
-        'shards': len(files),
-    }
+    # ٤) العدّاد — من نفس دالة العدّ اللي بتُستخدم في آخر الخط
+    counts, _bycat = count_visible(vis, shown)
+    counts['records'] = len(rows)
+    counts['hidden'] = len(hidden)
+    counts['display_hidden'] = len(dh)
+    counts['shards'] = len(files)
     assert sum(counts['category_counts'].values()) == counts['works_visible'], 'مجموع الأقسام = الأعمال المعروضة'
     dump(os.path.join(root, 'counts.json'), counts)
 

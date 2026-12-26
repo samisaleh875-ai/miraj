@@ -60,40 +60,6 @@ def parse(path):
     return title, author, cat, lang
 
 
-def bump_counts(out, added):
-    """بيزوّد أرقام counts.json باللي اتضاف، عشان الرقم اللي الزائر بيشوفه يبقى من نفس الفهرس.
-
-    الفهرس وcounts.json بيتكتبوا من نفس المجموعة في scripts/rebuild_index.py، لكن خطوة
-    الإضافة دي بتشتغل بعده (لأنها محتاجة صفحات الكتب). فبنزوّد الفرق بدل ما نعيد الحساب
-    بتطبيع مختلف — إعادة الحساب كانت بتنزّل الرقم (جربتها: ٣١٠٬٤٢٢ بدل ٣١١٬٢١١).
-    ملاحظة: ١٩٨ كتاب منهم صفحتهم مابتقولش قسم، فمجموع الأقسام بيقل عن works_visible بالعدد ده.
-    """
-    cp = os.path.join(out, 'counts.json')
-    if not os.path.exists(cp) or not added:
-        return None
-    try:
-        c = json.load(open(cp, encoding='utf-8'))
-    except Exception:
-        return None
-    before = {k: c.get(k) for k in ('records', 'visible', 'works_visible', 'arabic_visible')}
-    ar = sum(1 for r in added if len(r) > 4 and r[4] == 'ar')
-    n = len(added)
-    for k in ('records', 'visible', 'works_visible', 'arabic_visible'):
-        if isinstance(c.get(k), int):
-            c[k] += (ar if k == 'arabic_visible' else n)
-    if isinstance(c.get('other_language_visible'), int):
-        c['other_language_visible'] += (n - ar)
-    cc = c.get('category_counts')
-    if isinstance(cc, dict):
-        for r in added:
-            cat = r[3] if len(r) > 3 else ''
-            if cat:
-                cc[cat] = cc.get(cat, 0) + 1
-        c['category_counts'] = dict(sorted(cc.items(), key=lambda kv: -kv[1]))
-    with open(cp, 'w', encoding='utf-8') as f:
-        json.dump(c, f, ensure_ascii=False, separators=(',', ':'))
-    return {'before': before, 'after': {k: c.get(k) for k in ('records', 'visible', 'works_visible', 'arabic_visible')}}
-
 def main():
     if len(sys.argv) < 2:
         print('usage: add-unindexed.py out'); return 1
@@ -144,9 +110,14 @@ def main():
         report['target'] = os.path.basename(last)
         report['target_records'] = len(cur)
         report['bytes'] = os.path.getsize(last)
-    cnt = bump_counts(out, added)
-    if cnt:
-        report['counts'] = cnt
+    # آخر من يكتب الفهرس هو السكربت ده، فالعدّ بيتعمل هنا من الفهرس نفسه بنفس دالة rebuild_index
+    try:
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'scripts'))
+        import rebuild_index
+        rc = rebuild_index.counts_only(out)
+        report['counts_rc'] = rc
+    except Exception as e:
+        report['counts_error'] = '%s: %s' % (type(e).__name__, e)
     print(json.dumps(report, ensure_ascii=False))
     return 0
 
