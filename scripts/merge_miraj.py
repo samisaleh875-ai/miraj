@@ -117,6 +117,8 @@ def main():
     for i in range(2, n_old + 1):
         srows += load_json(os.path.join(data, 'search-%d.json' % i), [])
     have = set(x[0] for x in srows)
+    _hidden = set(load_json(os.path.join(root, 'hidden.json'), []))
+    srows = [x for x in srows if x[0] not in _hidden]
     for r in new:
         if r['id'] not in have:
             srows.append([r['id'], r['title'], r.get('author', ''), r['cat'], r['lang'], 1, 1])
