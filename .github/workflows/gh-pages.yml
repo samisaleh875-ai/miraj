@@ -133,6 +133,10 @@ jobs:
                 done )
           fi
 
+          # ١ب) الأقسام اليتيمة: ٢٠ عمل كانوا على مفاتيح إنجليزية مالهاش كارت ولا صفحة
+          # (history/language/poetry) — بيتنقلوا لأقسامهم (hist/lang/adab) والأرقام بتتولد من counts.json
+          python3 scripts/fix_orphan_cats.py out
+
           # ٢) صور الغلاف الناقصة + موجّه 404
           if [ -d gh-overlay ]; then
             cp -a gh-overlay/. out/
