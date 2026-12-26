@@ -52,7 +52,12 @@ try:
             continue
         for _r in _d:
             if isinstance(_r, list) and len(_r) > 3:
-                idx_by_cat.setdefault(_r[3], []).append({'id': _r[0], 't': _r[1], 'a': _r[2] if len(_r) > 2 else ''})
+                _id = _r[0]
+                # بس اللي له صفحة كتاب فعلًا — الكارت لازم يوصل لحاجة موجودة
+                if not (os.path.isfile(os.path.join(OUT, 'book', _id, 'index.html')) or
+                        os.path.isfile(os.path.join(OUT, 'book', _id + '.html'))):
+                    continue
+                idx_by_cat.setdefault(_r[3], []).append({'id': _id, 't': _r[1], 'a': _r[2] if len(_r) > 2 else ''})
 except Exception as _e:
     print('تحذير: الفهرس الاحتياطي ما اتحمّلش:', _e)
 print('فهرس احتياطي: %d قسم' % len(idx_by_cat))

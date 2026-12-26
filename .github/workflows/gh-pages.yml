@@ -710,6 +710,11 @@ jobs:
           set -euo pipefail
           python3 scripts/mark_duplicate_pages.py out --limit 50
 
+      - name: بوابة كروت الأقسام — كل كارت لازم يوصل لصفحة كتاب موجودة
+        run: |
+          set -euo pipefail
+          python3 gh-build/check-cat-cards.py out
+
       - name: رقم «متاح للقراءة الآن» + تحويل السلاش في 404
         run: |
           set -euo pipefail
