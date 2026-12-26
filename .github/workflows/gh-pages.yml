@@ -683,6 +683,30 @@ jobs:
             --base-url https://samisaleh875-ai.github.io/miraj --report out/gen-report-gal.json
           cat out/gen-report-gal.json
 
+      - name: أغلفة حقيقية — توليد covers.json من الفهرس
+        run: |
+          python3 - <<'PY'
+          import io, json, os
+          OUT = 'out'
+          src = os.path.join(OUT, 'books-index.json')
+          if not os.path.isfile(src):
+              print('::warning::books-index.json مش موجود — مفيش أغلفة')
+              raise SystemExit(0)
+          idx = json.load(io.open(src, encoding='utf-8'))
+          pick, seen = [], set()
+          for rec in idx:
+              if not isinstance(rec, list) or len(rec) < 7: continue
+              bid, title, author, cat, lang, source = rec[0], rec[1], rec[2], rec[3], rec[4], rec[5]
+              if source != 'ia' or not bid or not title or not author: continue
+              if bid in seen: continue
+              seen.add(bid)
+              pick.append({'id': str(bid), 't': str(title), 'a': str(author),
+                           'c': 'https://archive.org/services/img/' + str(bid)})
+              if len(pick) >= 18: break
+          io.open(os.path.join(OUT, 'covers.json'), 'w', encoding='utf-8').write(
+              json.dumps(pick, ensure_ascii=False))
+          print('covers.json:', len(pick))
+          PY
       - name: بوابة النشر — أي رفض = مفيش نشر
         run: |
           set -euo pipefail
@@ -825,6 +849,9 @@ jobs:
               if 'sami-toolkit.js' not in s:
                   _tk = '/miraj/sami-toolkit.js?v=' + os.environ.get('GITHUB_RUN_NUMBER', '1')
                   s = s.replace('</head>', '<script src="' + _tk + '" defer></script></head>', 1)
+              if 'sami-covers.js' not in s:
+                  _cv = '/miraj/sami-covers.js?v=' + os.environ.get('GITHUB_RUN_NUMBER', '1')
+                  s = s.replace('</head>', '<script src="' + _cv + '" defer></script></head>', 1)
               if 'sami.mode' not in s and 'data-mode' not in s.split('</head>')[0]:
                   s = s.replace('<head>', '<head>' + BOOT, 1) if '<head>' in s else BOOT + s
               if s != o: write(p, s); n += 1
@@ -894,7 +921,7 @@ jobs:
           print('شريط تنقل في', nav_pages, 'صفحة')
 
           # ٥) تأكيد إن اللي لازم يكسب موجود فعلًا في المخرجات
-          must = ['sami-colors.js', 'book-static.js', 'sami-toolkit.js']
+          must = ['sami-colors.js', 'book-static.js', 'sami-toolkit.js', 'sami-covers.js']
           for f in must:
               t = read(os.path.join(OUT, f)) if os.path.isfile(os.path.join(OUT, f)) else ''
               print(f, len(t), 'bytes')
