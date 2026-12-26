@@ -661,13 +661,14 @@ jobs:
           set -euo pipefail
           python3 scripts/rebuild_index.py out --parts 16
 
-      - name: توليد صفحات الكتب — الدفعة التانية (١٠ آلاف عربي)
+      - name: توليد صفحات الكتب — الدفعة التالتة (١٠ آلاف عربي)
         run: |
           set -euo pipefail
           python3 scripts/gen_book_pages.py --meta out/data/meta --out out \
             --books out/data/books.json --years site/data/ia-years.json \
-            --limit 10000 --offset 10000 --lang ar --report out/gen-report.json
+            --limit 10000 --offset 20000 --lang ar --report out/gen-report.json
           echo "صفحات book/: $(find out/book -name index.html | wc -l)"
+          echo "حجم الشجرة: $(du -sh out | cut -f1) · بايت: $(du -sb out | cut -f1)"
           cat out/gen-report.json
 
       - name: بوابة النشر — أي رفض = مفيش نشر
