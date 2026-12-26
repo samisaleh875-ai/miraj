@@ -98,6 +98,33 @@
     return { value: prev, diff: prev - n };
   }
 
+  // ---- كل رقم في الصفحة بيتقرا من مصدر واحد: counts.json ----
+  function siteRoot() {
+    var m = location.pathname.match(/^(\/[^\/]+\/)/);
+    return m ? m[1] : '/';
+  }
+  function numbers() {
+    return fetch(siteRoot() + 'counts.json?v=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (c) {
+        if (!c) return null;
+        window.__mirajCounts = c;
+        var en = (document.documentElement.lang || 'ar').toLowerCase().indexOf('en') === 0;
+        var lis = document.querySelectorAll('.statbar li, .bc-grid li');
+        for (var i = 0; i < lis.length; i++) {
+          var li = lis[i], t = li.textContent || '';
+          var b = li.querySelector('b') || li;
+          var v = null;
+          if (/بالعربية|in Arabic/i.test(t) && typeof c.arabic_visible === 'number') v = c.arabic_visible;
+          else if (/بلغات|other languages/i.test(t) && typeof c.other_language_visible === 'number') v = c.other_language_visible;
+          else if (/قسم|sections?/i.test(t) && typeof c.categories === 'number') v = c.categories;
+          if (v !== null) b.textContent = fmtNum(v, en);
+        }
+        return c;
+      })
+      .catch(function () { return null; });
+  }
+
   function counters() {
     if (document.querySelector('.stk-counts')) return;
     var en = (document.documentElement.lang || 'ar').toLowerCase().indexOf('en') === 0;
@@ -116,12 +143,16 @@
     var big = document.querySelector('.bc-num, [data-count="total"]');
     if (big && arNum(big.textContent)) rows.push({ label: L.books, value: Number(arNum(big.textContent)), diff: 0, raw: big.textContent.trim() });
 
-    var secEl = null;
-    var lis = document.querySelectorAll('.statbar li, .bc-grid li');
-    for (var k = 0; k < lis.length; k++) {
-      if (/قسم|sections?/i.test(lis[k].textContent || '')) { secEl = lis[k]; break; }
+    var c = window.__mirajCounts || null;
+    var secVal = c && typeof c.categories === 'number' ? String(c.categories) : '';
+    if (!secVal) {
+      var secEl = null;
+      var lis = document.querySelectorAll('.statbar li, .bc-grid li');
+      for (var k = 0; k < lis.length; k++) {
+        if (/قسم|sections?/i.test(lis[k].textContent || '')) { secEl = lis[k]; break; }
+      }
+      secVal = secEl ? arNum((secEl.querySelector('b') || secEl).textContent) : '';
     }
-    var secVal = secEl ? arNum((secEl.querySelector('b') || secEl).textContent) : '';
     if (!secVal) secVal = String(document.querySelectorAll('.catcard').length || '');
     if (secVal) rows.push({ label: L.sections, value: Number(secVal), diff: 0 });
 
@@ -156,7 +187,7 @@
 
   function start() {
     build();
-    counters();
+    numbers().then(counters, counters);
   }
 
   if (document.readyState === 'loading') {
