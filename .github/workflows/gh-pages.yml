@@ -748,7 +748,7 @@ jobs:
           # ---- أغلفة صفحات الأقسام: من نفس مفتاح القسم اللي في الفهرس ----
           import glob
           cache = {c['id']: c for c in picked}
-          budget = [140]
+          budget = [420]
           by_cat = {}
           keys = sorted(os.path.basename(f)[:-5] for f in glob.glob(os.path.join(OUT, 'cat', '*.html')))
           for key in keys:
@@ -781,7 +781,7 @@ jobs:
               if row: by_cat[key] = row
           io.open(os.path.join(OUT, 'covers-by-cat.json'), 'w', encoding='utf-8').write(
               json.dumps(by_cat, ensure_ascii=False))
-          print('covers-by-cat.json: أقسام', len(by_cat), '— قياسات مستهلكة', 140 - budget[0])
+          print('covers-by-cat.json: أقسام', len(by_cat), '— قياسات مستهلكة', 420 - budget[0])
           print('covers.json: قبلنا', len(picked), 'ورفضنا', len(rejected))
           for r in rejected[:10]: print('  رفض:', r)
           for c in picked: print('  غلاف:', c['id'], 'white=', c['w'], 'sd=', c['sd'], 'orange=', c['o'])
