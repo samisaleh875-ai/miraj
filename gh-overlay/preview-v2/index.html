@@ -914,16 +914,23 @@ body.reading .hdr,body.reading .ftr{display:none}
   }
 
   /* نسخ أخرى من الكتاب: نفس العنوان (بعد التطبيع) من فهرس الكتب العربية */
+  function baseTitle(x) {
+    return norm(String(x || '').replace(/\([^)]*\)/g, ' ').replace(/\[[^\]]*\]/g, ' '));
+  }
   function copiesOf(id, title, cb) {
     loadAR(function () {
-      var out = [], i, t0 = norm(title || ''), a = S.ar || [];
-      if (!t0) { cb(out); return; }
+      var out = [], i, t0 = baseTitle(title), a = S.ar || [];
+      if (!t0 || t0.length < 6) { cb(out); return; }
       for (i = 0; i < a.length && out.length < 6; i++) {
-        if (a[i][0] !== id && norm(a[i][1]) === t0) out.push(a[i]);
+        if (a[i][0] === id) continue;
+        var t = baseTitle(a[i][1]);
+        if (!t) continue;
+        if (t === t0 || (t.length >= 10 && (t.indexOf(t0) === 0 || t0.indexOf(t) === 0))) out.push(a[i]);
       }
       cb(out);
     });
   }
+
 
   /* ---------- الرف ---------- */
   function viewShelf() {
