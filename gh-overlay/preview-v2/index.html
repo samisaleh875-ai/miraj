@@ -221,6 +221,40 @@ body.reading .hdr,body.reading .ftr{display:none}
 }
 @media print{.hdr,.ftr,.reader .bar-top,.reader .pfoot{display:none}}
 
+/* ===== أغلفة بديلة مرسومة (لو صورة المصدر مااتحمّلتش) ===== */
+.bcard .cov{position:relative}
+.bcard .cov img{z-index:2}
+.cfb{position:absolute;top:0;right:0;bottom:0;left:0;z-index:1;display:flex;flex-direction:column;justify-content:center;gap:6px;
+  padding:12px 10px;text-align:center;overflow:hidden;
+  background:linear-gradient(160deg,#16304f 0%,#0c1c33 55%,#1a2740 100%)}
+.cfb:before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;
+  background:radial-gradient(72% 46% at 50% 0,rgba(217,180,85,.20),transparent 72%)}
+.cfb b{position:relative;font-size:13px;line-height:1.55;font-weight:700;color:#f4e7c6;
+  display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.cfb .rule{position:relative;height:1px;margin:2px 12px;background:linear-gradient(90deg,transparent,rgba(217,180,85,.65),transparent)}
+.cfb i{position:relative;font-style:normal;font-size:11px;color:#c9b483;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.book .cover{position:relative;min-height:300px}
+.book .cover img{position:relative;z-index:2}
+.book .cover .cfb b{font-size:22px;-webkit-line-clamp:6}
+.book .cover .cfb i{font-size:14px}
+.lrow .cov{position:relative}
+.lrow .cov img{z-index:2}
+.lrow .cov .cfb{padding:4px}
+.lrow .cov .cfb b{font-size:9px;-webkit-line-clamp:3}
+.lrow .cov .cfb i,.lrow .cov .cfb .rule{display:none}
+
+/* ===== لمسة حديثة على كروت الأقسام (نفس لغة موسوعة الشطرنج) ===== */
+.catgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.catcard{min-height:104px;padding:15px;border-radius:15px;background:rgba(255,255,255,.03);
+  border:1px solid var(--line-2);transition:transform .18s,border-color .18s,background .18s}
+.catcard:hover{transform:translateY(-2px);border-color:var(--line);background:rgba(217,180,85,.06)}
+.catcard .ic{width:40px;height:40px;border-radius:12px;margin-bottom:10px}
+.catcard .tt{font-size:17px;line-height:1.4}
+.catcard .n{font-size:13px}
+@media(max-width:760px){.catgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.catgrid{gap:10px}.catcard{padding:12px;min-height:96px}.catcard .tt{font-size:15px}}
+
 </style>
 </head>
 <body>
@@ -530,13 +564,16 @@ body.reading .hdr,body.reading .ftr{display:none}
     });
   }
 
+  /* غلاف بديل مرسوم: بيبان لو صورة المصدر مااتحمّلتش (كتير من أغلفة archive.org بترجع 404) */
+  function cfb(title, author) {
+    return '<span class="cfb" aria-hidden="true"><b>' + esc(title || '') + '</b><span class="rule"></span><i>' + esc(author || '') + '</i></span>';
+  }
   /* ---------- بطاقات ---------- */
   function bookCard(id, title, author, src, small) {
     var sid = srcId(src);
     var cov = coverOf(id, sid);
     var h = '<a class="bcard" href="#/book/' + encodeURIComponent(id) + '">' +
-      '<span class="cov">' + (cov ? '<img loading="lazy" src="' + esc(cov) + '" alt="">' :
-        '<span class="ph"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg></span>') + '</span>' +
+      '<span class="cov">' + cfb(title, author) + (cov ? '<img loading="lazy" src="' + esc(cov) + '" alt="" onerror="this.style.display=\'none\'">' : '') + '</span>' +
       '<span class="t">' + esc(title) + '</span>' +
       (small ? '' : '<span class="a">' + esc(author || '') + '</span>') + '</a>';
     return h;
@@ -767,7 +804,7 @@ body.reading .hdr,body.reading .ftr{display:none}
       var shelf = jget('mj2-shelf', {});
       var h = '<div class="page"><div class="crumb"><a href="#/">' + esc(t('home')) + '</a> / <a href="#/cat/' + encodeURIComponent(cat) + '">' + esc(catName(cat)) + '</a></div>';
       h += '<div class="book">';
-      h += '<div class="cover">' + (cov ? '<img src="' + esc(cov) + '" alt="' + esc(title) + '">' : '<div style="padding:40px;text-align:center;color:#8fa">—</div>') + '</div>';
+      h += '<div class="cover">' + cfb(title, author) + (cov ? '<img src="' + esc(cov) + '" alt="' + esc(title) + '" onerror="this.style.display=\'none\'">' : '') + '</div>';
       h += '<div><h1>' + esc(title) + '</h1>';
       if (author) h += '<div class="by">' + esc(author) + '</div>';
       h += '<div>';
