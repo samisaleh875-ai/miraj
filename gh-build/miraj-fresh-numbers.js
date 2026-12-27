@@ -32,10 +32,14 @@
          وكل الأرقام دي بتتحسب في scripts/rebuild_index.py --counts-only من الفهرس + readable-ids. */
       var num = document.querySelector('.bc-num');
       if (num && typeof c.readable === 'number') num.textContent = ar(c.readable);
+      /* ٢٧ ديسمبر ٢٠٢٦: كل رقم جنبه وحدة تعريفه — «كتاب تقرأه دلوقتي» مش «كتاب». */
+      var lbl = document.querySelector('.bc-label');
+      if (lbl) lbl.textContent = 'كتاب تقرأه دلوقتي';
       var worksEl = document.getElementById('bcWorks'), dupEl = document.getElementById('bcDup');
       var allEl = document.getElementById('bcAll');
       if (worksEl && typeof c.works_visible === 'number') worksEl.textContent = ar(c.works_visible);
-      if (dupEl && typeof c.display_hidden === 'number') dupEl.textContent = ar(c.display_hidden);
+      if (dupEl && typeof c.duplicate_surplus === 'number') dupEl.textContent = ar(c.duplicate_surplus);
+      else if (dupEl && typeof c.visible === 'number' && typeof c.works_visible === 'number') dupEl.textContent = ar(c.visible - c.works_visible);
       if (allEl && typeof c.visible === 'number') allEl.textContent = ar(c.visible);
       /* الرقم الكبير بقى هو نفسه «متاح للقراءة»، فالسطر المكرر بيتشال */
       var rd = document.querySelector('.bc-read');
@@ -47,6 +51,12 @@
       var vals = [c.arabic_readable, c.other_language_readable, catsN];
       for (var i = 0; i < cells.length && i < vals.length; i++) {
         if (typeof vals[i] === 'number') cells[i].textContent = ar(vals[i]);
+      }
+      /* شريط الفوتر = أرقام المكتبة بالسجل — مش نفس أرقام «تقرأه دلوقتي» مكررة */
+      var sb = document.querySelectorAll('.statbar b');
+      var svals = [c.arabic_visible, c.other_language_visible, catsN];
+      for (var s1 = 0; s1 < sb.length && s1 < svals.length; s1++) {
+        if (typeof svals[s1] === 'number') sb[s1].textContent = ar(svals[s1]);
       }
       var w = document.querySelectorAll('[data-count="works"]');
       for (var a = 0; a < w.length; a++) if (typeof c.works === 'number') w[a].textContent = ar(c.works);
