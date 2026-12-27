@@ -866,7 +866,7 @@ html[data-mj-theme="light"] .appbar{background:linear-gradient(180deg,rgba(217,1
   }
 
   /* ---------- الحالة ---------- */
-  var S = { cats: null, stats: null, picks: null, ar: null, arParts: [], arLoading: [],
+  var S = { cats: null, stats: null, picks: null, ar: null, arParts: [], arLoading: [], fix: null,
     world: [null, null, null, null], worldLoading: [0, 0, 0, 0], meta: {}, readable: null, metaFile: null };
 
   function loadMeta(cb) {
@@ -880,6 +880,14 @@ html[data-mj-theme="light"] .appbar{background:linear-gradient(180deg,rgba(217,1
         S.readable = d.readable || [];
         var k, sc = d.srccodes || {};
         for (k in sc) if (sc.hasOwnProperty(k)) SRC[sc[k]] = k;
+      }
+      if (!S.fix) {
+        S.fix = {};
+        getJSON(D + 'fix-v3.json', function (e2, d2) {
+          if (!e2 && d2) S.fix = d2;
+          cb();
+        });
+        return;
       }
       cb();
     });
@@ -959,15 +967,23 @@ html[data-mj-theme="light"] .appbar{background:linear-gradient(180deg,rgba(217,1
     return null;
   }
   function catName(id) { var c = catById(id); return c ? (isAr() ? c.ar : c.en) : id; }
+  function fixRec(id, r) {
+    if (!r) return r;
+    var c = S.fix && S.fix[id];
+    if (!c || r[3] === c) return r;
+    var out = r.slice ? r.slice() : r;
+    out[3] = c;
+    return out;
+  }
   function metaOf(id, cb) {
-    if (S.meta[id]) { cb(null, S.meta[id]); return; }
+    if (S.meta[id]) { cb(null, fixRec(id, S.meta[id])); return; }
     var shard = 0, k;
     for (k = 0; k < id.length; k++) shard = (shard * 31 + id.charCodeAt(k)) % 64;
-    if (S.meta['#s' + shard]) { cb(null, S.meta['#s' + shard][id] || null); return; }
+    if (S.meta['#s' + shard]) { cb(null, fixRec(id, S.meta['#s' + shard][id] || null)); return; }
     getJSON(LIVE + 'data/meta/' + shard + '.json', function (e, d) {
       if (e) { cb(e); return; }
       S.meta['#s' + shard] = d;
-      cb(null, d[id] || null);
+      cb(null, fixRec(id, d[id] || null));
     });
   }
 
