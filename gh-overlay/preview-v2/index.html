@@ -469,16 +469,16 @@ html[data-mj-theme="light"] .hstat b{color:#8a6414}
 
 /* ===== 2026-12-27: تخطيط الصفحة الرئيسية حسب مراجع سامي (هيرو مكتبة + شريط إحصاءات + شبكة أقسام + شريط التطبيق) ===== */
 .hero2{position:relative;overflow:hidden;border-bottom:1px solid var(--line);isolation:isolate}
-.hero2-bg{position:absolute;left:0;right:0;top:0;bottom:0;background:url(/miraj/img/books-560.webp) center 42%/cover no-repeat;opacity:.55;filter:saturate(.85) contrast(1.02);z-index:-2}
+.hero2-bg{position:absolute;left:0;right:0;top:0;bottom:0;background:url(hero.webp) center 45%/cover no-repeat;opacity:1;z-index:-2}
 .hero2:before{content:'';position:absolute;left:0;right:0;top:0;bottom:0;z-index:-1;
  background:radial-gradient(72% 130% at 50% 0,rgba(217,180,85,.18),transparent 62%),
- linear-gradient(180deg,rgba(10,26,52,.62) 0%,rgba(8,20,40,.66) 45%,rgba(6,14,28,.95) 100%)}
+ linear-gradient(180deg,rgba(8,22,44,.72) 0%,rgba(8,20,40,.70) 45%,rgba(6,14,28,.96) 100%)}
 .hero2-in{position:relative;max-width:1020px;margin:0 auto;padding:30px 18px 44px;text-align:center;color:#f4efe3}
-.hero2-mark{display:inline-flex;align-items:center;gap:10px;font-size:32px;font-weight:800;color:#e8c979;letter-spacing:.5px}
+.hero2-mark{display:inline-flex;align-items:center;gap:10px;font-size:32px;font-weight:800;color:#e8c979;letter-spacing:.5px;text-shadow:0 2px 16px rgba(4,10,20,.9)}
 .hero2-mark img{border-radius:10px;border:1px solid rgba(217,180,85,.45);display:block}
 .hero2-kicker{color:#e0bf6a;font-size:13.5px;letter-spacing:2.5px;margin:6px 0 8px}
-.hero2 h1{font-size:40px;line-height:1.25;margin:0 0 8px;color:#f7f2e6;font-weight:700}
-.hero2-sub{color:rgba(240,235,222,.82);font-size:14.5px;margin:0 0 20px}
+.hero2 h1{font-size:40px;line-height:1.25;margin:0 0 8px;color:#f7f2e6;font-weight:700;text-shadow:0 2px 20px rgba(4,10,20,.9),0 1px 3px rgba(4,10,20,.8)}
+.hero2-sub{color:rgba(244,240,230,.9);font-size:14.5px;margin:0 0 20px;text-shadow:0 1px 10px rgba(4,10,20,.9)}
 .bigsearch2{display:flex;align-items:center;gap:6px;max-width:740px;margin:0 auto;background:rgba(8,18,34,.88);
  border:1px solid rgba(217,180,85,.42);border-radius:999px;padding:6px;box-shadow:0 14px 34px -14px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.05)}
 .bigsearch2 input{flex:1;min-width:0;background:transparent;border:0;color:#f4efe3;font:inherit;font-size:16px;padding:12px 16px;outline:none}
@@ -558,6 +558,18 @@ html[data-mj-theme="light"] .appbar{background:linear-gradient(180deg,rgba(217,1
 .catcard:before{content:"";position:absolute;top:9px;left:50%;transform:translateX(-50%);width:52px;height:30px;border:1px solid rgba(217,180,85,.30);border-bottom:0;border-radius:26px 26px 0 0;pointer-events:none}
 .catcard:hover:before{border-color:rgba(217,180,85,.65)}
 @media(max-width:760px){.catcard:before{display:none}.catcard{padding-top:14px}}
+
+/* ===== شبكة الأقسام الـ18 من تصميم سامي (sprite) ===== */
+.catgrid18{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.ccard{position:relative;display:block;padding-bottom:44.35%;border-radius:12px;overflow:hidden;
+ background-image:url(cats.webp);background-size:600% 300%;background-repeat:no-repeat;
+ box-shadow:0 12px 26px -16px rgba(0,0,0,.85);transition:transform .22s ease,box-shadow .22s ease}
+.ccard:hover{transform:translateY(-2px);box-shadow:0 18px 32px -16px rgba(217,180,85,.55)}
+.allcats{text-align:center;margin:18px 0 4px}
+.allcats .btn{padding:10px 22px}
+@media(max-width:1080px){.catgrid18{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){.catgrid18{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}}
+.statsbar{border-color:rgba(217,180,85,.42)!important;box-shadow:0 22px 44px -26px rgba(0,0,0,.9),inset 0 1px 0 rgba(217,180,85,.12)!important}
 
 </style>
 </head>
@@ -993,7 +1005,8 @@ html[data-mj-theme="light"] .appbar{background:linear-gradient(180deg,rgba(217,1
           h += contBlock();
           /* ===== أقسام المكتبة ===== */
           h += '<div class="sec-head"><h2>أقسام المكتبة</h2><span class="pill">' + num(st.cats) + ' قسمًا رئيسيًا</span></div>';
-          h += catGrid(S.cats || []);
+          h += catGrid18();
+          h += '<div class="allcats"><a class="btn ghost" href="#/sections">كل الأقسام (٣٤) ←</a></div>';
           /* ===== شريط التطبيق ===== */
           h += '<section class="appbar">' +
             '<div class="ab-right"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>' +
@@ -1015,6 +1028,39 @@ html[data-mj-theme="light"] .appbar{background:linear-gradient(180deg,rgba(217,1
       });
       });
     });
+  }
+  /* الأقسام الـ18 المطابقة لتصميم سامي — صورة القسم من طقم التصميم (sprite) */
+  var REF_CATS = [
+    { ar: 'التراث الإسلامي', id: 'heritage' },
+    { ar: 'القرآن والتفسير', id: 'tafsir' },
+    { ar: 'الفقه والحديث', id: 'fiqh' },
+    { ar: 'اللغة واللسانيات', id: 'lang' },
+    { ar: 'التاريخ والحضارات', id: 'hist' },
+    { ar: 'الأدب العربي', id: 'adab' },
+    { ar: 'الأدب العالمي', id: 'lit' },
+    { ar: 'الفلسفة والفكر', id: 'phil' },
+    { ar: 'القانون والسياسة', id: 'qanun' },
+    { ar: 'العلوم الاجتماعية', id: 'soc' },
+    { ar: 'العلوم والتقنية', id: 'sci' },
+    { ar: 'الاقتصاد والأعمال', id: 'biz' },
+    { ar: 'الأديان والمقارنة', id: 'rel' },
+    { ar: 'الأطفال والتعليم', id: 'atfal' },
+    { ar: 'الدوريات والصحف', id: 'dawriyat' },
+    { ar: 'المخطوطات', id: 'makhtutat' },
+    { ar: 'لوحات الخط العربي', id: 'lawhat' },
+    { ar: 'وثاق والتوثيقيات', ext: '/miraj/withaq' }
+  ];
+  function catGrid18() {
+    var h = '<div class="catgrid18">', i, c, col, row, href;
+    for (i = 0; i < REF_CATS.length; i++) {
+      c = REF_CATS[i];
+      col = i % 6; row = Math.floor(i / 6);
+      href = c.ext ? c.ext : '#/cat/' + encodeURIComponent(c.id);
+      h += '<a class="ccard" href="' + href + '" aria-label="' + esc(c.ar) + '"' +
+        ' style="background-position:' + (col * 20) + '% ' + (row * 50) + '%">' +
+        '<span class="sr">' + esc(c.ar) + '</span></a>';
+    }
+    return h + '</div>';
   }
   function catGrid(cats) {
     var h = '<div class="catgrid">', i;
