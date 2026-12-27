@@ -340,6 +340,10 @@ html[data-mj-theme="light"] .note{background:rgba(185,143,34,.12);border-color:r
   .brand-t{font-size:18px}
 }
 
+/* ملاحظة القارئ لما النص مش متاح */
+.reader .note .note-t{margin-bottom:10px;line-height:1.7}
+.reader .note .btn{margin-top:2px}
+
 </style>
 </head>
 <body>
@@ -1136,7 +1140,10 @@ html[data-mj-theme="light"] .note{background:rgba(185,143,34,.12);border-color:r
     var note = document.getElementById('rnote');
     function showNote(msg, link, label) {
       note.style.display = 'block';
-      note.innerHTML = esc(msg) + (link ? ' <a href="' + esc(link) + '" target="_blank" rel="noopener">' + esc(label || t('read_at_source')) + '</a>' : '');
+      var h = msg ? '<div class="note-t">' + esc(msg) + '</div>' : '';
+      if (link) h += '<a class="btn sm" href="' + esc(link) + '" target="_blank" rel="noopener">' + esc(label || t('read_at_source')) + '</a> ';
+      h += '<a class="btn ghost sm" href="#/book/' + encodeURIComponent(id) + '">' + (isAr() ? 'صفحة الكتاب' : 'Book page') + '</a>';
+      note.innerHTML = h;
       art.textContent = '';
     }
     metaOf(id, function (e, r) {
