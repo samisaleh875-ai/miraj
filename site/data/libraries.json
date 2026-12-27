@@ -35,7 +35,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "الموسوعة الشعرية",
@@ -52,7 +53,8 @@
    "ar"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة الجامعة الأمريكية في الشارقة",
@@ -70,7 +72,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة جامعة الإمارات",
@@ -88,7 +91,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية الألبانية",
@@ -106,7 +110,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "الأرشيف الأرمني",
@@ -123,7 +128,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية الأرمينية",
@@ -141,7 +147,8 @@
    "ru"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية الأرجنتينية",
@@ -158,7 +165,8 @@
    "es"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "الأرشيف النمساوي",
@@ -175,7 +183,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية النمساوية",
@@ -193,7 +202,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة جامعة فيينا",
@@ -211,7 +221,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "الأرشيف الوطني الأسترالي",
@@ -227,7 +238,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية الأسترالية",
@@ -244,7 +256,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "تروف",
@@ -260,7 +273,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "لينز",
@@ -276,7 +290,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مشروع غوتنبرغ الأسترالي",
@@ -293,7 +308,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة جامعة سيدني",
@@ -310,7 +326,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية الأذربيجانية",
@@ -328,7 +345,8 @@
    "ru"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية البوسنية",
@@ -346,7 +364,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة بنغلاديش الوطنية",
@@ -364,7 +383,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة جامعة دكا",
@@ -382,7 +402,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "الأرشيف البلجيكي للدولة",
@@ -401,7 +422,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الملكية البلجيكية",
@@ -420,7 +442,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "الأرشيف البلغاري الوطني",
@@ -437,7 +460,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية البلغارية",
@@ -455,7 +479,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية — هيئة البحرين للثقافة والآثار",
@@ -473,7 +498,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية البروناوية",
@@ -508,7 +534,8 @@
    "es"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة العلمية البرازيلية",
@@ -525,7 +552,8 @@
    "pt"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية البرازيلية",
@@ -543,7 +571,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية الرقمية البرازيلية",
@@ -560,7 +589,8 @@
    "pt"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "سايلو",
@@ -579,7 +609,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية البيلاروسية",
@@ -597,7 +628,8 @@
    "ru"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "فيديد بيج",
@@ -614,7 +646,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة جامعة تورونتو",
@@ -631,7 +664,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة جامعة كولومبيا البريطانية",
@@ -648,7 +682,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة جامعة مكغيل",
@@ -666,7 +701,8 @@
    "fr"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة وأرشيف كندا",
@@ -684,7 +720,8 @@
    "fr"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "موسوعة أوكرانيا",
@@ -701,7 +738,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "إي-كوديسيس",
@@ -720,7 +758,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "الأرشيف السويسري",
@@ -739,7 +778,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية السويسرية",
@@ -759,7 +799,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "سايليت",
@@ -775,7 +816,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية الرقمية التشيلية",
@@ -792,7 +834,8 @@
    "es"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "الأرشيف الوطني الصيني",
@@ -808,7 +851,8 @@
    "zh"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة الصين الوطنية",
@@ -826,7 +870,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة جامعة بكين",
@@ -844,7 +889,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية الكولومبية",
@@ -861,7 +907,8 @@
    "es"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية الكوستاريكية — ميغيل أوبريغون ليثانو",
@@ -879,7 +926,8 @@
    "es"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية الكوبية",
@@ -931,7 +979,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية التشيكية",
@@ -949,7 +998,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مانوسكريبتوريوم",
@@ -967,7 +1017,8 @@
    "cs"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "الأرشيف الاتحادي الألماني",
@@ -984,7 +1035,8 @@
    "de"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الحكومية البافارية",
@@ -1003,7 +1055,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية الألمانية",
@@ -1021,7 +1074,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "بيز",
@@ -1038,7 +1092,8 @@
    "de"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة برلين الحكومية",
@@ -1056,7 +1111,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة جامعة غوتنغن",
@@ -1074,7 +1130,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة جامعة هايدلبرغ",
@@ -1092,7 +1149,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة غوتا البحثية",
@@ -1109,7 +1167,8 @@
    "de"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "الأرشيف الوطني الدنماركي",
@@ -1126,7 +1185,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الملكية الدنماركية",
@@ -1144,7 +1204,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "بوكتوبن",
@@ -1161,7 +1222,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية الدومينيكانية",
@@ -1178,7 +1240,8 @@
    "es"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية الجزائرية",
@@ -1196,7 +1259,8 @@
    "fr"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية الإستونية",
@@ -1214,7 +1278,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المستودع الرقمي لمكتبة الإسكندرية",
@@ -1248,7 +1313,8 @@
    "ar"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "دار الكتب والوثائق القومية",
@@ -1265,7 +1331,8 @@
    "ar"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "ديوان العرب",
@@ -1282,7 +1349,8 @@
    "ar"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة الإسكندرية",
@@ -1302,7 +1370,8 @@
    "fr"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة الجامعة الأمريكية بالقاهرة",
@@ -1320,7 +1389,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة هنداوي",
@@ -1338,7 +1408,8 @@
    "ar"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "موقع ميسون سرو",
@@ -1355,7 +1426,8 @@
    "ar"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الرقمية الإسبانية",
@@ -1373,7 +1445,8 @@
    "es"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الملكية في الإسكوريال",
@@ -1390,7 +1463,8 @@
    "es"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية الإسبانية",
@@ -1408,7 +1482,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "ديالنت",
@@ -1424,7 +1499,8 @@
    "es"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة جامعة سلامنكا",
@@ -1441,7 +1517,8 @@
    "es"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة جامعة كومبلوتنسي",
@@ -1458,7 +1535,8 @@
    "es"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "وكالة الأرشيف والمكتبة الوطنية الإثيوبية",
@@ -1476,7 +1554,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "أرشيفات أوروبا",
@@ -1492,7 +1571,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "أوبن إير",
@@ -1508,7 +1588,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "زنودو",
@@ -1543,7 +1624,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "الأرشيف الفنلندي الوطني",
@@ -1578,7 +1660,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "إزيدور",
@@ -1595,7 +1678,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "الأرشيف الوطني الفرنسي",
@@ -1612,7 +1696,8 @@
    "fr"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية الفرنسية",
@@ -1630,7 +1715,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "بيرسيه — الدوريات الفرنسية",
@@ -1684,7 +1770,8 @@
    "fr"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "كتب إصدارات مفتوحة",
@@ -1702,7 +1789,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة السوربون",
@@ -1719,7 +1807,8 @@
    "fr"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "هال — الأرشيف المفتوح الفرنسي",
@@ -1754,7 +1843,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "إنتك أوبن",
@@ -1771,7 +1861,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "الأرشيف الوطني البريطاني",
@@ -1788,7 +1879,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة البريطانية",
@@ -1805,7 +1897,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الرقمية بودليان",
@@ -1822,7 +1915,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية لاسكتلندا",
@@ -1840,7 +1934,8 @@
    "gd"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية لويلز",
@@ -1858,7 +1953,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "الموسوعة البريطانية",
@@ -1875,7 +1971,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "الهيئة العامة للأرشيف الوطني الاسكتلندي",
@@ -1891,7 +1988,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "جلوبال جراي",
@@ -1908,7 +2006,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "كور",
@@ -1924,7 +2023,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مجموعة خليلي",
@@ -1941,7 +2041,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مشروع كِتاب — تحليل النصوص العربية",
@@ -1977,7 +2078,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة جامعة إدنبرة",
@@ -1994,7 +2096,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة جامعة برمنغهام",
@@ -2011,7 +2114,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة جامعة درم",
@@ -2028,7 +2132,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة جامعة كامبريدج",
@@ -2045,7 +2150,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة جامعة كامبريدج",
@@ -2081,7 +2187,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة كلية الدراسات الشرقية والأفريقية",
@@ -2099,7 +2206,8 @@
    "ar"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "ناشرون الكتب المفتوحة",
@@ -2116,7 +2224,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "يوبيكويتي برس",
@@ -2133,7 +2242,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "يوروب بي إم سي",
@@ -2150,7 +2260,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "الأرشيف الجورجي",
@@ -2167,7 +2278,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية الجورجية",
@@ -2185,7 +2297,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "Priaulx Library",
@@ -2241,7 +2354,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة العامة في هونغ كونغ",
@@ -2259,7 +2373,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية الكرواتية",
@@ -2277,7 +2392,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "الأرشيف المجري الوطني",
@@ -2294,7 +2410,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية المجرية",
@@ -2312,7 +2429,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "الأرشيف الوطني الإندونيسي",
@@ -2329,7 +2447,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية الإندونيسية",
@@ -2347,7 +2466,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "الأرشيف الوطني الأيرلندي",
@@ -2364,7 +2484,8 @@
    "ga"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية الأيرلندية",
@@ -2382,7 +2503,8 @@
    "ga"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة تشيستر بيتي",
@@ -2435,7 +2557,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية الإسرائيلية",
@@ -2471,7 +2594,8 @@
    "hi"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الرقمية الوطنية الهندية",
@@ -2489,7 +2613,8 @@
    "hi"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية الهندية",
@@ -2507,7 +2632,8 @@
    "hi"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة الجامعة الملية الإسلامية",
@@ -2526,7 +2652,8 @@
    "ar"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "أوابن",
@@ -2543,7 +2670,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "دليل الدوريات المفتوحة",
@@ -2559,7 +2687,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "دليل الكتب المفتوحة الوصول",
@@ -2576,7 +2705,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "كروس ريف",
@@ -2592,7 +2722,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "ليبريفوكس",
@@ -2609,7 +2740,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مشروع ريبك",
@@ -2625,7 +2757,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "ويكي الكتب العربي",
@@ -2642,7 +2775,8 @@
    "ar"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "ويكي بيانات",
@@ -2659,7 +2793,8 @@
    "ar"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "ويكي مصدر الإنجليزي",
@@ -2676,7 +2811,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "ويكي مصدر العربي",
@@ -2694,7 +2830,8 @@
    "ar"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "ويكيبيديا الإنجليزية",
@@ -2711,7 +2848,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "ويكيبيديا العربية",
@@ -2728,7 +2866,8 @@
    "ar"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية العراقية",
@@ -2745,7 +2884,8 @@
    "ar"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة جامعة بغداد",
@@ -2763,7 +2903,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "كنجور",
@@ -2780,7 +2921,8 @@
    "fa"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة إيران الوطنية",
@@ -2798,7 +2940,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة جامعة طهران",
@@ -2816,7 +2959,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "أرشيف آيسلندا الوطني",
@@ -2833,7 +2977,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة آيسلندا الوطنية",
@@ -2851,7 +2996,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "الأرشيف المركزي للدولة الإيطالي",
@@ -2868,7 +3014,8 @@
    "it"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الأمبروزية",
@@ -2886,7 +3033,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة اللورنتية",
@@ -2904,7 +3052,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية المركزية في فلورنسا",
@@ -2922,7 +3071,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة جامعة بولونيا",
@@ -2940,7 +3090,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة جامايكا الوطنية",
@@ -2958,7 +3109,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "أسك زد للدراسات العربية",
@@ -2974,7 +3126,8 @@
    "ar"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية الأردنية",
@@ -2992,7 +3145,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة الجامعة الأردنية",
@@ -3010,7 +3164,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "J-STAGE",
@@ -3046,7 +3201,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "الثقافة اليابانية الرقمية",
@@ -3063,7 +3219,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية اليابانية",
@@ -3081,7 +3238,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "سيني",
@@ -3098,7 +3256,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة اليابان الوطنية الرقمية",
@@ -3116,7 +3275,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة جامعة طوكيو",
@@ -3134,7 +3294,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة جامعة كيوتو",
@@ -3152,7 +3313,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية الكينية",
@@ -3188,7 +3350,8 @@
    "sw"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "الأرشيف الوطني الكوري",
@@ -3205,7 +3368,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية الكورية",
@@ -3223,7 +3387,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة جامعة سول الوطنية",
@@ -3241,7 +3406,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية الكويتية",
@@ -3259,7 +3425,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية الكازاخية",
@@ -3277,7 +3444,8 @@
    "ru"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية اللبنانية",
@@ -3295,7 +3463,8 @@
    "fr"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة الجامعة الأمريكية في بيروت",
@@ -3313,7 +3482,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة الجامعة اللبنانية",
@@ -3331,7 +3501,8 @@
    "fr"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية الليختنشتاينية",
@@ -3368,7 +3539,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية الليتوانية",
@@ -3386,7 +3558,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية اللوكسمبورغية",
@@ -3405,7 +3578,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية اللاتفية",
@@ -3423,7 +3597,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية للمملكة المغربية",
@@ -3441,7 +3616,8 @@
    "fr"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية المولدوفية",
@@ -3459,7 +3635,8 @@
    "ru"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية الجبل الأسود",
@@ -3495,7 +3672,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية المنغولية",
@@ -3513,7 +3691,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة العامة في ماكاو",
@@ -3531,7 +3710,8 @@
    "pt"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية الموريتانية",
@@ -3568,7 +3748,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية الموريشيوسية",
@@ -3620,7 +3801,8 @@
    "es"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية المكسيكية",
@@ -3637,7 +3819,8 @@
    "es"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "ريداليك",
@@ -3656,7 +3839,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية الماليزية",
@@ -3674,7 +3858,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة جامعة ملايا",
@@ -3692,7 +3877,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية الموزمبيقية",
@@ -3727,7 +3913,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "الأرشيف الوطني الهولندي",
@@ -3745,7 +3932,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "الشعر الدولي",
@@ -3763,7 +3951,8 @@
    "nl"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الملكية الهولندية",
@@ -3781,7 +3970,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "ديلفر",
@@ -3798,7 +3988,8 @@
    "nl"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مجموعات لايدن الرقمية",
@@ -3816,7 +4007,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة جامعة لايدن",
@@ -3834,7 +4026,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "الأرشيف الوطني النرويجي",
@@ -3851,7 +4044,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "الأرشيف الوطني النرويجي",
@@ -3888,7 +4082,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة نيبال الوطنية",
@@ -3906,7 +4101,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "أرشيف نيوزيلندا الوطني",
@@ -3923,7 +4119,8 @@
    "mi"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الرقمية النيوزيلندية",
@@ -3939,7 +4136,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة نيوزيلندا الوطنية",
@@ -3991,7 +4189,8 @@
    "es"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "الأرشيف الوطني الفلبيني",
@@ -4008,7 +4207,8 @@
    "tl"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية الفلبينية",
@@ -4026,7 +4226,8 @@
    "tl"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية الباكستانية",
@@ -4044,7 +4245,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة جامعة البنجاب",
@@ -4062,7 +4264,8 @@
    "ur"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "الأرشيف البولندي",
@@ -4079,7 +4282,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية البولندية",
@@ -4097,7 +4301,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "بولونا",
@@ -4114,7 +4319,8 @@
    "pl"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المعرفة — الموسوعة العربية",
@@ -4169,7 +4375,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية الباراغوايية",
@@ -4204,7 +4411,8 @@
    "ar"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الرقمية القطرية",
@@ -4222,7 +4430,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "دار الكتب القطرية",
@@ -4240,7 +4449,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "متحف الفن الإسلامي في الدوحة",
@@ -4258,7 +4468,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة جامعة قطر",
@@ -4276,7 +4487,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة قطر الوطنية",
@@ -4295,7 +4507,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية الرومانية",
@@ -4313,7 +4526,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية الصربية",
@@ -4331,7 +4545,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية الروسية",
@@ -4349,7 +4564,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "معهد المخطوطات الشرقية",
@@ -4367,7 +4583,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة الدولة الروسية",
@@ -4385,7 +4602,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "إسلام هاوس",
@@ -4411,7 +4629,8 @@
    "ur"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "الألوكة",
@@ -4429,7 +4648,8 @@
    "ar"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "الدرر السنية",
@@ -4446,7 +4666,8 @@
    "ar"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "الديوان",
@@ -4463,7 +4684,8 @@
    "ar"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الشاملة",
@@ -4480,7 +4702,8 @@
    "ar"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة العربية",
@@ -4513,7 +4736,8 @@
    "ar"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "الورّاق",
@@ -4549,7 +4773,8 @@
    "ar"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "دارة الملك عبد العزيز",
@@ -4566,7 +4791,8 @@
    "ar"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مركز الملك فيصل للبحوث والدراسات الإسلامية",
@@ -4584,7 +4810,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة الملك عبد العزيز العامة",
@@ -4602,7 +4829,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة الملك فهد الوطنية",
@@ -4620,7 +4848,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة جامعة الملك سعود",
@@ -4638,7 +4867,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة جامعة الخرطوم",
@@ -4656,7 +4886,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "الأرشيف الوطني السويدي",
@@ -4674,7 +4905,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية السويدية",
@@ -4692,7 +4924,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة جامعة أوبسالا",
@@ -4710,7 +4943,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية السنغافورية",
@@ -4746,7 +4980,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية السلوفاكية",
@@ -4780,7 +5015,8 @@
    "ar"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "صفحات",
@@ -4797,7 +5033,8 @@
    "ar"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "الأرشيف الوطني التايلاندي",
@@ -4814,7 +5051,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية التايلاندية",
@@ -4832,7 +5070,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية الطاجيكية",
@@ -4887,7 +5126,8 @@
    "fr"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "أرشيف الدولة التركي",
@@ -4904,7 +5144,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية التركية",
@@ -4922,7 +5163,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "الموسوعة الإسلامية التركية",
@@ -4939,7 +5181,8 @@
    "tr"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة السليمانية",
@@ -4958,7 +5201,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة جامعة إسطنبول",
@@ -4976,7 +5220,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة جامعة الأناضول",
@@ -4994,7 +5239,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة جامعة كوتش",
@@ -5012,7 +5258,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "نظام المكتبات الوطني — ترينيداد وتوباغو",
@@ -5029,7 +5276,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية التايوانية",
@@ -5065,7 +5313,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مجلس خدمات المكتبات التنزاني — المكتبة الوطنية",
@@ -5084,7 +5333,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "الأرشيف الأوكراني",
@@ -5101,7 +5351,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية الأوكرانية",
@@ -5154,7 +5405,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "PubMed",
@@ -5208,7 +5460,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "أوبن أليكس",
@@ -5224,7 +5477,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "أوبن ستاكس",
@@ -5241,7 +5495,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "أوبن كالتشر",
@@ -5258,7 +5513,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "إريك",
@@ -5274,7 +5530,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "إنكارتا",
@@ -5291,7 +5548,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "الأرشيف الوطني الأمريكي",
@@ -5308,7 +5566,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المجموعات العربية على الإنترنت",
@@ -5327,7 +5586,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الإسلامية",
@@ -5345,7 +5605,8 @@
    "ar"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة العامة الرقمية الأمريكية",
@@ -5362,7 +5623,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة المفتوحة",
@@ -5379,7 +5641,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "الموسوعة الإيرانية",
@@ -5414,7 +5677,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "الموسوعة الكاثوليكية",
@@ -5431,7 +5695,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "الموسوعة اليهودية",
@@ -5448,7 +5713,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "بانكتوم بوكس",
@@ -5465,7 +5731,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "جايستور",
@@ -5497,7 +5764,8 @@
    "ar"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "جوجل للكتب",
@@ -5515,7 +5783,8 @@
    "ar"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "ستاندرد إيبوكس",
@@ -5532,7 +5801,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "سيمانتك سكولار",
@@ -5548,7 +5818,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "شعراء",
@@ -5565,7 +5836,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "صفحة المخطوطات الإسلامية المصوّرة",
@@ -5600,7 +5872,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مؤسسة الشعر",
@@ -5617,7 +5890,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "ماني بوكس",
@@ -5634,7 +5908,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مخطوطات سيناء",
@@ -5651,7 +5926,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مشروع غوتنبرغ",
@@ -5669,7 +5945,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة الكتب الجامعية المفتوحة",
@@ -5686,7 +5963,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة الكونغرس",
@@ -5704,7 +5982,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة جامعة برينستون",
@@ -5721,7 +6000,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة جامعة تكساس",
@@ -5757,7 +6037,8 @@
    "ar"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة جامعة ستانفورد",
@@ -5826,7 +6107,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة جامعة كورنيل",
@@ -5861,7 +6143,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة جامعة ميشيغان",
@@ -5879,7 +6162,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة جامعة هارفارد",
@@ -5896,7 +6180,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة جامعة ييل",
@@ -5913,7 +6198,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة جامعة ييل",
@@ -5948,7 +6234,8 @@
    "ar"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة نيويورك العامة",
@@ -5983,7 +6270,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة هِل مانِسكريبت",
@@ -6019,7 +6307,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "نصوص مقدسة",
@@ -6036,7 +6325,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "هاثي ترست",
@@ -6053,7 +6343,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "وورلد كات",
@@ -6069,7 +6360,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "ويكيميديا كومنز",
@@ -6106,7 +6398,8 @@
    "es"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية الأوزبكية",
@@ -6124,7 +6417,8 @@
    "ru"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "أرشيف الفاتيكان الرسولي",
@@ -6142,7 +6436,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الرسولية الفاتيكانية",
@@ -6160,7 +6455,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الرقمية الفاتيكانية",
@@ -6178,7 +6474,8 @@
    "en"
   ],
   "has_arabic": true,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية الفنزويلية",
@@ -6214,7 +6511,8 @@
    "en"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "المكتبة الوطنية لجنوب أفريقيا",
@@ -6232,7 +6530,8 @@
    "af"
   ],
   "has_arabic": false,
-  "verified_at": "2026-12-27"
+  "verified_at": "2026-12-27",
+  "verified": true
  },
  {
   "name_ar": "مكتبة جامعة كيب تاون",
