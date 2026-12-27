@@ -261,6 +261,18 @@ body.reading .hdr,body.reading .ftr{display:none}
 .ftr-counts .fc{display:inline-flex;align-items:center;gap:6px}
 .ftr-counts b{color:var(--gold-2);font-size:14px;font-weight:800}
 
+/* ===== تنقّل الموبايل: شريط أفقي مرتب من غير قطع أول عنصر ===== */
+@media (max-width:860px){
+  .nav{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    padding-inline:4px;scroll-snap-type:x proximity;gap:2px}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{padding:7px 9px;font-size:14px;scroll-snap-align:start}
+  .hdr-in{padding-top:10px}
+}
+@media (max-width:420px){
+  .nav a{font-size:13px;padding:7px 8px}
+}
+
 </style>
 </head>
 <body>
