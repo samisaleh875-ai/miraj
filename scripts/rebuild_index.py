@@ -277,9 +277,10 @@ def main():
     # ٤) العدّاد — من نفس دالة العدّ اللي بتُستخدم في آخر الخط
     counts, _bycat = count_visible(vis, shown)
     # ٢٧ ديسمبر ٢٠٢٦: الرقم الكبير = «تقرأه دلوقتي» (readable) — بيتحفظ من الأساس
+    _base = load(os.path.join(root, 'counts.json'), {})
     for _k in ('readable', 'arabic_readable', 'other_language_readable'):
-        if _k in base:
-            counts[_k] = base[_k]
+        if _k in _base:
+            counts[_k] = _base[_k]
     counts['records'] = len(rows)
     counts['hidden'] = len(hidden)
     counts['display_hidden'] = len(dh)
