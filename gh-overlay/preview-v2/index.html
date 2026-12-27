@@ -880,11 +880,13 @@ html[data-mj-theme="light"] .appbar{background:linear-gradient(180deg,rgba(217,1
         S.readable = d.readable || [];
         var k, sc = d.srccodes || {};
         for (k in sc) if (sc.hasOwnProperty(k)) SRC[sc[k]] = k;
+        S.fix = { cat: d.fixcat || {}, title: d.fixtitle || {} };
+        S.moves = d.moves || [];
       }
       if (!S.fix) {
-        S.fix = {};
+        S.fix = { cat: {}, title: {} };
         getJSON(D + 'fix-v3.json', function (e2, d2) {
-          if (!e2 && d2) S.fix = d2;
+          if (!e2 && d2) S.fix = { cat: d2.cat || d2 || {}, title: d2.title || {} };
           cb();
         });
         return;
@@ -960,6 +962,11 @@ html[data-mj-theme="light"] .appbar{background:linear-gradient(180deg,rgba(217,1
     getJSON(D + 'w' + i + '-v3.json', function (e, d) {
       S.world[i] = e ? [] : d; S.worldLoading[i] = 0; cb();
     });
+  }
+  function effCat(row) {
+    var f = S.fix && S.fix.cat;
+    if (f) { var c = f[row[0]]; if (c) return c; }
+    return row[3];
   }
   function catById(id) {
     var c = S.cats || [];
@@ -1200,18 +1207,30 @@ html[data-mj-theme="light"] .appbar{background:linear-gradient(180deg,rgba(217,1
       for (si = 0; si < shards.length; si++) (function (k) {
         loadArShard(shards[k], function () {
           var part = S.arParts[shards[k]] || [], j;
-          for (j = 0; j < part.length; j++) if (part[j][3] === cid) rows.push(part[j]);
+          for (j = 0; j < part.length; j++) if (effCat(part[j]) === cid) rows.push(part[j]);
           rows.sort(function (x, y) { return String(x[1]) < String(y[1]) ? -1 : (String(x[1]) > String(y[1]) ? 1 : 0); });
           done++; paint();
         });
       })(si);
+      function addMoves() {
+        var mv = S.moves || [], j, added = 0;
+        for (j = 0; j < mv.length; j++) if (mv[j][3] === cid) { rows.push(mv[j]); added++; }
+        if (added) {
+          rows.sort(function (x, y) { return String(x[1]) < String(y[1]) ? -1 : (String(x[1]) > String(y[1]) ? 1 : 0); });
+        }
+        paint();
+      }
+      (function waitMoves() {
+        if (S.metaFile) { addMoves(); return; }
+        setTimeout(waitMoves, 120);
+      })();
     });
   }
   function renderWorldCat(cid) {
     var rows = [], i, j;
     for (i = 0; i < 4; i++) {
       var w = S.world[i] || [];
-      for (j = 0; j < w.length; j++) if (w[j][3] === cid) rows.push(w[j]);
+      for (j = 0; j < w.length; j++) if (effCat(w[j]) === cid) rows.push(w[j]);
     }
     var h = '<div class="h-sec"><h2>' + esc(t('other_langs')) + '</h2><span class="chip">' + num(rows.length) + '</span></div><div class="row">';
     for (j = 0; j < rows.length && j < 60; j++) h += bookCard(rows[j][0], rows[j][1], rows[j][2], rows[j][5]);
