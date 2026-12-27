@@ -467,6 +467,98 @@ html[data-mj-theme="light"] .hstat b{color:#8a6414}
   .hstat b{font-size:20px}
 }
 
+/* ===== 2026-12-27: تخطيط الصفحة الرئيسية حسب مراجع سامي (هيرو مكتبة + شريط إحصاءات + شبكة أقسام + شريط التطبيق) ===== */
+.hero2{position:relative;overflow:hidden;border-bottom:1px solid var(--line);isolation:isolate}
+.hero2-bg{position:absolute;left:0;right:0;top:0;bottom:0;background:url(/miraj/img/books-560.webp) center 42%/cover no-repeat;opacity:.55;filter:saturate(.85) contrast(1.02);z-index:-2}
+.hero2:before{content:'';position:absolute;left:0;right:0;top:0;bottom:0;z-index:-1;
+ background:radial-gradient(72% 130% at 50% 0,rgba(217,180,85,.18),transparent 62%),
+ linear-gradient(180deg,rgba(10,26,52,.62) 0%,rgba(8,20,40,.66) 45%,rgba(6,14,28,.95) 100%)}
+.hero2-in{position:relative;max-width:1020px;margin:0 auto;padding:30px 18px 44px;text-align:center;color:#f4efe3}
+.hero2-mark{display:inline-flex;align-items:center;gap:10px;font-size:32px;font-weight:800;color:#e8c979;letter-spacing:.5px}
+.hero2-mark img{border-radius:10px;border:1px solid rgba(217,180,85,.45);display:block}
+.hero2-kicker{color:#e0bf6a;font-size:13.5px;letter-spacing:2.5px;margin:6px 0 8px}
+.hero2 h1{font-size:40px;line-height:1.25;margin:0 0 8px;color:#f7f2e6;font-weight:700}
+.hero2-sub{color:rgba(240,235,222,.82);font-size:14.5px;margin:0 0 20px}
+.bigsearch2{display:flex;align-items:center;gap:6px;max-width:740px;margin:0 auto;background:rgba(8,18,34,.88);
+ border:1px solid rgba(217,180,85,.42);border-radius:999px;padding:6px;box-shadow:0 14px 34px -14px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.05)}
+.bigsearch2 input{flex:1;min-width:0;background:transparent;border:0;color:#f4efe3;font:inherit;font-size:16px;padding:12px 16px;outline:none}
+.bigsearch2 input::placeholder{color:rgba(240,235,222,.55)}
+.bs-btn{display:inline-flex;align-items:center;gap:8px;flex:none;background:linear-gradient(180deg,#eacd82,#c9a344);color:#1a1204;
+ border:0;border-radius:999px;padding:12px 26px;font:inherit;font-weight:800;cursor:pointer;transition:transform .22s ease,box-shadow .22s ease}
+.bs-btn:hover{transform:translateY(-1px);box-shadow:0 10px 22px -10px rgba(217,180,85,.9)}
+.bs-btn .i{width:18px;height:18px}
+.adv-link{display:inline-flex;align-items:center;gap:7px;margin-top:14px;color:#e8cd88;font-size:13.5px;text-decoration:none;border:1px solid rgba(217,180,85,.38);border-radius:999px;padding:8px 16px;background:rgba(9,20,38,.6);transition:background .22s ease,border-color .22s ease}
+.adv-link:hover{background:rgba(217,180,85,.14);border-color:rgba(217,180,85,.65)}
+.adv-link .i{width:16px;height:16px}
+.statsbar-wrap{max-width:1220px;margin:-30px auto 0;padding:0 18px;position:relative;z-index:3}
+.statsbar{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:16px;
+ background:linear-gradient(180deg,rgba(13,26,47,.97),rgba(8,17,32,.97));box-shadow:0 22px 40px -26px rgba(0,0,0,.85)}
+.sb-item{display:flex;align-items:center;justify-content:center;gap:12px;padding:16px 14px;min-width:0}
+.sb-item + .sb-item{border-right:1px solid var(--line-2)}
+.sb-item .i{width:26px;height:26px;flex:none;color:#e0bf6a}
+.sb-item b{display:block;font-size:20px;line-height:1.15;color:#e8c979;font-variant-numeric:tabular-nums}
+.sb-item span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.sec-head{position:relative;display:flex;align-items:center;justify-content:center;margin:34px 0 16px}
+.sec-head:before,.sec-head:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+.sec-head h2{font-size:23px;margin:0;padding:0 18px;white-space:nowrap}
+.sec-head .pill{position:absolute;left:0;top:50%;transform:translateY(-50%);font-size:12.5px;color:var(--gold-2);
+ border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--glass)}
+.catgrid{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.catcard{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:116px;padding:20px 8px 14px;
+ text-align:center;border-radius:14px;border:1px solid var(--line-2);
+ background:linear-gradient(180deg,rgba(217,180,85,.10),rgba(217,180,85,.015) 60%),var(--glass)}
+.catcard:hover{transform:translateY(-2px);border-color:rgba(217,180,85,.55);background:linear-gradient(180deg,rgba(217,180,85,.18),rgba(217,180,85,.03) 60%),var(--glass-2)}
+.catcard .ic{width:auto;height:auto;border:0;background:transparent;margin:0;border-radius:0}
+.catcard .ic .i{width:28px;height:28px;color:#e0bf6a}
+.catcard .tt{font-size:14px;font-weight:700;line-height:1.35}
+.catcard .n{font-size:11.5px;color:var(--muted);margin:0}
+.appbar{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:34px 0 10px;padding:18px 22px;border-radius:18px;
+ border:1px solid var(--line);background:linear-gradient(180deg,rgba(217,180,85,.12),rgba(9,20,38,.55));box-shadow:var(--sh)}
+.ab-right{display:flex;align-items:center;gap:12px}
+.ab-right .i{width:30px;height:30px;flex:none;color:#e0bf6a}
+.ab-right b{display:block;font-size:16.5px}
+.ab-right span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.ab-feats{display:flex;flex-wrap:wrap;gap:16px;flex:1;font-size:13px;color:var(--ink-2)}
+.ab-feats span{display:inline-flex;align-items:center;gap:6px}
+.ab-feats .i{width:16px;height:16px;color:#e0bf6a}
+html[data-mj-theme="light"] .statsbar{background:linear-gradient(180deg,#12203a,#0d1830)}
+html[data-mj-theme="light"] .catcard{background:linear-gradient(180deg,rgba(217,180,85,.14),rgba(255,255,255,.6) 60%),#fff}
+html[data-mj-theme="light"] .appbar{background:linear-gradient(180deg,rgba(217,180,85,.16),#fff)}
+@media(max-width:1080px){.catgrid{grid-template-columns:repeat(4,minmax(0,1fr))}.sb-item b{font-size:18px}}
+@media(max-width:760px){
+ .hero2-in{padding:22px 14px 40px}
+ .hero2-mark{font-size:26px}
+ .hero2-mark img{width:34px;height:34px}
+ .hero2 h1{font-size:26px}
+ .hero2-kicker{letter-spacing:1.5px;font-size:12px}
+ .hero2-sub{font-size:13px}
+ .bigsearch2{border-radius:18px;flex-wrap:wrap;padding:8px}
+ .bigsearch2 input{font-size:15px;padding:10px 12px;flex:1 1 100%}
+ .bs-btn{flex:1 1 100%;justify-content:center}
+ .statsbar{grid-template-columns:1fr 1fr}
+ .sb-item{padding:13px 10px;gap:9px;justify-content:flex-start}
+ .sb-item + .sb-item{border-right:0}
+ .sb-item:nth-child(even){border-right:1px solid var(--line-2)}
+ .sb-item:nth-child(n+3){border-top:1px solid var(--line-2)}
+ .sb-item .i{width:20px;height:20px}
+ .sb-item b{font-size:16px}
+ .sb-item span{font-size:11.5px}
+ .statsbar-wrap{margin-top:-24px;padding:0 12px}
+ .sec-head h2{font-size:19px;padding:0 12px}
+ .sec-head .pill{position:static;transform:none;margin:0 0 0 10px;font-size:11.5px;padding:4px 9px;white-space:nowrap}
+ .sec-head{flex-wrap:wrap}
+ .catgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .catcard{min-height:98px;padding:12px 6px}
+ .catcard .tt{font-size:13.5px}
+ .appbar{padding:15px 16px;gap:12px}
+ .ab-feats{gap:10px 14px;font-size:12px}
+ .appbar .btn{width:100%;text-align:center}
+}
+
+.catcard:before{content:"";position:absolute;top:9px;left:50%;transform:translateX(-50%);width:52px;height:30px;border:1px solid rgba(217,180,85,.30);border-bottom:0;border-radius:26px 26px 0 0;pointer-events:none}
+.catcard:hover:before{border-color:rgba(217,180,85,.65)}
+@media(max-width:760px){.catcard:before{display:none}.catcard{padding-top:14px}}
+
 </style>
 </head>
 <body>
@@ -876,25 +968,43 @@ html[data-mj-theme="light"] .hstat b{color:#8a6414}
         loadReadable(function () {
           var st = official();
           var h = '';
-          h += '<section class="hero"><div class="hero-in">' +
-            '<div><div class="hero-kicker">' + esc(t('kicker')) + '</div>' +
-            '<h1><span>' + esc(t('h1a')) + '</span> — ' + esc(t('h1b')) + '</h1>' +
-            '<p class="lead">' + esc(t('lead')) + '</p>' +
-            '<form class="bigsearch" id="bigsearch"><label class="sr" for="bq">' + esc(t('search')) + '</label>' +
-            '<input id="bq" type="search" placeholder="' + esc(t('search_ph')) + '" autocomplete="off">' +
-            '<button class="btn" type="submit">' + esc(t('search')) + '</button></form>' +
-            '<div class="hero-stats">' +
-            '<div class="hstat"><b>' + num(st.records) + '</b><span>' + esc(t('stat_books')) + '</span></div>' +
-            '<div class="hstat"><b>' + num(st.arabic) + '</b><span>' + esc(t('stat_ar')) + '</span></div>' +
-            '<div class="hstat"><b>' + num(st.cats) + '</b><span>' + esc(t('stat_cats')) + '</span></div>' +
-            '<div class="hstat"><b>' + num((S.stats && S.stats.readable) || 0) + '</b><span>' + esc(t('readable')) + '</span></div>' +
-            '</div></div>' +
-            '<div class="hero-art"><img src="/miraj/img/books-560.webp" alt="' + esc(t('kicker')) + '" width="560" height="373"><span class="glow"></span></div>' +
+          /* ===== الهيرو: صورة مكتبة + الشعار في النص + البحث ===== */
+          h += '<section class="hero2">' +
+            '<div class="hero2-bg" aria-hidden="true"></div>' +
+            '<div class="hero2-in">' +
+              '<div class="hero2-mark"><img src="/miraj/brand/miraj-v1/icon-192.png" alt="" width="44" height="44"><span>مِعراج</span></div>' +
+              '<div class="hero2-kicker">' + esc(t('kicker')) + '</div>' +
+              '<h1>عالمٌ من المعرفة، بين يديك</h1>' +
+              '<p class="hero2-sub">كتب عربية وعالمية · تراث · علوم · أدب · فكر · تاريخ · وثائقيات</p>' +
+              '<form class="bigsearch2" id="bigsearch"><label class="sr" for="bq">' + esc(t('search')) + '</label>' +
+              '<input id="bq" type="search" placeholder="ابحث عن كتاب، مؤلف، موضوع، قسم …" autocomplete="off">' +
+              '<button class="bs-btn" type="submit"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg> ' + esc(t('search')) + '</button>' +
+              '</form>' +
+              '<a class="adv-link" href="#/browse"><svg class="i" aria-hidden="true"><use href="#i-settings"/></svg> البحث المتقدم</a>' +
+            '</div></section>';
+          /* ===== شريط الإحصاءات ===== */
+          h += '<section class="statsbar-wrap"><div class="statsbar">' +
+            '<div class="sb-item"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg><div><b>' + num(st.records) + '</b><span>كتابًا إجماليًا</span></div></div>' +
+            '<div class="sb-item"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg><div><b>' + num(st.arabic) + '</b><span>بالعربية</span></div></div>' +
+            '<div class="sb-item"><svg class="i" aria-hidden="true"><use href="#i-columns"/></svg><div><b>' + num(st.cats) + '</b><span>قسمًا</span></div></div>' +
+            '<div class="sb-item"><svg class="i" aria-hidden="true"><use href="#i-bookopen"/></svg><div><b>' + num((S.stats && S.stats.readable) || 0) + '</b><span>كتابًا للقراءة عبر الموقع</span></div></div>' +
             '</div></section>';
           h += '<div class="page">';
           h += contBlock();
-          h += '<div class="h-sec"><h2>' + esc(t('sections_t')) + '</h2><a class="more" href="#/sections">' + esc(t('all')) + ' ←</a></div>';
-          h += catGrid((S.cats || []).slice(0, 8));
+          /* ===== أقسام المكتبة ===== */
+          h += '<div class="sec-head"><h2>أقسام المكتبة</h2><span class="pill">' + num(st.cats) + ' قسمًا رئيسيًا</span></div>';
+          h += catGrid(S.cats || []);
+          /* ===== شريط التطبيق ===== */
+          h += '<section class="appbar">' +
+            '<div class="ab-right"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>' +
+              '<div><b>تطبيق مِعراج للأندرويد</b><span>مكتبتك دائمًا معك</span></div></div>' +
+            '<div class="ab-feats">' +
+              '<span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg> تحميل مباشر وسريع</span>' +
+              '<span><svg class="i" aria-hidden="true"><use href="#i-bookopen"/></svg> قراءة داخل الموقع</span>' +
+              '<span><svg class="i" aria-hidden="true"><use href="#i-stats"/></svg> متوافق مع جميع الأجهزة</span>' +
+            '</div>' +
+            '<a class="btn" href="/miraj/app">تحميل التطبيق</a>' +
+            '</section>';
           h += readShelf();
           h += shelfBlock();
           h += '<div class="note" style="margin-top:28px">' + esc(t('measured')) + ': ' + num(st.records) + ' / ' + num(st.arabic) + '</div>';
