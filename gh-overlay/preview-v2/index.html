@@ -273,6 +273,73 @@ body.reading .hdr,body.reading .ftr{display:none}
   .nav a{font-size:13px;padding:7px 8px}
 }
 
+/* ===== ترويسة حديثة على شكل كبسولة (نفس لغة موسوعة الشطرنج) ===== */
+@media (min-width:861px){
+  .hdr{background:transparent;border-bottom:0;backdrop-filter:none;padding-top:14px}
+  .hdr-in{background:rgba(12,20,34,.92);border:1px solid var(--line-2);border-radius:20px;
+    padding:12px 16px;box-shadow:0 18px 44px rgba(0,0,0,.35);backdrop-filter:blur(10px)}
+  .nav{margin-right:18px}
+  .nav a{border:1px solid transparent}
+  .nav a:hover{border-color:var(--line-2);background:rgba(255,255,255,.04)}
+  .nav a.on{color:#0b1524;background:linear-gradient(180deg,#e8c877,#d0a94f);border-color:#e8c877;font-weight:800}
+  .ibtn{width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;
+    border:1px solid var(--line-2);border-radius:50%;background:rgba(255,255,255,.03);margin-inline-start:8px}
+  .ibtn:hover{border-color:var(--gold-2);background:rgba(217,180,85,.10)}
+  .lang{width:auto;padding:0 12px;border-radius:999px;font-size:13px}
+  .hsearch{border-radius:999px;padding:3px 6px}
+  .hsearch input{width:210px}
+}
+@media (min-width:861px) and (max-width:1100px){
+  .hsearch input{width:150px}
+  .nav a{font-size:14px;padding:7px 9px}
+}
+
+/* ===== الوضع الفاتح (تبديل من الترويسة) ===== */
+html[data-mj-theme="light"]{
+  --navy-950:#efe9db; --navy-900:#f7f3ea; --navy-800:#ffffff; --navy-700:#f2ece0;
+  --ink:#182031; --ink-2:#3a4560; --muted:#6c7789;
+  --line:rgba(160,120,30,.30); --line-2:rgba(20,30,50,.13);
+  --glass:rgba(20,30,50,.04); --glass-2:rgba(20,30,50,.075);
+  --gold:#b98f22; --gold-2:#8a6414; --gold-3:#8a6414;
+  --sh:0 12px 28px rgba(20,30,50,.10);
+}
+html[data-mj-theme="light"] body{background:var(--navy-900);color:var(--ink);background-image:none}
+html[data-mj-theme="light"] a:hover{color:#000}
+html[data-mj-theme="light"] .hdr-in{background:rgba(255,255,255,.9);border-color:var(--line-2)}
+html[data-mj-theme="light"] .hdr{background:transparent}
+html[data-mj-theme="light"] .ibtn{border-color:var(--line-2);background:rgba(20,30,50,.03)}
+html[data-mj-theme="light"] .nav a.on{color:#fff;background:linear-gradient(180deg,#b98f22,#8a6414);border-color:#b98f22}
+html[data-mj-theme="light"] .chip{background:rgba(20,30,50,.05)}
+html[data-mj-theme="light"] .catcard{background:#fff;border-color:var(--line-2)}
+html[data-mj-theme="light"] .catcard:hover{background:#fffdf7;border-color:var(--gold)}
+html[data-mj-theme="light"] .catcard .ic{background:rgba(185,143,34,.12);border-color:rgba(185,143,34,.3);color:#8a6414}
+html[data-mj-theme="light"] .bcard .cov{border-color:var(--line-2);background:#e9e2d3}
+html[data-mj-theme="light"] .cfb{background:linear-gradient(160deg,#fffdf6 0%,#f3ecdd 55%,#efe6d2 100%)}
+html[data-mj-theme="light"] .cfb b{color:#2a2416}
+html[data-mj-theme="light"] .cfb i{color:#7a6a45}
+html[data-mj-theme="light"] .meta div{background:#fff;border-color:var(--line-2)}
+html[data-mj-theme="light"] .rights{background:rgba(185,143,34,.10);color:#3a3320}
+html[data-mj-theme="light"] .reader .paper,.html[data-mj-theme="light"] .reader .ptext{background:#fffdf7;color:#1a2230}
+html[data-mj-theme="light"] .ftr{background:#f0eadc;border-top-color:var(--line-2)}
+html[data-mj-theme="light"] .hero-art img{border-color:var(--line-2);box-shadow:0 14px 30px rgba(20,30,50,.14)}
+html[data-mj-theme="light"] .hero-art .glow{background:radial-gradient(60% 100% at 50% 0,rgba(185,143,34,.18),transparent 70%)}
+html[data-mj-theme="light"] .btn.ghost{color:#8a6414;border-color:rgba(138,100,20,.45)}
+html[data-mj-theme="light"] .lrow{background:#fff;border-color:var(--line-2)}
+html[data-mj-theme="light"] .hsearch{background:#fff;border-color:var(--line-2)}
+html[data-mj-theme="light"] .note{background:rgba(185,143,34,.12);border-color:rgba(185,143,34,.35);color:#3a3320}
+
+@media (min-width:861px){
+  .hdr-in{flex-wrap:nowrap}
+  .hsearch input{width:190px}
+  .brand{margin-inline-start:auto}
+  .brand-t small{white-space:nowrap}
+}
+@media (min-width:861px) and (max-width:1180px){
+  .nav a{font-size:13.5px;padding:6px 7px}
+  .hsearch input{width:140px}
+  .brand-t{font-size:18px}
+}
+
 </style>
 </head>
 <body>
@@ -301,6 +368,7 @@ body.reading .hdr,body.reading .ftr{display:none}
       <button type="submit" class="ibtn" aria-label="بحث"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></button>
     </form>
     <a class="ibtn" href="/miraj/app" aria-label="تطبيق مِعراج" title="تطبيق مِعراج"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg></a>
+    <button class="ibtn" id="themebtn" type="button" aria-label="تبديل الوضع الغامق/الفاتح" title="الوضع الغامق/الفاتح"><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg></button>
     <button class="ibtn lang" id="langbtn" type="button" aria-label="تغيير اللغة">EN</button>
   </div>
 </header>
@@ -332,6 +400,30 @@ body.reading .hdr,body.reading .ftr{display:none}
 (function () {
   'use strict';
 
+
+
+  /* ---------- الوضع الغامق/الفاتح ---------- */
+  (function () {
+    var KEY = 'mj2-theme';
+    function apply(th) {
+      var el = document.documentElement;
+      if (th === 'light') el.setAttribute('data-mj-theme', 'light'); else el.removeAttribute('data-mj-theme');
+      var b = document.getElementById('themebtn');
+      if (b) { var u = b.querySelector('use'); if (u) u.setAttribute('href', th === 'light' ? '#i-sun' : '#i-moon'); }
+    }
+    var saved = '';
+    try { saved = localStorage.getItem(KEY) || ''; } catch (e) {}
+    apply(saved);
+    document.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (!t || !t.closest) return;
+      if (!t.closest('#themebtn')) return;
+      var now = document.documentElement.getAttribute('data-mj-theme') === 'light' ? 'light' : 'dark';
+      var next = now === 'light' ? 'dark' : 'light';
+      apply(next);
+      try { localStorage.setItem(KEY, next); } catch (e) {}
+    }, true);
+  })();
 
   /* ---------- عدادات الزوار والتحميل (تحت خالص في الفوتر) ---------- */
   (function () {
@@ -633,7 +725,7 @@ body.reading .hdr,body.reading .ftr{display:none}
     var sid = srcId(src);
     var cov = coverOf(id, sid);
     var h = '<a class="bcard" href="#/book/' + encodeURIComponent(id) + '">' +
-      '<span class="cov">' + cfb(title, author) + (cov ? '<img loading="lazy" src="' + esc(cov) + '" alt="" onerror="this.style.display=\'none\'">' : '') + '</span>' +
+      '<span class="cov">' + cfb(title, author) + (cov ? '<img loading="lazy" src="' + esc(cov) + '" alt="" onload="if(this.naturalWidth===160&&this.naturalHeight===110)this.style.display=\'none\'" onerror="this.style.display=\'none\'">' : '') + '</span>' +
       '<span class="t">' + esc(title) + '</span>' +
       (small ? '' : '<span class="a">' + esc(author || '') + '</span>') + '</a>';
     return h;
@@ -818,9 +910,18 @@ body.reading .hdr,body.reading .ftr{display:none}
       shown[row[0]] = 1;
       hits.push(row);
     }
+    function score(row) {
+      var t = norm(row[1]), a = norm(row[2]);
+      if (t === needle) return 0;
+      if (t.indexOf(needle) === 0) return 1;
+      if (t.indexOf(needle) > -1) return 2;
+      if (a.indexOf(needle) === 0) return 3;
+      return 4;
+    }
     function paint(done, totalFiles, scanned) {
       var h = '<div class="row">', i;
-      for (i = 0; i < hits.length && i < 60; i++) h += bookCard(hits[i][0], hits[i][1], hits[i][2], hits[i][5] || hits[i][4]);
+      var sorted = hits.slice(0).sort(function (x, y) { return score(x) - score(y); });
+      for (i = 0; i < sorted.length && i < 60; i++) h += bookCard(sorted[i][0], sorted[i][1], sorted[i][2], sorted[i][5] || sorted[i][4]);
       h += '</div>';
       if (!hits.length) h = done ? '<div class="empty">' + esc(t('noresults')) + '</div>' : '';
       $('#sres').innerHTML = h;
@@ -864,7 +965,7 @@ body.reading .hdr,body.reading .ftr{display:none}
       var shelf = jget('mj2-shelf', {});
       var h = '<div class="page"><div class="crumb"><a href="#/">' + esc(t('home')) + '</a> / <a href="#/cat/' + encodeURIComponent(cat) + '">' + esc(catName(cat)) + '</a></div>';
       h += '<div class="book">';
-      h += '<div class="cover">' + cfb(title, author) + (cov ? '<img src="' + esc(cov) + '" alt="' + esc(title) + '" onerror="this.style.display=\'none\'">' : '') + '</div>';
+      h += '<div class="cover">' + cfb(title, author) + (cov ? '<img src="' + esc(cov) + '" alt="' + esc(title) + '" onload="if(this.naturalWidth===160&&this.naturalHeight===110)this.style.display=\'none\'" onerror="this.style.display=\'none\'">' : '') + '</div>';
       h += '<div><h1>' + esc(title) + '</h1>';
       if (author) h += '<div class="by">' + esc(author) + '</div>';
       h += '<div>';
