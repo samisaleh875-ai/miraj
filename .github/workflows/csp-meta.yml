@@ -1,0 +1,56 @@
+name: csp-meta
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  add-meta:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Add CSP meta and fix stale pages.dev links
+        run: |
+          python3 - <<'PY'
+          import io, os
+          CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https:; media-src 'self' https:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; base-uri 'self'; form-action 'self'"
+          tag = '<meta http-equiv="Content-Security-Policy" content="' + CSP + '">\n<meta name="referrer" content="strict-origin-when-cross-origin">\n'
+          reps = [("https://withaq-ez4.pages.dev", "https://samisaleh875-ai.github.io/miraj/withaq"),
+                  ("https://rawabti.pages.dev", "https://samisaleh875-ai.github.io/rawabti")]
+          changed = 0
+          links = 0
+          for dirpath, dirs, files in os.walk("site/withaq"):
+              for f in files:
+                  if not f.endswith(".html"):
+                      continue
+                  p = os.path.join(dirpath, f)
+                  try:
+                      s = io.open(p, encoding="utf-8").read()
+                  except Exception:
+                      continue
+                  o = s
+                  for a, b in reps:
+                      if a in s:
+                          links += s.count(a)
+                          s = s.replace(a, b)
+                  if "Content-Security-Policy" not in s:
+                      low = s.lower()
+                      i = low.find("<head")
+                      if i >= 0:
+                          j = s.find(">", i)
+                          if j >= 0:
+                              s = s[:j + 1] + "\n" + tag + s[j + 1:]
+                  if s != o:
+                      io.open(p, "w", encoding="utf-8").write(s)
+                      changed += 1
+          print("changed", changed, "links", links)
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name "sami-security-bot"
+          git config user.email "security-bot@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "security: add CSP + referrer meta to withaq, fix stale pages.dev links"
+          git push
