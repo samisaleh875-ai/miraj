@@ -144,6 +144,11 @@ def counts_only(root):
         return 1
     idx, _ = count_visible(vis, vis)
     counts = dict(base)
+    # ٢٧ ديسمبر ٢٠٢٦: الأرقام اللي بتتجاب من readable-ids.json تفضل من الأساس،
+    # وإلا fix_html بيكتب الرقم الكبير = visible قبل ما mark_readable يحسب الreadable.
+    for _k in ('readable', 'arabic_readable', 'other_language_readable'):
+        if _k in base:
+            counts[_k] = base[_k]
     counts['works_visible'] = idx['works_visible']
     counts['category_counts'] = idx['category_counts']
     counts['languages'] = idx['languages']
@@ -271,6 +276,10 @@ def main():
 
     # ٤) العدّاد — من نفس دالة العدّ اللي بتُستخدم في آخر الخط
     counts, _bycat = count_visible(vis, shown)
+    # ٢٧ ديسمبر ٢٠٢٦: الرقم الكبير = «تقرأه دلوقتي» (readable) — بيتحفظ من الأساس
+    for _k in ('readable', 'arabic_readable', 'other_language_readable'):
+        if _k in base:
+            counts[_k] = base[_k]
     counts['records'] = len(rows)
     counts['hidden'] = len(hidden)
     counts['display_hidden'] = len(dh)
