@@ -874,10 +874,16 @@ body.reading .hdr,body.reading .ftr{display:none}
       h += '</div>';
       h += '<div class="rights"><b>' + esc(t('rights')) + ':</b> ' + esc(t('rights_note')) + '</div>';
       h += '</div></div>';
+      h += '<div id="copies"></div>';
       var rel = relatedOf(cat, id);
       if (rel.length) h += '<div class="h-sec"><h2>' + esc(t('related')) + '</h2></div>' + rowOf(rel, 12);
       h += '</div>';
       a.innerHTML = h;
+      copiesOf(id, title, function (list) {
+        var el = document.getElementById('copies');
+        if (!el || !list.length) return;
+        el.innerHTML = '<div class="h-sec"><h2>' + (isAr() ? 'نسخ أخرى من الكتاب' : 'Other copies of this book') + '</h2></div>' + rowOf(list, 12);
+      });
       var sb = document.getElementById('shbtn');
       if (sb) sb.onclick = function () {
         var s = jget('mj2-shelf', {});
@@ -893,6 +899,18 @@ body.reading .hdr,body.reading .ftr{display:none}
     var p = S.picks || [];
     for (i = 0; i < p.length && out.length < 12; i++) if (p[i][3] === cat && p[i][0] !== id) out.push(p[i]);
     return out;
+  }
+
+  /* نسخ أخرى من الكتاب: نفس العنوان (بعد التطبيع) من فهرس الكتب العربية */
+  function copiesOf(id, title, cb) {
+    loadAR(function () {
+      var out = [], i, t0 = norm(title || ''), a = S.ar || [];
+      if (!t0) { cb(out); return; }
+      for (i = 0; i < a.length && out.length < 6; i++) {
+        if (a[i][0] !== id && norm(a[i][1]) === t0) out.push(a[i]);
+      }
+      cb(out);
+    });
   }
 
   /* ---------- الرف ---------- */
