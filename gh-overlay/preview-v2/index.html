@@ -756,6 +756,7 @@ html[data-mj-theme="light"] .appbar{background:linear-gradient(180deg,rgba(217,1
   /* ---------- نصوص الواجهة ---------- */
   var T = {
     ar: {
+      'nav:/most-read': 'مختارات', 'nav:/withaq': 'وِثاق',
       nav_home: 'الرئيسية', nav_library: 'المكتبة', nav_sections: 'الأقسام', nav_authors: 'المؤلفون',
       nav_series: 'السلاسل', nav_picks: 'مختارات', nav_libraries: 'المكتبات', nav_withaq: 'وِثاق', nav_shelf: 'رفّي',
       search_ph2: 'ابحث عن كتاب، مؤلف، موضوع، قسم …', adv_search: 'البحث المتقدم',
@@ -794,6 +795,7 @@ html[data-mj-theme="light"] .appbar{background:linear-gradient(180deg,rgba(217,1
       measured: 'أرقام مقاسة من فهرس المكتبة نفسه', total: 'الإجمالي', readable: 'متاح للقراءة داخل الموقع'
     },
     en: {
+      'nav:/most-read': 'Picks', 'nav:/withaq': 'Withaq',
       nav_home: 'Home', nav_library: 'Library', nav_sections: 'Sections', nav_authors: 'Authors',
       nav_series: 'Series', nav_picks: 'Picks', nav_libraries: 'Libraries', nav_withaq: 'Withaq', nav_shelf: 'My shelf',
       search_ph2: 'Search a book, author, subject, section …', adv_search: 'Advanced search',
@@ -1738,7 +1740,10 @@ html[data-mj-theme="light"] .appbar{background:linear-gradient(180deg,rgba(217,1
     var els = document.querySelectorAll('[data-i18n]'), i, k;
     for (i = 0; i < els.length; i++) {
       k = els[i].getAttribute('data-i18n');
-      if (k && T[lang] && T[lang][k]) els[i].textContent = T[lang][k];
+      if (k && T[lang] && T[lang][k]) {
+        var sp = els[i].querySelector('span');
+        if (sp) sp.textContent = T[lang][k]; else els[i].textContent = T[lang][k];
+      }
     }
     var ph = document.querySelectorAll('[data-i18n-ph]');
     for (i = 0; i < ph.length; i++) {
