@@ -35,6 +35,10 @@ def fix_html(text, counts):
     cards = len(re.findall(r'<a class="catcard" href="/cat/', text))
     fields = [('بالعربية', counts.get('arabic_readable', counts['arabic_visible'])),
               ('بلغات أخرى', counts.get('other_language_readable', counts['other_language_visible'])),
+              ('كتابًا بالعربية تقرأه الآن', counts.get('arabic_readable', counts['arabic_visible'])),
+              ('كتابًا بلغات أخرى تقرأه الآن', counts.get('other_language_readable', counts['other_language_visible'])),
+              ('سجلًا بالعربية', counts['arabic_visible']),
+              ('سجلًا بلغات أخرى', counts['other_language_visible']),
               ('عملًا فريدًا', counts['works_visible']),
               ('عملًا', counts['works_visible']),
               ('قسمًا', cards or None)]
@@ -76,6 +80,17 @@ def chunks(seq, n):
 
 
 
+def norm_work(title, author):
+    """مفتاح «العمل الفريد»: عنوان مطبّع + مؤلف مطبّع (نفس قاعدة mkcounts.py)."""
+    def n(s):
+        s = str(s or '')
+        s = re.sub(r'[\u064B-\u0652\u0670\u0640]', '', s)
+        s = s.replace('أ', 'ا').replace('إ', 'ا').replace('آ', 'ا').replace('ى', 'ي').replace('ة', 'ه')
+        s = re.sub(r'[^\w\u0600-\u06FF]+', ' ', s).strip().lower()
+        return re.sub(r'\s+', ' ', s)
+    return (n(title), n(author))
+
+
 def count_visible(vis, shown):
     """الأرقام اللي بتتحسب من الفهرس نفسه. نفس الدالة بتُستخدم في البناء وفي إعادة العدّ
     في آخر الخط (بعد add-unindexed) — عشان الرقم المعروض يفضل مقيس من الفهرس مش معدّل بالإيد."""
@@ -92,7 +107,12 @@ def count_visible(vis, shown):
         'visible': len(vis),
         'arabic_visible': sum(1 for r in vis if len(r) > 4 and r[4] == 'ar'),
         'other_language_visible': sum(1 for r in vis if not (len(r) > 4 and r[4] == 'ar')),
-        'works_visible': len(shown),
+        # ٢٧ ديسمبر ٢٠٢٦: «عمل فريد» = (عنوان مطبّع + مؤلف مطبّع) مختلفين — مش عدد السجلات.
+        # قبل كده كان len(shown) فالسجل المكرر كان بيتعدّ عملًا جديدًا.
+        'works_visible': len({norm_work(r[1], r[2]) for r in shown}),
+        'works_arabic_visible': len({norm_work(r[1], r[2]) for r in shown
+                                     if len(r) > 4 and r[4] == 'ar'}),
+        'records_visible': len(shown),
         'categories': len(bycat),
         'category_counts': dict(sorted(((k, len(v)) for k, v in bycat.items()), key=lambda kv: -kv[1])),
         'languages': dict(sorted(langs.items(), key=lambda kv: -kv[1])),
@@ -135,9 +155,21 @@ def counts_only(root):
     rid = load(os.path.join(root, 'readable-ids.json'), [])
     rset = set(rid) if isinstance(rid, list) else set()
     readable = [r for r in vis if r[0] in rset]
-    # ٢٦ ديسمبر ٢٠٢٦: visible كان محسوب من meta قبل ما ١٦٦٩ كتاب يدخلوا الفهرس،
-    # فالطرح «visible − display_hidden = works_visible» بقى غلط. بنعيد اشتقاقه من نفس مجموعة الفهرس.
-    counts['visible'] = len(vis) + int(counts.get('display_hidden') or 0)
+    # ٢٧ ديسمبر ٢٠٢٦: visible = عدد صفوف الفهرس الظاهرة نفسها. كان بيتضاف عليه display_hidden
+    # فبقى أكبر من مجموع اللغات بـ١٦٦٩ — رقمين متناقضين على نفس الصفحة. مصدر واحد لكل رقم.
+    counts['visible'] = len(vis)
+    counts['works'] = counts['works_visible']
+    counts['works_arabic'] = counts.get('works_arabic_visible')
+    counts['duplicate_surplus'] = counts['visible'] - counts['works_visible']
+    counts['definitions'] = {
+        'records': 'سجل — كل صف في الفهرس بمعرّف فريد (نسخة/طبعة)',
+        'visible': 'سجل ظاهر — records ناقص المخفي',
+        'works_visible': 'عمل فريد — (عنوان مطبّع + مؤلف مطبّع) مختلفين بين الظاهر',
+        'readable': 'كتاب تقرأه دلوقتي — له نص مفتوح في القارئ',
+    }
+    assert counts['visible'] == counts['arabic_visible'] + counts['other_language_visible'], \
+        'المعروض لازم يساوي العربي + لغات أخرى'
+    assert counts['works_visible'] <= counts['visible'], 'الأعمال الفريدة مش أكبر من السجلات'
     counts['readable'] = len(readable)
     counts['arabic_readable'] = sum(1 for r in readable if len(r) > 4 and r[4] == 'ar')
     counts['other_language_readable'] = counts['readable'] - counts['arabic_readable']
@@ -243,7 +275,7 @@ def main():
     counts['hidden'] = len(hidden)
     counts['display_hidden'] = len(dh)
     counts['shards'] = len(files)
-    assert sum(counts['category_counts'].values()) == counts['works_visible'], 'مجموع الأقسام = الأعمال المعروضة'
+    assert sum(counts['category_counts'].values()) == counts['visible'], 'مجموع الأقسام = السجلات الظاهرة'
     dump(os.path.join(root, 'counts.json'), counts)
 
     # الرقم الكبير بيفضل من غير المكرر (المخفي بس)، والعرض بيستخدم المجموعة المنقّاة
