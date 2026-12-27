@@ -1067,7 +1067,7 @@ html[data-mj-theme="light"] .appbar{background:linear-gradient(180deg,rgba(217,1
   function rowOf(rows, n) {
     var h = '<div class="row">', i, c = 0;
     for (i = 0; i < rows.length && c < n; i++) {
-      h += bookCard(rows[i][0], rows[i][1], rows[i][2], rows[i][4]);
+      h += bookCard(rows[i][0], rows[i][1], rows[i][2], rows[i][5] || rows[i][4]);
       c++;
     }
     return h + '</div>';
