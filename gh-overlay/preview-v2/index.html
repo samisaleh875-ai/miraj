@@ -866,12 +866,12 @@ html[data-mj-theme="light"] .appbar{background:linear-gradient(180deg,rgba(217,1
   }
 
   /* ---------- الحالة ---------- */
-  var S = { cats: null, stats: null, picks: null, ar: null, arLoading: false, arWait: [],
+  var S = { cats: null, stats: null, picks: null, ar: null, arParts: [], arLoading: [],
     world: [null, null, null, null], worldLoading: [0, 0, 0, 0], meta: {}, readable: null, metaFile: null };
 
   function loadMeta(cb) {
     if (S.metaFile) { cb(); return; }
-    getJSON(D + 'm-v2.json', function (e, d) {
+    getJSON(D + 'm-v3.json', function (e, d) {
       if (!e && d) {
         S.metaFile = d;
         S.stats = d.stats || {};
@@ -921,22 +921,35 @@ html[data-mj-theme="light"] .appbar{background:linear-gradient(180deg,rgba(217,1
   function loadStats(cb) { loadMeta(cb); }
   function loadPicks(cb) { loadMeta(cb); }
   function loadReadable(cb) { loadMeta(cb); }
-  function loadAR(cb) {
-    if (S.ar) { cb(); return; }
-    S.arWait.push(cb);
-    if (S.arLoading) return;
-    S.arLoading = true;
-    getJSON(D + 'a-v2.json', function (e, d) {
-      S.ar = e ? [] : d;
-      var w = S.arWait; S.arWait = []; S.arLoading = false;
-      for (var i = 0; i < w.length; i++) w[i]();
+  var ARN = 8;
+  function loadArShard(i, cb) {
+    if (S.arParts[i]) { cb(); return; }
+    if (!S.arLoading[i]) S.arLoading[i] = [];
+    S.arLoading[i].push(cb);
+    if (S.arLoading[i].length > 1) return;
+    getJSON(D + 'ar' + i + '-v3.json', function (e, d) {
+      S.arParts[i] = e ? [] : d;
+      var w = S.arLoading[i] || []; S.arLoading[i] = [];
+      for (var j = 0; j < w.length; j++) w[j]();
     });
+  }
+  function joinAr() {
+    var out = [], i, j, p;
+    for (i = 0; i < ARN; i++) { p = S.arParts[i] || []; for (j = 0; j < p.length; j++) out.push(p[j]); }
+    return out;
+  }
+  function loadAllAr(cb) {
+    if (S.ar) { cb(); return; }
+    var left = ARN, i;
+    for (i = 0; i < ARN; i++) (function (k) {
+      loadArShard(k, function () { if (--left === 0) { S.ar = joinAr(); cb(); } });
+    })(i);
   }
   function loadWorld(i, cb) {
     if (S.world[i]) { cb(); return; }
     if (S.worldLoading[i]) { setTimeout(function () { loadWorld(i, cb); }, 120); return; }
     S.worldLoading[i] = 1;
-    getJSON(D + 'w' + i + '-v2.json', function (e, d) {
+    getJSON(D + 'w' + i + '-v3.json', function (e, d) {
       S.world[i] = e ? [] : d; S.worldLoading[i] = 0; cb();
     });
   }
@@ -1140,32 +1153,40 @@ html[data-mj-theme="light"] .appbar{background:linear-gradient(180deg,rgba(217,1
       a.innerHTML = '<div class="page"><div class="crumb"><a href="#/">' + esc(t('home')) + '</a> / <a href="#/sections">' + esc(t('sections')) + '</a> / ' + esc(c ? (isAr() ? c.ar : c.en) : cid) + '</div>' +
         '<h1>' + esc(c ? (isAr() ? c.ar : c.en) : cid) + '</h1>' +
         '<p class="loading" id="cnt">' + esc(t('loading')) + '</p><div id="grid"></div><div id="pg"></div></div>';
-      loadAR(function () {
-        var rows = [], i;
-        for (i = 0; i < S.ar.length; i++) if (S.ar[i][3] === cid) rows.push(S.ar[i]);
-        var per = 36, total = rows.length;
-        page = Math.max(1, Math.min(page || 1, Math.ceil(total / per) || 1));
-        var from = (page - 1) * per;
-        var slice = rows.slice(from, from + per);
-        $('#cnt').textContent = num(total) + ' ' + t('book') + ' · ' + t('page') + ' ' + num(page) + ' ' + t('of') + ' ' + num(Math.ceil(total / per));
-        var h = '<div class="row">', j;
+      var shards = (c && c.sh && c.sh.length) ? c.sh : [0];
+      var rows = [], done = 0, per = 36;
+      function paint() {
+        var total = rows.length, all = done >= shards.length;
+        var pg = Math.max(1, Math.min(page || 1, Math.ceil(total / per) || 1));
+        var from = (pg - 1) * per, slice = rows.slice(from, from + per), j;
+        $('#cnt').textContent = num(total) + ' ' + t('book') + (all ? ' · ' + t('page') + ' ' + num(pg) + ' ' + t('of') + ' ' + num(Math.ceil(total / per)) : ' — ' + t('loading'));
+        var h = '<div class="row">';
         for (j = 0; j < slice.length; j++) h += bookCard(slice[j][0], slice[j][1], slice[j][2], slice[j][5]);
         h += '</div>';
-        if (!slice.length) h = '<div class="empty">' + esc(t('noresults')) + '</div>';
+        if (!slice.length) h = all ? '<div class="empty">' + esc(t('noresults')) + '</div>' : '';
         $('#grid').innerHTML = h;
         var p = '';
-        if (total > per) {
-          p = '<div class="pager">' + (page > 1 ? '<a class="btn ghost sm" href="#/cat/' + cid + '?p=' + (page - 1) + '">' + esc(t('prev')) + '</a>' : '') +
-            '<span class="chip">' + num(page) + ' / ' + num(Math.ceil(total / per)) + '</span>' +
-            (page < Math.ceil(total / per) ? '<a class="btn ghost sm" href="#/cat/' + cid + '?p=' + (page + 1) + '">' + esc(t('next')) + '</a>' : '') + '</div>';
+        if (all && total > per) {
+          p = '<div class="pager">' + (pg > 1 ? '<a class="btn ghost sm" href="#/cat/' + cid + '?p=' + (pg - 1) + '">' + esc(t('prev')) + '</a>' : '') +
+            '<span class="chip">' + num(pg) + ' / ' + num(Math.ceil(total / per)) + '</span>' +
+            (pg < Math.ceil(total / per) ? '<a class="btn ghost sm" href="#/cat/' + cid + '?p=' + (pg + 1) + '">' + esc(t('next')) + '</a>' : '') + '</div>';
         }
-        if (c && c.n > total) {
+        if (all && c && c.n > total) {
           p += '<div style="text-align:center;margin:18px 0"><button class="btn ghost" id="worldbtn" type="button">' + esc(t('load_other')) + ' (' + num(c.n - total) + ')</button></div>';
         }
         $('#pg').innerHTML = p;
         var wb = document.getElementById('worldbtn');
         if (wb) wb.onclick = function () { loadAllWorld(function () { renderWorldCat(cid); }); };
-      });
+      }
+      var si;
+      for (si = 0; si < shards.length; si++) (function (k) {
+        loadArShard(shards[k], function () {
+          var part = S.arParts[shards[k]] || [], j;
+          for (j = 0; j < part.length; j++) if (part[j][3] === cid) rows.push(part[j]);
+          rows.sort(function (x, y) { return String(x[1]) < String(y[1]) ? -1 : (String(x[1]) > String(y[1]) ? 1 : 0); });
+          done++; paint();
+        });
+      })(si);
     });
   }
   function renderWorldCat(cid) {
@@ -1201,7 +1222,7 @@ html[data-mj-theme="light"] .appbar{background:linear-gradient(180deg,rgba(217,1
       '<h1>' + esc(t('results')) + ' «' + esc(q) + '»</h1>' +
       '<p class="loading" id="scnt"></p><div class="bar"><i id="sbar"></i></div><div id="sres"></div></div>';
     var needle = norm(q), hits = [], shown = {};
-    function add(row, fromAr) {
+    function add(row) {
       if (shown[row[0]]) return;
       var nt = norm(row[1]), na = norm(row[2]);
       if (nt.indexOf(needle) < 0 && na.indexOf(needle) < 0) return;
@@ -1209,45 +1230,84 @@ html[data-mj-theme="light"] .appbar{background:linear-gradient(180deg,rgba(217,1
       hits.push(row);
     }
     function score(row) {
-      var t = norm(row[1]), a = norm(row[2]);
+      var t = norm(row[1]), a2 = norm(row[2]);
       if (t === needle) return 0;
       if (t.indexOf(needle) === 0) return 1;
       if (t.indexOf(needle) > -1) return 2;
-      if (a.indexOf(needle) === 0) return 3;
+      if (a2.indexOf(needle) === 0) return 3;
       return 4;
     }
-    function paint(done, totalFiles, scanned) {
+    var nw = (S.stats && S.stats.shards && S.stats.shards.world && S.stats.shards.world.length) || 8;
+    var files = ARN + nw, scanned = 0;
+    var latin = /^[a-z0-9][a-z0-9 .'\-]*$/.test(needle);
+    function paint(done) {
       var h = '<div class="row">', i;
       var sorted = hits.slice(0).sort(function (x, y) { return score(x) - score(y); });
       for (i = 0; i < sorted.length && i < 60; i++) h += bookCard(sorted[i][0], sorted[i][1], sorted[i][2], sorted[i][5] || sorted[i][4]);
       h += '</div>';
       if (!hits.length) h = done ? '<div class="empty">' + esc(t('noresults')) + '</div>' : '';
       $('#sres').innerHTML = h;
-      $('#scnt').textContent = num(hits.length) + (done ? '' : ' — ' + t('searching') + ' (' + num(scanned) + '/' + num(totalFiles) + ')');
+      $('#scnt').textContent = num(hits.length) + (done ? '' : ' — ' + t('searching') + ' (' + num(scanned) + '/' + num(files) + ')');
       var b = document.getElementById('sbar');
-      if (b) b.style.width = Math.round(100 * scanned / totalFiles) + '%';
+      if (b) b.style.width = Math.round(100 * scanned / files) + '%';
     }
-    var files = 5, scanned = 0;
-    paint(false, files, 0);
-    loadAR(function () {
-      var i;
-      for (i = 0; i < S.ar.length; i++) add(S.ar[i]);
-      scanned++; paint(false, files, scanned);
+    paint(false);
+    var i = 0;
+    function nextAr() {
+      if (i >= ARN) { afterAr(); return; }
+      loadArShard(i, function () {
+        var part = S.arParts[i] || [], j;
+        for (j = 0; j < part.length; j++) add(part[j]);
+        i++; scanned++; paint(false);
+        nextAr();
+      });
+    }
+    var w0 = 0;
+    function nextW0() {
+      if (w0 >= nw) { afterW0(); return; }
+      loadWorld(w0, function () {
+        var w = S.world[w0] || [], j;
+        for (j = 0; j < w.length; j++) add(w[j]);
+        w0++; scanned++; paint(false);
+        if (hits.length >= 60) { paint(true); return; }
+        nextW0();
+      });
+    }
+    function afterW0() {
+      if (hits.length >= 60) { paint(true); return; }
       var k = 0;
-      function nextShard() {
-        if (k > 3) { paint(true, files, files); return; }
+      function nextA() {
+        if (k >= ARN) { paint(true); return; }
+        loadArShard(k, function () {
+          var part = S.arParts[k] || [], j;
+          for (j = 0; j < part.length; j++) add(part[j]);
+          k++; scanned++; paint(false);
+          if (hits.length >= 60) { paint(true); return; }
+          nextA();
+        });
+      }
+      nextA();
+    }
+    function afterAr() {
+      if (hits.length >= 60) { paint(true); return; }
+      var k = 0;
+      function nextW() {
+        if (k >= nw) { paint(true); return; }
         loadWorld(k, function () {
           var w = S.world[k] || [], j;
           for (j = 0; j < w.length; j++) add(w[j]);
-          k++; scanned++; paint(false, files, scanned);
-          if (hits.length > 200 && k > 1) { paint(true, files, files); return; }
-          nextShard();
+          k++; scanned++; paint(false);
+          if (hits.length >= 60) { paint(true); return; }
+          nextW();
         });
       }
-      nextShard();
+      nextW();
+    }
+    loadMeta(function () {
+      paint(false);
+      if (latin) { nextW0(); } else { nextAr(); }
     });
   }
-
   /* ---------- صفحة الكتاب ---------- */
   function viewBook(id) {
     var a = app();
@@ -1326,7 +1386,7 @@ html[data-mj-theme="light"] .appbar{background:linear-gradient(180deg,rgba(217,1
     return norm(String(x || '').replace(/\([^)]*\)/g, ' ').replace(/\[[^\]]*\]/g, ' '));
   }
   function copiesOf(id, title, cb) {
-    loadAR(function () {
+    loadAllAr(function () {
       var out = [], i, t0 = baseTitle(title), a = S.ar || [];
       if (!t0 || t0.length < 6) { cb(out); return; }
       for (i = 0; i < a.length && out.length < 6; i++) {
