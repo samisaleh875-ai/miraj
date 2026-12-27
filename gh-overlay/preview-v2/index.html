@@ -255,6 +255,12 @@ body.reading .hdr,body.reading .ftr{display:none}
 @media(max-width:760px){.catgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.catgrid{gap:10px}.catcard{padding:12px;min-height:96px}.catcard .tt{font-size:15px}}
 
+/* ===== عدادات الفوتر (تحت خالص) ===== */
+.ftr-counts{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--line-2);
+  font-size:13px;color:var(--muted)}
+.ftr-counts .fc{display:inline-flex;align-items:center;gap:6px}
+.ftr-counts b{color:var(--gold-2);font-size:14px;font-weight:800}
+
 </style>
 </head>
 <body>
@@ -282,6 +288,7 @@ body.reading .hdr,body.reading .ftr{display:none}
       <input id="q" name="q" type="search" placeholder="ابحث عن كتاب أو مؤلف…" autocomplete="off">
       <button type="submit" class="ibtn" aria-label="بحث"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></button>
     </form>
+    <a class="ibtn" href="/miraj/app" aria-label="تطبيق مِعراج" title="تطبيق مِعراج"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg></a>
     <button class="ibtn lang" id="langbtn" type="button" aria-label="تغيير اللغة">EN</button>
   </div>
 </header>
@@ -301,6 +308,10 @@ body.reading .hdr,body.reading .ftr{display:none}
     <div class="ftr-col">
       <div class="sadaqa">صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم</div>
       <div class="copy">© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة</div>
+      <div class="ftr-counts" id="ftrCounts" aria-live="polite">
+        <span class="fc"><b id="cntViews">—</b> زيارة</span>
+        <span class="fc"><b id="cntDl">—</b> تحميل</span>
+      </div>
     </div>
   </div>
 </footer>
@@ -308,6 +319,43 @@ body.reading .hdr,body.reading .ftr{display:none}
 /* مِعراج — النسخة الجديدة (معاينة). ES5 فقط: تشتغل على كروم 109 / ويندوز ٧. */
 (function () {
   'use strict';
+
+
+  /* ---------- عدادات الزوار والتحميل (تحت خالص في الفوتر) ---------- */
+  (function () {
+    var SVC = 'https://sami-counters.samisaleh875.workers.dev/api/count';
+    var SITE = 'miraj';
+    var VID = 'mj2-vid';
+    function vid() {
+      try {
+        var v = localStorage.getItem(VID);
+        if (!v) { v = 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10); localStorage.setItem(VID, v); }
+        return v;
+      } catch (e) { return ''; }
+    }
+    function hit(type) {
+      try {
+        fetch(SVC + '?site=' + SITE + '&type=' + type + '&n=1&vid=' + encodeURIComponent(vid()), { method: 'POST', keepalive: true, mode: 'cors' });
+      } catch (e) {}
+    }
+    function show(d) {
+      var a = document.getElementById('cntViews'), b = document.getElementById('cntDl');
+      if (a && d && typeof d.views === 'number') a.textContent = String(d.views).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      if (b && d && typeof d.installs === 'number') b.textContent = String(d.installs);
+    }
+    try {
+      fetch('/miraj/counters.json?ts=' + Date.now()).then(function (r) { return r.json(); }).then(show).catch(function () {});
+    } catch (e) {}
+    try {
+      if (!sessionStorage.getItem('mj2-seen')) { sessionStorage.setItem('mj2-seen', '1'); hit('view'); }
+    } catch (e) { hit('view'); }
+    document.addEventListener('click', function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+      if (!a) return;
+      var h = a.getAttribute('href') || '';
+      if (/\.apk(\?|$)/i.test(h) || h.indexOf('/miraj/app') === 0) hit('download');
+    }, true);
+  })();
 
   /* ---------- المسارات ---------- */
   var ROOT = (function () {
