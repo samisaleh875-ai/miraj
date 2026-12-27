@@ -453,6 +453,20 @@ html[data-mj-theme="light"] .book h1{text-shadow:none}
 .ftr{background:linear-gradient(180deg,rgba(7,12,22,.2),rgba(7,12,22,.65))}
 html[data-mj-theme="light"] .ftr{background:linear-gradient(180deg,#f4eee1,#efe8d9)}
 
+/* ===== إحصاءات الهيرو: كروت بأرقام كبيرة (زي موسوعة الشطرنج) ===== */
+.hero-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.hstat{background:rgba(255,255,255,.035);border:1px solid rgba(200,164,92,.22);border-radius:16px;
+  padding:12px 14px;box-shadow:var(--sh-soft);transition:transform .24s var(--ease),border-color .24s var(--ease),box-shadow .24s var(--ease)}
+.hstat:hover{transform:translateY(-2px);border-color:rgba(200,164,92,.5);box-shadow:var(--sh-glow)}
+.hstat b{display:block;font-size:23px;line-height:1.2;color:var(--gold-2);letter-spacing:.2px}
+.hstat span{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+html[data-mj-theme="light"] .hstat{background:#fff;border-color:rgba(160,120,30,.22)}
+html[data-mj-theme="light"] .hstat b{color:#8a6414}
+@media (max-width:860px){
+  .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .hstat b{font-size:20px}
+}
+
 </style>
 </head>
 <body>
@@ -870,10 +884,10 @@ html[data-mj-theme="light"] .ftr{background:linear-gradient(180deg,#f4eee1,#efe8
             '<input id="bq" type="search" placeholder="' + esc(t('search_ph')) + '" autocomplete="off">' +
             '<button class="btn" type="submit">' + esc(t('search')) + '</button></form>' +
             '<div class="hero-stats">' +
-            '<span class="chip"><b>' + num(st.records) + '</b> ' + esc(t('stat_books')) + '</span>' +
-            '<span class="chip"><b>' + num(st.arabic) + '</b> ' + esc(t('stat_ar')) + '</span>' +
-            '<span class="chip"><b>' + num(st.cats) + '</b> ' + esc(t('stat_cats')) + '</span>' +
-            '<span class="chip"><b>' + num((S.stats && S.stats.readable) || 0) + '</b> ' + esc(t('readable')) + '</span>' +
+            '<div class="hstat"><b>' + num(st.records) + '</b><span>' + esc(t('stat_books')) + '</span></div>' +
+            '<div class="hstat"><b>' + num(st.arabic) + '</b><span>' + esc(t('stat_ar')) + '</span></div>' +
+            '<div class="hstat"><b>' + num(st.cats) + '</b><span>' + esc(t('stat_cats')) + '</span></div>' +
+            '<div class="hstat"><b>' + num((S.stats && S.stats.readable) || 0) + '</b><span>' + esc(t('readable')) + '</span></div>' +
             '</div></div>' +
             '<div class="hero-art"><img src="/miraj/img/books-560.webp" alt="' + esc(t('kicker')) + '" width="560" height="373"><span class="glow"></span></div>' +
             '</div></section>';
@@ -1091,6 +1105,7 @@ html[data-mj-theme="light"] .ftr{background:linear-gradient(180deg,#f4eee1,#efe8
       if (du) h += '<a class="btn ghost" href="' + esc(du) + '" target="_blank" rel="noopener" data-dl="1">' + esc(t('download')) + '</a>';
       if (su) h += '<a class="btn ghost" href="' + esc(su) + '" target="_blank" rel="noopener">' + esc(t('read_source')) + '</a>';
       h += '<button class="btn ghost" type="button" id="shbtn">' + esc(shelf[id] ? t('in_shelf') : t('add_shelf')) + '</button>';
+      h += '<button class="btn ghost" type="button" id="sharebtn" aria-label="' + (isAr() ? 'مشاركة الكتاب' : 'Share book') + '"><svg class="i" aria-hidden="true"><use href="#i-share"/></svg> ' + (isAr() ? 'مشاركة' : 'Share') + '</button>';
       h += '</div>';
       h += '<div class="meta">';
       h += '<div><b>' + esc(t('meta_sec')) + '</b>' + esc(catName(cat)) + '</div>';
@@ -1110,6 +1125,14 @@ html[data-mj-theme="light"] .ftr{background:linear-gradient(180deg,#f4eee1,#efe8
         if (!el || !list.length) return;
         el.innerHTML = '<div class="h-sec"><h2>' + (isAr() ? 'نسخ أخرى من الكتاب' : 'Other copies of this book') + '</h2></div>' + rowOf(list, 12);
       });
+      var shb = document.getElementById('sharebtn');
+      if (shb) shb.onclick = function () {
+        var u = location.href.split('#')[0] + '#/book/' + encodeURIComponent(id);
+        try {
+          if (navigator.share) { navigator.share({ title: title, url: u }); return; }
+          if (navigator.clipboard) { navigator.clipboard.writeText(u); shb.textContent = isAr() ? 'اتنسخ الرابط' : 'Link copied'; setTimeout(function () { shb.innerHTML = '<svg class="i" aria-hidden="true"><use href="#i-share"/></svg> ' + (isAr() ? 'مشاركة' : 'Share'); }, 1600); return; }
+        } catch (e) {}
+      };
       var sb = document.getElementById('shbtn');
       if (sb) sb.onclick = function () {
         var s = jget('mj2-shelf', {});
