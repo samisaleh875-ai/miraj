@@ -969,10 +969,11 @@ html[data-mj-theme="light"] .appbar{background:linear-gradient(180deg,rgba(217,1
   function catName(id) { var c = catById(id); return c ? (isAr() ? c.ar : c.en) : id; }
   function fixRec(id, r) {
     if (!r) return r;
-    var c = S.fix && S.fix[id];
-    if (!c || r[3] === c) return r;
+    var fx = S.fix || {}, c = fx.cat && fx.cat[id], t = fx.title && fx.title[id];
+    if (!c && !t) return r;
     var out = r.slice ? r.slice() : r;
-    out[3] = c;
+    if (c) out[3] = c;
+    if (t) out[1] = t;
     return out;
   }
   function metaOf(id, cb) {
@@ -993,6 +994,7 @@ html[data-mj-theme="light"] .appbar{background:linear-gradient(180deg,rgba(217,1
   }
   /* ---------- بطاقات ---------- */
   function bookCard(id, title, author, src, small) {
+    if (S.fix && S.fix.title && S.fix.title[id]) title = S.fix.title[id];
     var sid = srcId(src);
     var cov = coverOf(id, sid);
     var h = '<a class="bcard" href="#/book/' + encodeURIComponent(id) + '">' +
