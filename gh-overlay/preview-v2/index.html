@@ -1196,14 +1196,23 @@ html[data-mj-theme="light"] .appbar{background:linear-gradient(180deg,rgba(217,1
       '<a class="btn sm" href="#/read/' + encodeURIComponent(id) + '">' + esc(t('resume')) + '</a></div>';
   }
   function readShelf() {
-    var rows = S.readable || [];
-    if (!rows.length) return '';
-    return '<div class="h-sec"><h2>' + esc(t('readnow')) + '</h2><span class="chip">' + num(rows.length) + ' ' + esc(t('book')) + '</span></div>' + rowOf(rows, 12);
+    /* صفّ «اقرأ من المكتبة»: كتب عربية بأغلفتها الحقيقية — تراث أولًا، مفيش أغلفة افتراضية */
+    var picks = S.picks || [];
+    var order = ['tafsir', 'hadith', 'fiqh', 'heritage', 'adab', 'hist'];
+    var out = [], i, j, seen = {};
+    for (i = 0; i < order.length && out.length < 12; i++) {
+      for (j = 0; j < picks.length && out.length < 12; j++) {
+        if (picks[j][3] === order[i] && !seen[picks[j][0]]) { seen[picks[j][0]] = 1; out.push(picks[j]); }
+      }
+    }
+    if (!out.length) return '';
+    return '<div class="h-sec"><h2>' + esc(t('readnow')) + '</h2><a class="more" href="#/sections">' + esc(t('all')) + ' ←</a></div>' + rowOf(out, 12);
   }
   function shelfBlock() {
     var picks = S.picks || [];
-    var cats = ['heritage', 'adab', 'novel', 'hist'];
-    var names = { heritage: 'من التراث', adab: 'من الأدب العربي', novel: 'روايات وقصص', hist: 'من التاريخ' };
+    var cats = ['tafsir', 'hadith', 'fiqh', 'heritage', 'adab', 'novel', 'hist', 'phil'];
+    var names = { tafsir: 'القرآن والتفسير', hadith: 'الحديث الشريف', fiqh: 'الفقه', heritage: 'من التراث',
+      adab: 'من الأدب العربي', novel: 'روايات وقصص', hist: 'من التاريخ', phil: 'الفلسفة والفكر' };
     var h = '', i, j, rows;
     for (i = 0; i < cats.length; i++) {
       rows = [];
