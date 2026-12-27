@@ -424,6 +424,35 @@ html[data-mj-theme="light"] .hero-stats .chip{background:#fff;border-color:rgba(
   .catcard:hover,.bcard:hover .cov,.btn:hover{transform:none}
 }
 
+/* ===== المحراب في الهيرو: صورة على شكل قوس ===== */
+.hero-art{position:relative}
+.hero-art img{border-radius:50% 50% 20px 20px/34% 34% 20px 20px !important;border-color:rgba(200,164,92,.42) !important}
+.hero-art:after{content:"";position:absolute;inset:-10px -10px -6px;pointer-events:none;
+  border:1px solid rgba(200,164,92,.22);border-radius:50% 50% 26px 26px/36% 36% 26px 26px}
+@media (max-width:860px){
+  .hero-art img{border-radius:50% 50% 16px 16px/22% 22% 16px 16px !important}
+  .hero-art:after{inset:-6px -6px -4px}
+}
+
+/* ===== القارئ: هوية المحراب + راحة القراءة ===== */
+.reader .bar-top{border-bottom:1px solid rgba(200,164,92,.20);background:rgba(9,16,28,.86);backdrop-filter:blur(10px)}
+html[data-mj-theme="light"] .reader .bar-top{background:rgba(255,253,247,.92)}
+.reader .ptext,.reader .paper{background:transparent}
+.reader .page-body,.reader .ptext{line-height:2;font-size:1.06em}
+.reader .rtitle{position:relative;padding-inline-start:24px}
+.reader .rtitle:before{content:"";position:absolute;inset-inline-start:0;top:6px;width:12px;height:16px;
+  border-radius:6px 6px 2px 2px;border:1px solid rgba(200,164,92,.55);background:linear-gradient(180deg,rgba(200,164,92,.25),transparent)}
+
+/* ===== صفحة الكتاب: عمق ناعم ===== */
+.book .cover{border-radius:18px 18px 14px 14px;box-shadow:var(--sh-soft)}
+.book h1{text-shadow:0 2px 16px rgba(0,0,0,.25)}
+html[data-mj-theme="light"] .book h1{text-shadow:none}
+.acts .btn{box-shadow:0 8px 20px rgba(2,6,14,.28)}
+
+/* ===== الفوتر: خط محراب ===== */
+.ftr{background:linear-gradient(180deg,rgba(7,12,22,.2),rgba(7,12,22,.65))}
+html[data-mj-theme="light"] .ftr{background:linear-gradient(180deg,#f4eee1,#efe8d9)}
+
 </style>
 </head>
 <body>
