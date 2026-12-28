@@ -16,6 +16,29 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/css/app.css">
 <script>(function(){try{var q=(location.search.match(/[?&]theme=(light|dark)/)||[])[1];if(q)localStorage.setItem("miraj.mode",q);var m=q||localStorage.getItem("miraj.mode")||"dark";var l=m==="light"||(m==="auto"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches);document.documentElement.setAttribute("data-theme",l?"light":"dark");var a=localStorage.getItem("miraj.accent");if(a&&a!=="gold")document.documentElement.setAttribute("data-accent",a);}catch(e){}})();</script>
+<script id="miraj-smart-redirect">
+/* تحويل ذكي: الروابط القديمة /miraj/X اتنقلت لـ/miraj/site/X.
+   بنجرّب الملف الجديد الأول، ولو مش موجود بنسيب الزائر على صفحة 404 زي ما هي. */
+(function(){
+  try{
+    var p = location.pathname || '';
+    if (!/^\/miraj\//.test(p)) return;
+    if (/^\/miraj\/site\//.test(p)) return;
+    var rest = p.slice('/miraj/'.length);
+    if (!rest) return;
+    var cands = [p.replace('/miraj/', '/miraj/site/')];
+    if (/\/$/.test(p)) cands.push(p.replace('/miraj/', '/miraj/site/') + 'index.html');
+    (function tryNext(i){
+      if (i >= cands.length) return;
+      var url = cands[i] + (location.search || '') + (location.hash || '');
+      fetch(cands[i], {method: 'HEAD'}).then(function(r){
+        if (r && r.status === 200) { location.replace(url); }
+        else { tryNext(i + 1); }
+      }).catch(function(){ tryNext(i + 1); });
+    })(0);
+  }catch(e){}
+})();
+</script>
 </head>
 <body data-page="404" class="">
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
