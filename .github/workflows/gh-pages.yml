@@ -128,16 +128,6 @@ jobs:
             cp -a gh-overlay/. out/
             echo "gh-overlay: $(find gh-overlay -type f | wc -l) ملف"
           fi
-          # ٢ج) شجرة المستودع فوق البناء — أي ملف يكتبه وكيل في المستودع يوصل للحي
-          rsync -a --ignore-existing \
-            --exclude='.git/' --exclude='.github/' --exclude='tree-live/' \
-            --exclude='site/' --exclude='home/' --exclude='gh-build/' --exclude='gh-overlay/' \
-            --exclude='scripts/' --exclude='backend/' --exclude='live-snapshot-2026-12-18/' \
-            --exclude='out/' --exclude='*.tar.gz' --exclude='*.tar' --exclude='*.md' \
-            --exclude='*.sha256' --exclude='new_books_all.json' --exclude='live-paths.txt' \
-            --exclude='MIRAJ-ORIGINAL-COVERS-REVIEW.json' --exclude='_worker.js.disabled' \
-            ./ out/
-          echo "ملفات المستودع في البناء: $(find out -type f | wc -l)"
 
           # ٢ب) صفحة «مختارات مِعراج» بدل لينك الأكثر قراءة اللي كان ٤٠٤
           python3 gh-build/make-most-read.py out
@@ -1097,6 +1087,33 @@ jobs:
               except Exception as e:
                   print('warn:', path, e)
           PYEOF
+      - name: شجرة المستودع تكسب — أي ملف اتغيّر في الباتش ده بيتنشر فوق البناء
+        run: |
+          set -euo pipefail
+          BASE="${{ github.event.before }}"
+          if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then
+            BASE="$(git ls-remote --tags --refs origin 'deploy-*' | awk '{print $2}' | sed 's#refs/tags/##' | sort | tail -1)"
+          fi
+          if [ -n "$BASE" ]; then git fetch -q --depth=1 origin "$BASE" 2>/dev/null || true; fi
+          git diff --name-only "$BASE" HEAD > /tmp/changed.txt 2>/dev/null || git diff --name-only HEAD~1 HEAD > /tmp/changed.txt 2>/dev/null || : > /tmp/changed.txt
+          echo "الأساس: $BASE — ملفات اتغيرت: $(wc -l < /tmp/changed.txt)"
+          n=0
+          while IFS= read -r f; do
+            case "$f" in
+              .github/*|tree-live/*|*.tar.gz|*.tar|*.md|*.sha256|out/*|new_books_all.json|live-paths.txt|MIRAJ-ORIGINAL-COVERS-REVIEW.json|live-snapshot-2026-12-18/*) continue ;;
+            esac
+            [ -f "$f" ] || continue
+            dest="$f"
+            case "$f" in
+              site/*) dest="${f#site/}" ;;
+              gh-overlay/*) dest="${f#gh-overlay/}" ;;
+              home/index.html) dest="index.html" ;;
+            esac
+            mkdir -p "out/$(dirname "$dest")"
+            cp -f "$f" "out/$dest"
+            n=$((n+1))
+          done < /tmp/changed.txt
+          echo "ملفات المستودع اللي كسبت على البناء: $n"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
