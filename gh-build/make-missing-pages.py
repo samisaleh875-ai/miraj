@@ -233,6 +233,8 @@ print('pages: ملفات data =', wrote)
 #   ١) زرار تحميل التطبيق كان بيشاور على بادئة sami-apps القديمة (٤٠٤).
 #   ٢) البرج العائم .si-fab كان متراكب ١٩px مع الشريط السفلي .si-bar على الموبايل.
 import glob as _glob
+import re as _re
+_SX = _re.compile(r'href="(/miraj/(?:[^"#?]*/)?[^"/.?#]+)(?=["#?])')
 
 _OLD_APK = 'https://samisaleh875-ai.github.io/sami-apps/miraj/withaq/app.apk'
 _NEW_APK = 'https://samisaleh875-ai.github.io/miraj/withaq/download/withaq-1.0.apk'
@@ -273,6 +275,22 @@ if os.path.exists(_css):
                  '@media (max-width:700px){\n'
                  '  body:has(sami-a11y) .si-fab{bottom:calc(env(safe-area-inset-bottom,0px) + 105px)}\n'
                  '}\n')
+    # ٢٨ ديسمبر ٢٠٢٦: اللينك الداخلي لمسار مجلد لازم يطلع بشرطة أخيرة، وإلا كل ضغطة = ٣٠١.
+    _fixed_links = 0
+    for _f in _glob.glob(os.path.join(OUT, '**', '*.html'), recursive=True):
+        try:
+            _t = open(_f, encoding='utf-8', errors='ignore').read()
+        except Exception:
+            continue
+        _n = _SX.sub(lambda m: 'href="' + m.group(1) + '/', _t)
+        if _n != _t:
+            try:
+                open(_f, 'w', encoding='utf-8').write(_n)
+                _fixed_links += 1
+            except Exception:
+                pass
+    print('miraj links: اتصلحت الشرطة الأخيرة في', _fixed_links, 'صفحة')
+
     if _add:
         with open(_css, 'a', encoding='utf-8') as _fh:
             _fh.write(_add)
