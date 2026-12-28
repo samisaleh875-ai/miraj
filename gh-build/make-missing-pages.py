@@ -253,11 +253,18 @@ print('withaq apk: اتصلح في', _fixed, 'ملف')
 _css = os.path.join(OUT, 'withaq', 'sami-icons.css')
 if os.path.exists(_css):
     _c = open(_css, encoding='utf-8').read()
+    _add = ''
     if 'si-bar) .si-fab' not in _c:
-        _rule = ('\n/* ٢٨ ديسمبر ٢٠٢٦: البرج العائم كان متراكب مع الشريط السفلي على الموبايل */\n'
+        _add += ('\n/* ٢٨ ديسمبر ٢٠٢٦: البرج العائم كان متراكب مع الشريط السفلي على الموبايل */\n'
                  '@media (max-width:700px){\n'
                  '  body:has(.si-bar) .si-fab{bottom:calc(env(safe-area-inset-bottom,0px) + 55px)}\n'
                  '}\n')
+    if 'stdhdr nav.wrap.nav' not in _c:
+        _add += ('\n/* ٢٨ ديسمبر ٢٠٢٦: سطر تنقّل مِعراج المحقون كان بيتراكب فوق هيدر وِثاق على الموبايل */\n'
+                 '@media (max-width:700px){\n'
+                 '  .stdhdr nav.wrap.nav{display:none}\n'
+                 '}\n')
+    if _add:
         with open(_css, 'a', encoding='utf-8') as _fh:
-            _fh.write(_rule)
+            _fh.write(_add)
         print('withaq css: اتحقن')
