@@ -551,3 +551,13 @@ html[data-theme="light"] .site-foot{ background:rgba(255,255,255,.4); }
   .site-head,.navbtns,.site-foot,.toolbar{ display:none; }
   body{ background:#fff; color:#000; }
 }
+
+/* مبدّل اللغة والعدادات */
+.panel-lang{ inset-inline-start:auto; inset-inline-end:12px; }
+.panel-lang .swatch[disabled]{ opacity:.55; cursor:not-allowed; }
+.panel-lang .swatch small{ font-size:.72em; opacity:.8; margin-inline-start:4px; }
+.panel-lang .swatch.is-on{ border-color:var(--gold); color:var(--gold); }
+.foot-counters{ margin:14px 0 6px; text-align:center; font-size:.92rem; color:var(--ink-2); opacity:.9 }
+.foot-counters b{ color:var(--gold); font-weight:700 }
+.foot-counters .sep{ margin:0 10px; opacity:.5 }
+@media(max-width:520px){ .foot-counters{ font-size:.86rem } }
