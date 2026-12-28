@@ -260,9 +260,13 @@ if os.path.exists(_css):
                  '  body:has(.si-bar) .si-fab{bottom:calc(env(safe-area-inset-bottom,0px) + 55px)}\n'
                  '}\n')
     if 'stdhdr nav.wrap.nav' not in _c:
-        _add += ('\n/* ٢٨ ديسمبر ٢٠٢٦: سطر تنقّل مِعراج المحقون كان بيتراكب فوق هيدر وِثاق على الموبايل */\n'
+        _add += ('\n/* ٢٨ ديسمبر ٢٠٢٦: سطر تنقّل مِعراج المحقون كان أوسع من الشاشة فبيزحزح الصفحة ويتراكب فوق هيدر وِثاق */\n'
                  '@media (max-width:700px){\n'
-                 '  .stdhdr nav.wrap.nav{display:none}\n'
+                 '  .stdhdr nav.wrap.nav{display:flex;flex-wrap:nowrap;align-items:center;gap:14px;\n'
+                 '    overflow-x:auto;overflow-y:hidden;min-width:0;max-width:100%;width:100%;\n'
+                 '    padding:2px 4px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}\n'
+                 '  .stdhdr nav.wrap.nav a{flex:0 0 auto;white-space:nowrap;font-size:15px;padding:4px 2px}\n'
+                 '  .stdhdr nav.wrap.nav::-webkit-scrollbar{height:3px}\n'
                  '}\n')
     if _add:
         with open(_css, 'a', encoding='utf-8') as _fh:
