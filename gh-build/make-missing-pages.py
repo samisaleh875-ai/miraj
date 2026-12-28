@@ -228,3 +228,36 @@ if not os.path.exists(p_parts):
 
 print('pages: ملفات data =', wrote)
 
+
+# ٢٨ ديسمبر ٢٠٢٦ — إصلاحان على وِثاق بعد النشر:
+#   ١) زرار تحميل التطبيق كان بيشاور على بادئة sami-apps القديمة (٤٠٤).
+#   ٢) البرج العائم .si-fab كان متراكب ١٩px مع الشريط السفلي .si-bar على الموبايل.
+import glob as _glob
+
+_OLD_APK = 'https://samisaleh875-ai.github.io/sami-apps/miraj/withaq/app.apk'
+_NEW_APK = 'https://samisaleh875-ai.github.io/miraj/withaq/download/withaq-1.0.apk'
+_fixed = 0
+for _f in _glob.glob(os.path.join(OUT, '**', '*.html'), recursive=True):
+    try:
+        _s = open(_f, encoding='utf-8', errors='ignore').read()
+    except Exception:
+        continue
+    if _OLD_APK in _s:
+        try:
+            open(_f, 'w', encoding='utf-8').write(_s.replace(_OLD_APK, _NEW_APK))
+            _fixed += 1
+        except Exception:
+            pass
+print('withaq apk: اتصلح في', _fixed, 'ملف')
+
+_css = os.path.join(OUT, 'withaq', 'sami-icons.css')
+if os.path.exists(_css):
+    _c = open(_css, encoding='utf-8').read()
+    if 'si-bar) .si-fab' not in _c:
+        _rule = ('\n/* ٢٨ ديسمبر ٢٠٢٦: البرج العائم كان متراكب مع الشريط السفلي على الموبايل */\n'
+                 '@media (max-width:700px){\n'
+                 '  body:has(.si-bar) .si-fab{bottom:calc(env(safe-area-inset-bottom,0px) + 55px)}\n'
+                 '}\n')
+        with open(_css, 'a', encoding='utf-8') as _fh:
+            _fh.write(_rule)
+        print('withaq css: اتحقن')
