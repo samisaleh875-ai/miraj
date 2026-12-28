@@ -268,6 +268,11 @@ if os.path.exists(_css):
                  '  .stdhdr nav.wrap.nav a{flex:0 0 auto;white-space:nowrap;font-size:15px;padding:4px 2px}\n'
                  '  .stdhdr nav.wrap.nav::-webkit-scrollbar{height:3px}\n'
                  '}\n')
+    if 'has(sami-a11y) .si-fab' not in _c:
+        _add += ('\n/* ٢٨ ديسمبر ٢٠٢٦: البرج العائم كان بيغطي زرار الوصول sami-a11y على الموبايل */\n'
+                 '@media (max-width:700px){\n'
+                 '  body:has(sami-a11y) .si-fab{bottom:calc(env(safe-area-inset-bottom,0px) + 105px)}\n'
+                 '}\n')
     if _add:
         with open(_css, 'a', encoding='utf-8') as _fh:
             _fh.write(_add)
