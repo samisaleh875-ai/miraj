@@ -1082,7 +1082,7 @@ jobs:
           n=0
           while IFS= read -r f; do
             case "$f" in
-              .github/*|tree-live/*|*.tar.gz|*.tar|*.md|*.sha256|out/*|new_books_all.json|live-paths.txt|MIRAJ-ORIGINAL-COVERS-REVIEW.json|live-snapshot-2026-12-18/*) continue ;;
+              .github/*|tree-live/*|*.tar.gz|*.tar|*.md|*.sha256|out/*|new_books_all.json|live-paths.txt|MIRAJ-ORIGINAL-COVERS-REVIEW.json|live-snapshot-2026-12-18/*|home/index.html|site/style.css) continue ;;
             esac
             [ -f "$f" ] || continue
             dest="$f"
@@ -1096,6 +1096,10 @@ jobs:
             n=$((n+1))
           done < /tmp/changed.txt
           echo "ملفات المستودع اللي كسبت على البناء: $n"
+          # ملفات الهوية البصرية الثابتة تُنسخ في كل بناء، لا في commit التغيير فقط.
+          mkdir -p out/img
+          cp -f gh-overlay/img/hero-art.svg out/img/hero-art.svg
+          cp -f gh-overlay/miraj-hero.css out/miraj-hero.css
       - name: بوابة النشر — أي رفض = مفيش نشر
         run: |
           set -euo pipefail
