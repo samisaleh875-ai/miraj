@@ -45,12 +45,18 @@ SRC = {'pg': 'مشروع جوتنبرج', 'ia': 'أرشيف الإنترنت', '
        'aco': 'الأرشيف العربي', 'aozora': 'أوزورا', 'doab': 'DOAB', 'jps': 'JPS',
        'gal': 'مكتبة فرنسا الوطنية (Gallica)'}
 
-CSS = ("*{box-sizing:border-box}body{margin:0;background:#0d1117;color:#e6edf3;font:16px/1.7 system-ui,'Segoe UI',Tahoma,sans-serif}"
-       "main{max-width:760px;margin:0 auto;padding:22px 18px 40px}a{color:#e4c079}h1{font-size:24px;line-height:1.45;margin:14px 0 6px}"
-       ".mut{color:#9aa7b4;font-size:14px}.acts{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}"
-       ".btn{display:inline-block;padding:10px 16px;border-radius:10px;background:#e4c079;color:#14181d;text-decoration:none;font-weight:700}"
-       ".btn.alt{background:#243040;color:#e6edf3}ul.rel{padding-inline-start:18px}ul.rel li{margin:6px 0}"
-       "footer{margin-top:26px;border-top:1px solid #243040;padding-top:14px;font-size:13px;color:#9aa7b4}")
+CSS = ("*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,rgba(228,192,121,.13),transparent 48%),linear-gradient(155deg,#0a172b 0%,#102443 52%,#0b1729 100%);color:#edf2f8;font:16px/1.85 system-ui,'Segoe UI',Tahoma,sans-serif}"
+        "main{position:relative;max-width:820px;margin:clamp(18px,5vw,56px) auto;padding:clamp(22px,5vw,48px);border:1px solid rgba(228,192,121,.2);border-radius:24px;background:linear-gradient(145deg,rgba(21,42,72,.96),rgba(12,27,48,.97));box-shadow:0 24px 80px rgba(0,0,0,.28);overflow:hidden}"
+        "main:before{content:'';position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,transparent,#e4c079,transparent)}"
+        "main>a:first-child{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border:1px solid rgba(228,192,121,.25);border-radius:999px;background:rgba(228,192,121,.07);color:#f0d69a;text-decoration:none;font-size:14px;font-weight:700}"
+        "h1{font-size:clamp(25px,5vw,38px);line-height:1.5;margin:24px 0 10px;color:#fff;font-weight:800;overflow-wrap:anywhere}"
+        ".mut{color:#b7c4d4;font-size:14px}.acts{display:flex;flex-wrap:wrap;gap:11px;margin:26px 0}"
+        ".btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:11px 19px;border:1px solid #e4c079;border-radius:13px;background:linear-gradient(135deg,#f0d69a,#d6aa56);color:#172238;text-decoration:none;font-weight:800;box-shadow:0 7px 20px rgba(0,0,0,.15);transition:transform .18s,filter .18s}"
+        ".btn:hover{transform:translateY(-2px);filter:brightness(1.06)}.btn.alt{background:rgba(228,192,121,.07);color:#f0d69a;border-color:rgba(228,192,121,.3);box-shadow:none}"
+        "ul.rel{padding:16px 24px 16px 0;border:1px solid rgba(228,192,121,.14);border-radius:15px;background:rgba(4,14,28,.22)}ul.rel li{margin:8px 0;padding-inline:8px}ul.rel a{color:#f0d69a;text-decoration-thickness:1px;text-underline-offset:4px}"
+        "footer{margin-top:30px;border-top:1px solid rgba(228,192,121,.18);padding-top:18px;font-size:13px;color:#aebdd0}"
+        "@media(max-width:520px){main{margin:10px;padding:22px 18px;border-radius:18px}.acts{display:grid;grid-template-columns:1fr}.btn{width:100%}}"
+        "@media(prefers-reduced-motion:reduce){.btn{transition:none}.btn:hover{transform:none}}")
 
 
 AR_MAP = str.maketrans({'أ':'ا','إ':'ا','آ':'ا','ى':'ي','ة':'ه','ؤ':'و','ئ':'ي'})
@@ -198,7 +204,7 @@ def main():
     ap.add_argument('--hidden', default='')
     ap.add_argument('--years', default='')
     ap.add_argument('--base', default='/miraj')
-    ap.add_argument('--base-url', default='https://miraj-7ng.pages.dev')
+    ap.add_argument('--base-url', default='https://samisaleh875-ai.github.io/miraj')
     ap.add_argument('--limit', type=int, default=10000)
     ap.add_argument('--offset', type=int, default=0)
     ap.add_argument('--lang', default='')
