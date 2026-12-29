@@ -418,7 +418,6 @@ jobs:
           print(f'روابط اتحوّلت: {conv} · ملفات اتغيّرت: {files} · فوتر اتضاف فيه تطبيقاتي: {foot} · متبقي pages/workers.dev: {left}')
           PY7
       - name: فحص صياغة كل JS + منع البادئة المزدوجة
-        continue-on-error: true
         run: |
           set -euo pipefail
           if grep -rl "/miraj/miraj/" out | head -5 | grep -q .; then echo "::error::double /miraj/ prefix"; exit 1; fi

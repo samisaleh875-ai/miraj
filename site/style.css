@@ -1973,3 +1973,117 @@ header .bar .stk{position:fixed!important;inset-inline-end:12px!important;bottom
 @media (max-width:1199px){
   header .bar nav.main{display:none!important}
 }
+
+
+/* MIRAJ — unified cinematic hero artwork, responsive and text-safe */
+.hero{
+  background-color:#071321!important;
+  background-image:
+    linear-gradient(270deg,rgba(4,12,23,.94) 0%,rgba(5,15,27,.78) 42%,rgba(5,15,27,.16) 100%),
+    url('/img/hero-art.svg')!important;
+  background-size:cover!important;
+  background-position:center!important;
+  background-repeat:no-repeat!important;
+  border:1px solid rgba(226,197,139,.42)!important;
+  box-shadow:0 30px 80px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.09)!important;
+}
+.hero:before,.hero:after{display:none!important;animation:none!important}
+.hero .hero-in,.hero h1,.hero>p,.hero .hsearch,.hero .shortcuts,.hero .stats,.hero .statsnote{
+  position:relative;z-index:2
+}
+.hero h1,.hero>p,.hero .hero-in{max-width:100%}
+.hero .eyebrow{color:#e9cd94;text-shadow:0 2px 16px rgba(0,0,0,.5)}
+.hero .tagline{color:#f0d9a6}
+.hero .lead{color:#f0eee8;text-shadow:0 2px 18px rgba(0,0,0,.65)}
+.hero .hsearch{
+  max-width:760px;padding:7px;border:1px solid rgba(232,207,157,.34);
+  border-radius:17px;background:rgba(5,15,26,.72);
+  box-shadow:0 12px 32px rgba(0,0,0,.28);backdrop-filter:blur(12px)
+}
+.hero .hsearch input{min-height:48px;background:transparent;color:#fff}
+.hero .hsearch input::placeholder{color:#c8c9c7}
+.hero .hsearch button{min-height:48px;padding-inline:24px}
+.hero .shortcuts{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.hero .shortcuts a{
+  display:inline-flex;align-items:center;min-height:40px;padding:7px 14px;
+  border:1px solid rgba(226,197,139,.28);border-radius:999px;
+  background:rgba(5,15,26,.54);color:#f1dfb8;text-decoration:none;
+  backdrop-filter:blur(8px);transition:background .2s,border-color .2s,transform .2s
+}
+.hero .shortcuts a:hover{background:rgba(191,151,83,.2);border-color:rgba(226,197,139,.65);transform:translateY(-1px)}
+@media(max-width:760px){
+  .hero{
+    min-height:410px!important;padding:30px 18px 24px!important;
+    background-image:
+      linear-gradient(180deg,rgba(4,12,23,.88) 0%,rgba(4,12,23,.76) 62%,rgba(4,12,23,.58) 100%),
+      url('/img/hero-art.svg')!important;
+    background-position:68% center!important;border-radius:22px!important
+  }
+  .hero .hsearch{display:flex;gap:6px}
+  .hero .hsearch input{min-width:0;font-size:15px}
+  .hero .hsearch button{padding-inline:15px;white-space:nowrap}
+  .hero .shortcuts{gap:7px;margin-top:16px}
+  .hero .shortcuts a{min-height:36px;padding:6px 11px;font-size:13px}
+}
+@media(max-width:380px){
+  .hero{padding-inline:14px!important}
+  .hero .shortcuts a{font-size:12px;padding-inline:9px}
+}
+@media(prefers-reduced-motion:reduce){.hero .shortcuts a{transition:none!important}}
+
+
+/* MIRAJ — unified cinematic hero artwork, responsive and text-safe */
+.hero{
+  background-color:#071321!important;
+  background-image:
+    linear-gradient(270deg,rgba(4,12,23,.94) 0%,rgba(5,15,27,.78) 42%,rgba(5,15,27,.16) 100%),
+    url('/img/hero-art.svg')!important;
+  background-size:cover!important;
+  background-position:center!important;
+  background-repeat:no-repeat!important;
+  border:1px solid rgba(226,197,139,.42)!important;
+  box-shadow:0 30px 80px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.09)!important;
+}
+.hero:before,.hero:after{display:none!important;animation:none!important}
+.hero .hero-in,.hero h1,.hero>p,.hero .hsearch,.hero .shortcuts,.hero .stats,.hero .statsnote{
+  position:relative;z-index:2
+}
+.hero h1,.hero>p,.hero .hero-in{max-width:100%}
+.hero .eyebrow{color:#e9cd94;text-shadow:0 2px 16px rgba(0,0,0,.5)}
+.hero .tagline{color:#f0d9a6}
+.hero .lead{color:#f0eee8;text-shadow:0 2px 18px rgba(0,0,0,.65)}
+.hero .hsearch{
+  max-width:760px;padding:7px;border:1px solid rgba(232,207,157,.34);
+  border-radius:17px;background:rgba(5,15,26,.72);
+  box-shadow:0 12px 32px rgba(0,0,0,.28);backdrop-filter:blur(12px)
+}
+.hero .hsearch input{min-height:48px;background:transparent;color:#fff}
+.hero .hsearch input::placeholder{color:#c8c9c7}
+.hero .hsearch button{min-height:48px;padding-inline:24px}
+.hero .shortcuts{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.hero .shortcuts a{
+  display:inline-flex;align-items:center;min-height:40px;padding:7px 14px;
+  border:1px solid rgba(226,197,139,.28);border-radius:999px;
+  background:rgba(5,15,26,.54);color:#f1dfb8;text-decoration:none;
+  backdrop-filter:blur(8px);transition:background .2s,border-color .2s,transform .2s
+}
+.hero .shortcuts a:hover{background:rgba(191,151,83,.2);border-color:rgba(226,197,139,.65);transform:translateY(-1px)}
+@media(max-width:760px){
+  .hero{
+    min-height:410px!important;padding:30px 18px 24px!important;
+    background-image:
+      linear-gradient(180deg,rgba(4,12,23,.88) 0%,rgba(4,12,23,.76) 62%,rgba(4,12,23,.58) 100%),
+      url('/img/hero-art.svg')!important;
+    background-position:68% center!important;border-radius:22px!important
+  }
+  .hero .hsearch{display:flex;gap:6px}
+  .hero .hsearch input{min-width:0;font-size:15px}
+  .hero .hsearch button{padding-inline:15px;white-space:nowrap}
+  .hero .shortcuts{gap:7px;margin-top:16px}
+  .hero .shortcuts a{min-height:36px;padding:6px 11px;font-size:13px}
+}
+@media(max-width:380px){
+  .hero{padding-inline:14px!important}
+  .hero .shortcuts a{font-size:12px;padding-inline:9px}
+}
+@media(prefers-reduced-motion:reduce){.hero .shortcuts a{transition:none!important}}
