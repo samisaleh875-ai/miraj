@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """يضيف رقم «متاح للقراءة الآن» لـcounts.json وللرئيسية، ويصلّح فخ السلاش في 404.
 
-- readable = عدد صفحات الكتب اللي اتولّدت فعلًا في out/book.
-- الرئيسية: تحت الرقم الكبير، جنب «منها … عملًا فريدًا»، بيتكتب «· X متاح للقراءة الآن».
+- readable = عدد صفحات الكتب اللي اتولّدت فعلًا في out/book، من غير صفحات البيانات
+  (صفحات قسم «كتب أجنبية معاصرة» فيها licbox ومالهاش نص يُقرأ عندنا).
+- الرئيسية: الرقم الكبير .bc-num + «· X متاح للقراءة الآن» + سطر التفصيل جوه .bc-grid
+  لازم يتحدّثوا كلهم بنفس الرقم، وإلا بوابة الجودة بترفض النشر (اتساق الأرقام).
 - 404: أي /miraj/book/<id>/ بيتحوّل لـ/miraj/book/<id>.
 
 الاستخدام: python3 scripts/mark_readable.py out
@@ -14,19 +16,25 @@ AR = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
 def ar(n):
     return f'{int(n):,}'.replace(',', '٬').translate(AR)
 
+def un_ar(s):
+    t = (s or '').translate(str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789'))
+    t = re.sub(r'[^0-9]', '', t)
+    return int(t) if t else None
+
 def main():
     out = sys.argv[1] if len(sys.argv) > 1 else 'out'
-    pages = [p for p in glob.glob(os.path.join(out, 'book', '*'))
-             if os.path.isfile(os.path.join(p, 'index.html')) or (p.endswith('.html') and os.path.isfile(p))]
+    allp = [p for p in glob.glob(os.path.join(out, 'book', '*'))
+            if os.path.isfile(os.path.join(p, 'index.html')) or (p.endswith('.html') and os.path.isfile(p))]
     # صفحات قسم «كتب أجنبية معاصرة» صفحة بيانات ورخصة بس — مالهاش نص يُقرأ على الموقع.
-    def _has_text(p):
+    def _body(p):
         fp = os.path.join(p, 'index.html') if os.path.isdir(p) else p
         try:
             with open(fp, encoding='utf-8', errors='ignore') as fh:
-                return 'licbox' not in fh.read()
+                return fh.read()
         except Exception:
-            return True
-    pages = [p for p in pages if _has_text(p)]
+            return ''
+    pages = [p for p in allp if 'licbox' not in _body(p)]
+    data_pages = len(allp) - len(pages)   # صفحات بيانات مستبعدة (كلها أجنبية)
     n = len(pages)
     if not n:
         print('مفيش صفحات كتب في %s/book — مش هكتب رقم' % out)
@@ -36,12 +44,29 @@ def main():
     if os.path.exists(cpath):
         c = json.load(open(cpath, encoding='utf-8'))
         c['readable'] = n
+        # التفصيل لازم يطابق الإجمالي: نطرح صفحات البيانات من سطر «بلغات أخرى»
+        if data_pages and isinstance(c.get('other_language_readable'), int):
+            c['other_language_readable'] = max(c['other_language_readable'] - data_pages, 0)
+            c['arabic_readable'] = max(n - c['other_language_readable'], 0)
         json.dump(c, open(cpath, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-        print('counts.json readable =', n)
+        print('counts.json readable =', n, '· صفحات بيانات مستبعدة =', data_pages)
 
     idx = os.path.join(out, 'index.html')
     if os.path.exists(idx):
         s = open(idx, encoding='utf-8').read()
+        # ١) الرقم الكبير .bc-num
+        s = re.sub(r'(<p class="bc-num"[^>]*>)[^<]*(</p>)', lambda m: m.group(1) + ar(n) + m.group(2), s, count=1)
+        # ٢) سطر التفصيل .bc-grid: «بلغات أخرى» ينقص بمقدار صفحات البيانات
+        if data_pages:
+            def _li(m):
+                b, lab = m.group(1), m.group(2)
+                if 'بلغات' in lab or 'لغات أخرى' in lab:
+                    v = un_ar(b)
+                    if v is not None:
+                        return '<li><b>%s</b><span>%s</span></li>' % (ar(max(v - data_pages, 0)), lab)
+                return m.group(0)
+            s = re.sub(r'<li>\s*<b>([^<]+)</b>\s*<span>([^<]+)</span>\s*</li>', _li, s)
+        # ٣) «· X متاح للقراءة الآن»
         tag = '<!--readable-->'
         s = re.sub(r'<!--readable-->.*?<!--/readable-->', '', s, flags=re.S)
         piece = '%s<span class="bc-read">· %s متاح للقراءة الآن</span><!--/readable-->' % (tag, ar(n))
