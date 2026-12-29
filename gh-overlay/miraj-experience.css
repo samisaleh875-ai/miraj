@@ -86,7 +86,7 @@ footer a{transition:color .18s ease}
   inset-block-start:9px!important;
   border:1px solid rgba(230,199,139,.28)!important;
   background:rgba(4,14,27,.82)!important;
-  color:#e8c98f!important;
+  color:var(--gold-2)!important;
   box-shadow:0 5px 15px rgba(0,0,0,.2);
 }
 .catcard .tt{
@@ -105,7 +105,7 @@ footer a{transition:color .18s ease}
   border:1px solid rgba(220,190,130,.18);
   border-radius:999px;
   color:var(--gold-2)!important;
-  background:rgba(220,190,130,.07);
+  background:color-mix(in srgb,var(--gold-2) 8%,transparent);
   font-size:12px!important;
 }
 .catcard:hover{
