@@ -1,0 +1,57 @@
+name: linkfix
+
+# إصلاح روابط فقط: إزالة التحويلات واللينكات المكسورة الداخلية.
+# لا نصوص، لا تصميم، لا محتوى. يشغّل نفسه مرة واحدة عند رفعه، ويمكن تشغيله يدويًا.
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/linkfix-miraj.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: linkfix
+  cancel-in-progress: false
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: تطبيق إصلاح الروابط
+        env:
+          REPO_NAME: ${{ github.event.repository.name }}
+        run: python3 .github/workflows/linkfix3-miraj.py
+      - name: الكوميت والدفع
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "لا تغييرات"; exit 0; fi
+          git commit -m "links: remove redirect hops and broken internal links"
+          ok=0
+          for i in 1 2 3; do
+            if git push; then ok=1; break; fi
+            git pull --rebase --autostash origin main || true
+            sleep 3
+          done
+          test "$ok" = "1"
+      - name: تشغيل النشر
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          for wf in gh-pages.yml pages.yml deploy-rawafed.yml pages-build-deployment; do
+            if gh workflow run "$wf" -R "$GITHUB_REPOSITORY" 2>/dev/null; then
+              echo "dispatched $wf"
+              exit 0
+            fi
+          done
+          echo "::warning::no deploy workflow dispatched"
