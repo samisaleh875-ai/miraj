@@ -1107,11 +1107,15 @@ jobs:
         continue-on-error: true
         run: |
           set -euo pipefail
-          python3 -m http.server 8099 --directory out --bind 127.0.0.1 &
+          # محاكاة GitHub Pages على المسار الحقيقي /miraj/ بدل تقديم الملفات من جذر الخادم.
+          GATE_ROOT="$RUNNER_TEMP/miraj-gate-root"
+          mkdir -p "$GATE_ROOT"
+          ln -s "$GITHUB_WORKSPACE/out" "$GATE_ROOT/miraj"
+          python3 -m http.server 8099 --directory "$GATE_ROOT" --bind 127.0.0.1 &
           SRV=$!
           trap 'kill $SRV 2>/dev/null || true' EXIT
-          for i in $(seq 1 20); do curl -sf -o /dev/null http://127.0.0.1:8099/ && break; sleep 0.5; done
-          node tools/site-gate.mjs --url http://127.0.0.1:8099/ --widths 360,390,1366 --publish \
+          for i in $(seq 1 20); do curl -sf -o /dev/null http://127.0.0.1:8099/miraj/ && break; sleep 0.5; done
+          node tools/site-gate.mjs --url http://127.0.0.1:8099/miraj/ --widths 360,390,1366 --publish \
             --build-ok "${{ job.status == 'success' }}" \
             --tests-ok "${{ job.status == 'success' }}" --out gate.json
       - uses: actions/upload-artifact@v4
