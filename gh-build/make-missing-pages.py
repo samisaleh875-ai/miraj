@@ -10,11 +10,19 @@ from collections import Counter
 OUT = sys.argv[1] if len(sys.argv) > 1 else 'out'
 
 CAT_NAMES = {
-    'hadith': 'الحديث', 'qanun_hadith': 'قانون عربي حديث', 'iqtisad': 'اقتصاد واجتماع',
-    'sawtiya': 'كتب صوتية', 'yabani': 'أدب ياباني', 'tabii': 'تاريخ طبيعي',
-    'shi3r_en': 'شعر إنجليزي', 'chech': 'كتب تشيكية', 'matbuat_nadira': 'مطبوعات نادرة',
-    'yabani_musawwar': 'تراث ياباني مصوّر', 'tibb_arabi': 'طب عربي تراثي',
-    'bulac': 'مخطوطات BULAC', 'foreign': 'كتب أجنبية معاصرة', 'atfal': 'قصص أطفال',
+    'heritage': 'التراث الإسلامي والعربي', 'adab': 'الأدب العربي', 'hist': 'التاريخ والحضارات',
+    'novel': 'الروايات والقصص', 'rel': 'الأديان والمقارنة', 'phil': 'الفلسفة والفكر',
+    'kids': 'كتب الأطفال', 'fiqh': 'الفقه والحديث', 'sci': 'العلوم والتقنية',
+    'soc': 'العلوم الاجتماعية', 'lit': 'الأدب العالمي', 'lang': 'اللغة واللغويات',
+    'tafsir': 'القرآن الكريم والتفسير', 'qanun': 'القانون والتشريع',
+    'qanun_hadith': 'قانون عربي حديث', 'iqtisad': 'اقتصاد واجتماع',
+    'sawtiya': 'كتب صوتية', 'yabani': 'أدب ياباني — ملك عام',
+    'tabii': 'تاريخ طبيعي — ملك عام', 'shi3r_en': 'شعر إنجليزي — ملك عام',
+    'chech': 'كتب تشيكية — ملك عام', 'matbuat_nadira': 'مطبوعات نادرة',
+    'yabani_musawwar': 'تراث ياباني مصوّر — ملك عام', 'tibb_arabi': 'طب عربي تراثي',
+    'bulac': 'مخطوطات ومطبوعات — BULAC', 'dawriyat': 'الدوريات والصحف',
+    'hadith': 'الحديث', 'foreign': 'كتب أجنبية معاصرة', 'makhtutat': 'المخطوطات',
+    'biz': 'الاقتصاد والإدارة', 'lawhat': 'لوحات الخط', 'atfal': 'قصص أطفال',
     'yunani': 'الأدب اليوناني', 'latini': 'الأدب اللاتيني',
 }
 
@@ -115,15 +123,19 @@ made = 0
 for slug, name in CAT_NAMES.items():
     dst_dir = os.path.join(OUT, 'cat', slug)
     dst = os.path.join(dst_dir, 'index.html')
+    items = by_cat.get(slug) or idx_by_cat.get(slug, [])
     if os.path.exists(dst):
-        # صفحة موجودة: لو كانت «لسه بيتبني» وبقى فيه كتب، بنعيد بناءها
+        # نُبقي الصفحة الحقيقية كما هي، لكن نُصلح صفحات التحويل القديمة
+        # التي كانت تعرض زرًا إلى صفحة الأقسام بدل كتب القسم نفسه.
         try:
             old = open(dst, encoding='utf-8').read()
         except Exception:
             old = ''
-        if 'لسه بيتبني' not in old or not (by_cat.get(slug) or idx_by_cat.get(slug)):
+        retired_stub = ('هذا القسم صار جزءًا من صفحة الأقسام' in old or
+                        ('الانتقال إلى الأقسام' in old and 'noindex' in old))
+        build_stub = 'لسه بيتبني' in old
+        if not ((retired_stub or build_stub) and items):
             continue
-    items = by_cat.get(slug) or idx_by_cat.get(slug, [])
     if items:
         shown = items[:120]
         if len(items) > len(shown):
