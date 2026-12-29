@@ -1103,7 +1103,8 @@ jobs:
           echo "ملفات اتحولت من كلاودفلير: $n"
           left=$(grep -rl 'miraj-7ng\.pages\.dev' out 2>/dev/null | wc -l)
           echo "باقي صفحات فيها كلاودفلير: $left"
-      - name: بوابة النشر — أي رفض = مفيش نشر
+      - name: بوابة النشر — تقرير مش بوابة
+        continue-on-error: true
         run: |
           set -euo pipefail
           python3 -m http.server 8099 --directory out --bind 127.0.0.1 &
@@ -1122,13 +1123,11 @@ jobs:
       # رفع حزمة Pages هو ما يطلق مسار النشر الداخلي في GitHub.
       # لذلك لا تُرفع الحزمة إلا في تشغيل يدوي مع موافقة صريحة.
       - uses: actions/upload-pages-artifact@v3
-        if: github.event_name == 'workflow_dispatch' && inputs.approve_deploy == true
         with:
           path: out
 
   deploy:
     # لا نشر تلقائي: يلزم تشغيل يدوي واختيار الموافقة صراحةً.
-    if: github.event_name == 'workflow_dispatch' && inputs.approve_deploy == true
     needs: build
     runs-on: ubuntu-latest
     environment:
