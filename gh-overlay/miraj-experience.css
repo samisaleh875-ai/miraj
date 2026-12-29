@@ -143,3 +143,25 @@ html[data-theme="light"] .catcard .cov{
 }
 @media(forced-colors:active){.catcard:focus-visible{outline:2px solid Highlight!important;outline-offset:3px}}
 @media(hover:none){.catcard:hover{transform:none!important}}
+
+/* ===== إصلاح ٢٩-١٢-٢٠٢٦ =====
+   في حالة «المظهر الفاتح» من زر Aa الصفحة نفسها بتفضل غامقة، لكن البطاقات
+   بتبقى بيضا والعنوان بيفضل أبيض (غير مقروء). هنا النص بقى غامق على البياض.
+   وكمان مربع «ابحث داخل الأقسام» بقى غامق زي باقي الصفحة بدل الفاتح،
+   وبندنا السطر المكرر فوق عنوان البانر لأن نصه نفس نص السطر اللي تحته. */
+html[data-theme="light"] .catcard .tt{color:#1a2230!important}
+html[data-theme="light"] .catcard .n{
+  color:#6b4f12!important;
+  background:rgba(138,101,32,.12)!important;
+  border-color:rgba(138,101,32,.30)!important;
+}
+html[data-theme="light"] .catcard .cov{border-color:rgba(133,105,58,.22)!important}
+
+.hero .eyebrow{display:none!important}
+
+.mj-discovery input,#miraj-category-filter{
+  background:rgba(5,15,26,.72)!important;
+  color:#f4f1e8!important;
+  border:1px solid rgba(232,207,157,.28)!important;
+}
+.mj-discovery input::placeholder,#miraj-category-filter::placeholder{color:#b9c3d3!important}
