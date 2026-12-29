@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>معاينة شغل ChatGPT — الصفحة الرئيسية لمِعراج</title>
+<style>
+:root{--bg:#0b1626;--panel:#12233c;--gold:#e4c079;--ink:#f4f1e8;--muted:#b9c3d3;--line:rgba(228,192,121,.22)}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#0b1626,#0a1420);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",system-ui,sans-serif;line-height:1.9;padding:18px 14px 40px}
+.wrap{max-width:820px;margin:0 auto}
+h1{font-size:clamp(20px,4.6vw,28px);margin:6px 0 4px;color:var(--gold)}
+.sub{color:var(--muted);font-size:14px;margin:0 0 18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 16px 8px;margin:0 0 16px}
+h2{font-size:17px;margin:4px 0 10px;color:var(--gold)}
+ul{margin:0 0 12px;padding-inline-start:20px}
+li{margin:6px 0}
+.tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--gold);margin-inline-start:6px}
+.ok{color:#8fe0b0}
+.bad{color:#ff9d9d}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 18px}
+a.btn{display:inline-block;padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:700;background:var(--gold);color:#20180a}
+a.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--line)}
+small{color:var(--muted)}
+code{background:#0a1424;padding:1px 6px;border-radius:6px;font-size:13px;color:#ffe6b0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>معاينة شغل ChatGPT على الصفحة الرئيسية لمِعراج</h1>
+  <p class="sub">٢٩ ديسمبر ٢٠٢٦ — نسخة معاينة تجريبية، مش الصفحة الرسمية.</p>
+
+  <div class="btns">
+    <a class="btn" href="index.html">شوف نسخة شات (الجديدة)</a>
+    <a class="btn ghost" href="before.html">شوف النسخة القديمة (قبل شات)</a>
+  </div>
+
+  <div class="card">
+    <h2>أول حاجة لازم تعرفها</h2>
+    <p>شغل ChatGPT <strong>مش مستني معاينة</strong> — هو <strong>منشور على الموقع الرسمي خلاص</strong>. شات عمل فرع مراجعة وفتح PR رقم ١٢٠ الساعة ٦:٥٩ الصبح، والـPR اتدمج في <code>main</code> الساعة ٧:٢٦ الصبح. وسير النشر التلقائي بيبني وينشر على كل push، فالبيلد نجح الساعة ٥:٢٦ UTC والملفاتين بقوا شغالين على الحيّ. اتأكدت بالبصمة: نفس <code>sha256</code> بالحرف للملفات على الحيّ وفي المستودع.</p>
+    <p><small>مفارقة: ملف المراجعة اللي شات كتبه بنفسه (<code>REVIEW-MIRAJ-HOMEPAGE.md</code>) مكتوب فيه «مراجعة مستقلة، غير منشورة» و«لم يتم تعديل الفرع main ولم يتم تشغيل نشر GitHub Pages» — وده مش صحيح دلوقتي.</small></p>
+  </div>
+
+  <div class="card">
+    <h2>إيه اللي ChatGPT عمله بالظبط</h2>
+    <ul>
+      <li><strong>ملفين CSS جداد</strong> في طبقة الواجهة <code>gh-overlay/</code>: <code>miraj-hero.css</code> (البانر) و<code>miraj-experience.css</code> (بطاقات الأقسام والبحث داخل الأقسام)، والاتنين متحمّلين في الصفحة الرئيسية.</li>
+      <li><strong>بانر جديد:</strong> خلفية رسمة SVG بدل صور الـwebp، صندوق بحث جوّه البانر، أزرار اختصارات (تصفّح الأقسام، اكتشف كتابًا، رفوف المكتبة، مكتبات ومصادر، الوثائق)، وتدرج غامق على الموبايل عشان الكلام يبان.</li>
+      <li><strong>بطاقات الأقسام الـ٣٤ بشكل جديد:</strong> كحلي متدرج، إطار ذهبي خفيف، غلاف الكتب، أيقونة القسم، العنوان، وعدد الكتب في كبسولة. نفس المعرّفات ونفس اللينكات.</li>
+      <li><strong>«ابحث داخل الأقسام»:</strong> مربع بحث فوق البطاقات بيفلترها وبيقول «ظهرت كذا نتيجة من ٣٤ قسم».</li>
+      <li><strong>وصولية:</strong> إطار تركيز واضح للكيبورد، دعم التباين القسري، إيقاف الحركة لو المستخدم طالب كده، وأهداف لمس أكبر.</li>
+      <li><strong>ملف مراجعة</strong> بالعربي فيه نطاق التغييرات واللي اتاختبر واللي لسه.</li>
+      <li>الشغل ده مبني على تغييرات سابقة النهارده على نفس الملفات (البانر والبحث داخل الأقسام) — مش من شغلنا إحنا.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>اللي شغال <span class="tag ok">اتأكدت منه بنفسي</span></h2>
+    <ul>
+      <li>الصفحة الرئيسية على موبايل ٣٩٠ بكسل وعلى ديسكتوب ١٢٨٠: <strong>مفيش تمرير أفقي</strong>، والعرض مطابق للشاشة.</li>
+      <li>الـ٣٤ بطاقة كلها موجودة وبتفتح على أقسامها.</li>
+      <li>«ابحث داخل الأقسام»: كتبت «تاريخ» → ظهرت نتيجتين ورسالة «ظهرت ٢ نتيجة من ٣٤ قسم».</li>
+      <li>البحث الرئيسي: «نجيب محفوظ» → ٤٦ نتيجة، وبيزيد تدريجي وهو بيكمّل الفهرس.</li>
+      <li>صفحات الكتب بتفتح: العنوان والمؤلف والمصدر ولينك التحميل الرسمي.</li>
+      <li>وِثاق وصفحة الوثائقيات بتفتح عادي.</li>
+      <li>وزن الصفحة الرئيسية على الموبايل: ٣٨ طلب و~٥٨١ كيلوبايت.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>اللي ناقص أو بايظ <span class="tag bad">محتاج قرارك</span></h2>
+    <ul>
+      <li><strong class="bad">أهم عيب:</strong> لو المستخدم مشغّل «المظهر الفاتح» من زر «Aa»، بطاقات الأقسام بتتحول لخلفية بيضا والعنوان بيفضل أبيض — <strong>العنوان مش مقروء خالص</strong>. في الوضع الداكن تمام. السبب إن ملف شات بيعتمد على الوضع الفاتح، والصفحة نفسها بتفضل غامقة.</li>
+      <li>البانر على الموبايل طويل: ٦٥٢ بكسل من ٨٤٤ — بياخد تلات أرباع الشاشة قبل أي محتوى تاني.</li>
+      <li>«مكتبة المعرفة الرقمية» مكتوبة مرتين، مرة فوق العنوان ومرة تحته.</li>
+      <li>مربع «ابحث داخل الأقسام» خلفيته فاتحة في الوضع الداكن، مش متطابق مع باقي الصفحة.</li>
+      <li>صورة البانر المعتمدة (webp) مش مستخدمة؛ شات استخدم رسمة SVG قديمة.</li>
+      <li>مفيش زرار «اقرأ في الموقع» على صفحات الكتب اللي فحصتها — القراءة بتحصل بالتحميل من المصدر.</li>
+    </ul>
+  </div>
+
+  <p><small>النسخة دي لقطة ثابتة من الصفحة الرئيسية بتاريخ ٢٩ ديسمبر ٢٠٢٦ (بيلد <code>b5ccd6f</code>). مفيش أي تغيير على صفحات الموقع الرسمي.</small></p>
+</div>
+</body>
+</html>
