@@ -49,6 +49,16 @@ jobs:
           src = src[:j] + extra + src[j+len(END):]
           print("سطر التحديث مضاف")
 
+          # ٢ب) تظبيط شريط التنقّل: مفيش سكرول داخلي ولا شريط، وكل اللينكات تبان على ٣٦٠
+          FIX = ("<style id=\"mj-nav-fix\">"
+                 ".nav{scrollbar-width:none;-ms-overflow-style:none}"
+                 ".nav::-webkit-scrollbar{display:none;height:0;width:0}"
+                 "@media (max-width:480px){.nav{flex-wrap:wrap;overflow-x:visible;overflow-y:visible;"
+                 "justify-content:center;row-gap:2px;column-gap:2px}}"
+                 "@media (min-width:861px){.nav{overflow-x:visible}}"
+                 "</style>")
+          src = src.replace("</head>", FIX + "</head>", 1)
+          print("تظبيط التنقّل مضاف")
           open("gh-overlay/index.html", "w", encoding="utf-8").write(src)
           print("اتكتب gh-overlay/index.html:", len(src), "حرف")
 
