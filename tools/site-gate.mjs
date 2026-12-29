@@ -224,6 +224,8 @@ const PAGE_CHECKS = `(() => {
   const nav = performance.getEntriesByType('navigation')[0] || {};
   return JSON.stringify({
     url: location.href,
+    visualViewportWidth: window.visualViewport ? Math.round(window.visualViewport.width * 100) / 100 : null,
+    screenWidth: window.screen.width,
     title: document.title.slice(0, 80),
     readyState: document.readyState,
     redirectCount: nav.redirectCount || 0,
@@ -261,13 +263,14 @@ for (const site of targets) {
     };
     listeners.push(onMsg);
     try {
-      await S('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 500 });
+      await S('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false, screenWidth: width, screenHeight: 900 });
       const nav = await S('Page.navigate', { url: site.url });
       if (nav.errorText) rec.fails.push('navigate: ' + nav.errorText);
       await new Promise(r => setTimeout(r, 3500));
       const { result } = await S('Runtime.evaluate', { expression: PAGE_CHECKS, returnByValue: true });
       const d = JSON.parse(result.value);
       Object.assign(rec.info, d);
+      if (Math.abs(d.innerWidth - width) > 2) rec.fails.push(`عرض الاختبار غير مطابق: المطلوب ${width}px والفعلي ${d.innerWidth}px`);
       if (d.loads > 1) rec.fails.push(`الصفحة عملت reload لنفسها ${d.loads} مرات`);
       if (d.redirectCount > 3) rec.fails.push(`تحويلات كتير: ${d.redirectCount}`);
       if (d.overlaps.length) rec.fails.push('عناصر ثابتة متراكبة: ' + JSON.stringify(d.overlaps.slice(0, 3)));
