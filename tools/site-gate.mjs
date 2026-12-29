@@ -221,6 +221,22 @@ const PAGE_CHECKS = `(() => {
     if (r.width > 0 && r.right > vw + 4 && r.left < vw) offscreen.push(el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + ' right=' + Math.round(r.right));
     if (offscreen.length > 4) break;
   }
+  const overflowElements = [];
+  for (const el of document.querySelectorAll('body *')) {
+    if (el === document.body || el === document.documentElement) continue;
+    const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
+    const sw = el.scrollWidth || 0, cw = el.clientWidth || 0;
+    if ((r.right > vw + 2 || r.left < -2 || sw > cw + 2) && r.width > 0 && r.height > 0) {
+      const parent = el.parentElement;
+      overflowElements.push({
+        node: el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\\s+/).slice(0,2).join('.') : ''),
+        x: Math.round(r.left), right: Math.round(r.right), width: Math.round(r.width),
+        scrollWidth: sw, clientWidth: cw, overflowX: cs.overflowX,
+        parent: parent ? parent.tagName.toLowerCase() + (parent.id ? '#' + parent.id : '') + (typeof parent.className === 'string' && parent.className.trim() ? '.' + parent.className.trim().split(/\\s+/).slice(0,2).join('.') : '') : ''
+      });
+    }
+    if (overflowElements.length >= 30) break;
+  }
   const nav = performance.getEntriesByType('navigation')[0] || {};
   return JSON.stringify({
     url: location.href,
@@ -236,6 +252,7 @@ const PAGE_CHECKS = `(() => {
     overlaps,
     overlays,
     offscreen,
+    overflowElements,
     swController: !!(navigator.serviceWorker && navigator.serviceWorker.controller)
   });
 })()`;
