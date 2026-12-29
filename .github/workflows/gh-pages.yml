@@ -21,7 +21,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: miraj-gh-pages
+  group: miraj-gh-pages-verified
   # إلغاء أي بناء أقدم عند وصول commit أحدث، حتى لا يرفع بناء قديم حزمة Pages.
   cancel-in-progress: true
 
