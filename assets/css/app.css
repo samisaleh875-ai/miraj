@@ -561,3 +561,6 @@ html[data-theme="light"] .site-foot{ background:rgba(255,255,255,.4); }
 .foot-counters b{ color:var(--gold); font-weight:700 }
 .foot-counters .sep{ margin:0 10px; opacity:.5 }
 @media(max-width:520px){ .foot-counters{ font-size:.86rem } }
+
+/* SVG sprite icons: explicit dimensions prevent the browser's 300px replaced-element default. */
+.i{width:22px;height:22px;display:block;flex:0 0 auto;}

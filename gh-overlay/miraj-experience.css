@@ -31,3 +31,6 @@ footer a{transition:color .18s ease}
  .catcard,.bigcount,footer a{transition:none!important}
  .catcard:hover,.bigcount:hover{transform:none}
 }
+/* Keep the editorial band image within its responsive grid track on narrow screens. */
+.band-in .shot{min-width:0;max-width:100%;overflow:hidden;}
+.band-in .shot img{width:100%;max-width:100%;height:auto;}
