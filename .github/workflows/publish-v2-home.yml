@@ -62,6 +62,12 @@ jobs:
           open("gh-overlay/index.html", "w", encoding="utf-8").write(src)
           print("اتكتب gh-overlay/index.html:", len(src), "حرف")
 
+          # ٢ج) الصور الثلاث اللي CSS الرئيسية بيطلبها من الجذر
+          import shutil
+          for img in ("hero.webp", "cats.webp", "withaq.webp"):
+              shutil.copyfile("gh-overlay/preview-v2/" + img, "gh-overlay/" + img)
+              print("اتنقلت", img)
+
           # ٣) صفحة «كيف نعدّ؟»
           u = "https://samisaleh875-ai.github.io/miraj-preview-licenses/how-we-count.html"
           h = urllib.request.urlopen(u).read().decode("utf-8", "replace")
@@ -79,7 +85,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A gh-overlay/index.html gh-overlay/how-we-count.html
+          git add -A gh-overlay/index.html gh-overlay/how-we-count.html gh-overlay/hero.webp gh-overlay/cats.webp gh-overlay/withaq.webp
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -m "الرئيسية: تصميم preview-v2 بقى هو الحيّ + سطر آخر تحديث + كيف نعدّ"
           git push
