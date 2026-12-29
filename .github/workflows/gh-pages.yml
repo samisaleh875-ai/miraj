@@ -199,9 +199,9 @@ jobs:
           import glob
           SNIP = ('<script>(function(){function b(){if(document.querySelector(".drawer"))return;'
                   'if(!document.querySelector("[data-open-drawer]"))return;'
-                  'var L=[["/miraj/","الرئيسية"],["/miraj/library","المكتبة"],["/miraj/sections","الأقسام"],'
-                  '["/miraj/authors","المؤلفون"],["/miraj/series","السلاسل"],["/miraj/most-read/","مختارات"],'
-                  '["/miraj/libraries","المكتبات"]];'
+                  'var L=[["/miraj/","الرئيسية"],["/miraj/library/","المكتبة"],["/miraj/sections/","الأقسام"],'
+                  '["/miraj/authors/","المؤلفون"],["/miraj/series/","السلاسل"],["/miraj/most-read/","مختارات"],'
+                  '["/miraj/libraries/","المكتبات"]];'
                   'var d=document.createElement("div");d.className="drawer";d.setAttribute("data-open","0");'
                   'var x=\'<button class="scrim" type="button" data-close-drawer aria-label="إغلاق"></button>\''
                   '+\'<div class="panel"><button class="x" type="button" data-close-drawer>إغلاق ✕</button><h2>القائمة</h2>\';'
@@ -959,9 +959,9 @@ jobs:
           print('MIRAJ_SRCURL اتقفل في سكريبت:', src_fixed, 'صفحة')
 
           # ٦) شريط تنقل ثابت في كل صفحة (لينكات عادية، من غير app.js)
-          NAV_ITEMS = [('/miraj/', 'الرئيسية'), ('/miraj/library', 'المكتبة'), ('/miraj/sections', 'الأقسام'),
-                       ('/miraj/authors', 'المؤلفون'), ('/miraj/series', 'السلاسل'), ('/miraj/most-read/', 'مختارات'),
-                       ('/miraj/libraries', 'المكتبات'), ('/miraj/withaq', 'وِثاق')]
+          NAV_ITEMS = [('/miraj/', 'الرئيسية'), ('/miraj/library/', 'المكتبة'), ('/miraj/sections/', 'الأقسام'),
+                       ('/miraj/authors/', 'المؤلفون'), ('/miraj/series/', 'السلاسل'), ('/miraj/most-read/', 'مختارات'),
+                       ('/miraj/libraries/', 'المكتبات'), ('/miraj/withaq/', 'وِثاق')]
           def nav_html(cur):
               parts = []
               for href, label in NAV_ITEMS:
@@ -973,7 +973,7 @@ jobs:
           for p in glob.glob(OUT + '/**/*.html', recursive=True):
               s = read(p); o = s
               rel = os.path.relpath(p, OUT).replace(os.sep, '/')
-              cur = '/miraj/sections' if rel.startswith('cat/') else ('/miraj/' if rel in ('index.html', '404.html') else '')
+              cur = '/miraj/sections/' if rel.startswith('cat/') else ('/miraj/' if rel in ('index.html', '404.html') else '')
               # شيل التكرار: نفس الكتب معروضة تاني في القائمة الكبيرة تحت سطر الصفحات
               seen = set(re.findall(r'href="(/miraj/book/[^"]+)"', s))
               for m in list(re.finditer(r'<ul class="mdlist"[^>]*>.*?</ul>', s, re.S)):
