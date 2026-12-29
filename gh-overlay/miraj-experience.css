@@ -34,3 +34,101 @@ footer a{transition:color .18s ease}
 /* Keep the editorial band image within its responsive grid track on narrow screens. */
 .band-in .shot{min-width:0;max-width:100%;overflow:hidden;}
 .band-in .shot img{width:100%;max-width:100%;height:auto;}
+
+
+/* مراجعة تطوير 29-12-2026 — بطاقات الأقسام: استقلال بصري وتسلسل أوضح */
+.sections>.head h2{
+  font-size:clamp(23px,2.7vw,31px);
+  line-height:1.4;
+}
+.sections>.head h2 span{
+  display:block;
+  margin-top:5px;
+  font-size:14px;
+  font-weight:500;
+  line-height:1.8;
+  color:var(--muted);
+}
+.catgrid{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:14px!important;
+}
+.catcard{
+  display:flex!important;
+  flex-direction:column!important;
+  min-height:190px;
+  padding:10px!important;
+  border:1px solid rgba(220,190,130,.18)!important;
+  border-radius:19px!important;
+  background:linear-gradient(155deg,rgba(23,43,68,.96),rgba(8,19,34,.98))!important;
+  box-shadow:0 10px 26px rgba(0,0,0,.13),inset 0 1px rgba(255,255,255,.045)!important;
+  text-decoration:none!important;
+}
+.catcard .cov{
+  display:grid!important;
+  place-items:center!important;
+  position:relative!important;
+  min-height:112px!important;
+  margin-bottom:10px!important;
+  border:1px solid rgba(225,194,132,.14)!important;
+  border-radius:13px!important;
+  background:
+    radial-gradient(circle at 50% 18%,rgba(218,181,111,.18),transparent 48%),
+    linear-gradient(135deg,#142c49,#091727)!important;
+}
+.catcard .cov .shelf{
+  opacity:.82;
+  transform:scale(1.12);
+}
+.catcard .cov .badge{
+  inset-inline-start:9px!important;
+  inset-block-start:9px!important;
+  border:1px solid rgba(230,199,139,.28)!important;
+  background:rgba(4,14,27,.82)!important;
+  color:#e8c98f!important;
+  box-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+.catcard .tt{
+  display:block!important;
+  min-height:3em;
+  color:var(--ink)!important;
+  font-size:15px!important;
+  font-weight:800!important;
+  line-height:1.65!important;
+}
+.catcard .n{
+  display:inline-flex!important;
+  align-self:flex-start;
+  margin-top:7px;
+  padding:3px 9px;
+  border:1px solid rgba(220,190,130,.18);
+  border-radius:999px;
+  color:var(--gold-2)!important;
+  background:rgba(220,190,130,.07);
+  font-size:12px!important;
+}
+.catcard:hover{
+  transform:translateY(-3px)!important;
+  border-color:rgba(225,194,132,.52)!important;
+  box-shadow:0 18px 34px rgba(0,0,0,.24),0 0 0 1px rgba(225,194,132,.08)!important;
+}
+html[data-theme="light"] .catcard{
+  background:linear-gradient(155deg,#fff,#f3f5f8)!important;
+  border-color:rgba(133,105,58,.2)!important;
+}
+html[data-theme="light"] .catcard .cov{
+  background:radial-gradient(circle at 50% 18%,rgba(218,181,111,.2),transparent 48%),linear-gradient(135deg,#e9eef5,#dce5ef)!important;
+}
+@media(max-width:1000px){.catgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:650px){
+  .catgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  .catcard{min-height:174px;padding:8px!important;border-radius:15px!important}
+  .catcard .cov{min-height:98px!important}
+  .catcard .tt{font-size:14px!important}
+}
+@media(max-width:360px){
+  .catcard .cov{min-height:86px!important}
+  .catcard .tt{font-size:13px!important}
+}
+@media(prefers-reduced-motion:reduce){.catcard{transition:none!important}}
