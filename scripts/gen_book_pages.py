@@ -196,6 +196,70 @@ def build_page(rid, row, extra, base, author_books, base_url=''):
         CSS, base, E(title), E(short), E(body_desc),
         ('<p class="mut" style="color:#e0b84a">المصدر الأصلي مش متاح حاليًا — الكتاب متاح للقراءة من المكتبة.</p>' if _is_aco else ''), ''.join(acts), rel, E(src_ar or 'مصدره المذكور'), json.dumps(ld, ensure_ascii=False))
 
+LICMAP = {}
+def _lic(rid):
+    return LICMAP.get(rid)
+
+LANG_AR = {'ar':'العربية','en':'الإنجليزية','de':'الألمانية','fr':'الفرنسية','it':'الإيطالية','pt':'البرتغالية','es':'الإسبانية','nl':'الهولندية','pl':'البولندية','cs':'التشيكية','sl':'السلوفينية','ru':'الروسية','fi':'الفنلندية','no':'النرويجية','zh':'الصينية','sv':'السويدية','da':'الدنماركية','tr':'التركية','fa':'الفارسية','ur':'الأردية','la':'اللاتينية','el':'اليونانية','hu':'المجرية','ro':'الرومانية','uk':'الأوكرانية','he':'العبرية','ja':'اليابانية','ko':'الكورية','ca':'الكتالونية','bg':'البلغارية'}
+_CSS_WRITTEN = {'done': False}
+
+def enrich_page(h, rid, css_base, outdir):
+    import html as _h
+    e = LICMAP.get(rid) or {}
+    st = e.get('st') or '4'
+    name = e.get('n') or ''
+    if not name and e.get('u'):
+        mm = re.search(r'licenses/([a-z\-]+)/([\d.]+)', e['u'])
+        if mm:
+            name = 'CC %s %s' % (mm.group(1).upper(), mm.group(2))
+    deed = e.get('d') or ''
+    src = e.get('s') or ''
+    pub = e.get('p') or ''
+    yr = e.get('y') or ''
+    m = re.search(r'<p class="mut" dir="auto">(.*?)</p>', h, re.S)
+    author = ''; lang = ''
+    if m:
+        segs = [x.strip() for x in re.sub(r'<[^>]+>', '', m.group(1)).split('·')]
+        if segs: author = segs[0]
+        for x in segs[1:]:
+            if re.fullmatch(r'[a-z]{2,3}', x): lang = x; break
+    if lang == 'un':
+        h = re.sub(r'·\s*un\s*·', '·', h)
+        lang = ''
+    parts = []
+    if author: parts.append('بقلم %s.' % author)
+    if pub and yr: parts.append('صدر عن %s سنة %s.' % (pub, yr))
+    elif pub: parts.append('صدر عن %s.' % pub)
+    elif yr: parts.append('صدر سنة %s.' % yr)
+    if lang in LANG_AR: parts.append('باللغة %s.' % LANG_AR[lang])
+    desc = ' '.join(parts)
+    h = re.sub(r'<p dir="auto">(.*?)</p>', lambda mo: ('<p dir="auto">%s</p>' % desc if desc else '') if ('المؤلف:' in mo.group(1) or 'كتاب في' in mo.group(1)) else mo.group(0), h, count=3, flags=re.S)
+    src_name = 'مكتبة OAPEN' if rid.startswith('oapen') else 'دليل DOAB'
+    clean = '%s — %s. بيانات الكتاب ورخصته من سجل %s الرسمي.' % (e.get('t') or '', author, src_name)
+    h = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="%s">' % _h.escape(clean, True), h, count=1)
+    h = re.sub(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="%s">' % _h.escape(clean, True), h, count=1)
+    h = h.replace('بيانات هذا الكتاب من oapen.', 'بيانات هذا الكتاب من مكتبة OAPEN.')
+    h = h.replace('بيانات هذا الكتاب من doab.', 'بيانات هذا الكتاب من دليل DOAB.')
+    blk = ['<div class="licbox">']
+    if st == '2' and name:
+        blk.append('<p><b>الرخصة: %s</b></p>' % _h.escape(name))
+        if deed: blk.append('<p><a href="%s" rel="noopener nofollow">نص الرخصة على creativecommons.org</a></p>' % _h.escape(deed))
+    elif st == '3':
+        blk.append('<p><b>متاح للقراءة على موقع المصدر فقط</b>%s</p>' % (' — ' + _h.escape(name) if name else ''))
+    else:
+        blk.append('<p><b>غير متاح عند المصدر</b> — السجل موجود في المكتبة لكن سجل المصدر نفسه غير متاح.</p>')
+    if src: blk.append('<p><a href="%s" rel="noopener nofollow">سجل الكتاب في المصدر</a></p>' % _h.escape(src))
+    blk.append('</div>')
+    h = h.replace('</main>', ''.join(blk) + '</main>', 1)
+    mc = re.search(r'<style>(.*?)</style>', h, re.S)
+    if mc:
+        if not _CSS_WRITTEN['done']:
+            css = mc.group(1) + '.licbox{margin:22px 0;padding:14px 16px;border:1px solid rgba(228,192,121,.35);border-radius:14px;background:rgba(228,192,121,.06)}'
+            open(os.path.join(outdir, 'book.css'), 'w', encoding='utf-8').write(css)
+            _CSS_WRITTEN['done'] = True
+        h = h[:mc.start()] + '<link rel="stylesheet" href="%s/book.css">' % css_base + h[mc.end():]
+    return h
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--meta', required=True)
@@ -210,7 +274,15 @@ def main():
     ap.add_argument('--lang', default='')
     ap.add_argument('--ids-file', default='', help='ملف JSON فيه معرّفات (أو سجلات) لتوليد صفحاتها بالاسم')
     ap.add_argument('--report', default='')
+    ap.add_argument('--licenses', default='data/licenses_map.json', help='ملف خريطة الرخصة (id → اسم/رابط/مصدر)')
+    ap.add_argument('--css-base', default='/miraj', help='مسار ملف CSS المشترك')
     a = ap.parse_args()
+    global LICMAP
+    if a.licenses and os.path.exists(a.licenses):
+        try:
+            LICMAP = json.load(open(a.licenses, encoding='utf-8'))
+        except Exception:
+            LICMAP = {}
 
     hidden = set(json.load(open(a.hidden, encoding='utf-8'))) if a.hidden and os.path.exists(a.hidden) else set()
     extra = json.load(open(a.books, encoding='utf-8')) if a.books and os.path.exists(a.books) else {}
@@ -234,6 +306,9 @@ def main():
         batch = [(i, rows[i]) for i in ids if i in rows and i not in hidden]
     else:
         batch = cand[a.offset:a.offset + a.limit]
+        if a.lang == 'ar' and LICMAP:
+            extra_ids = [r for r in LICMAP.keys() if r in rows]
+            batch = batch + [(rid, rows[rid]) for rid in extra_ids]
     for rid, row in batch:
         key = (norm(row[1]), norm(row[2]), (row[3] or ''))
         if key in seen:
@@ -247,7 +322,10 @@ def main():
             skipped_thin += 1; continue
         d = os.path.join(a.out, 'book')
         os.makedirs(d, exist_ok=True)
-        open(os.path.join(d, rid + '.html'), 'w', encoding='utf-8').write(html_text)
+        lp = os.path.join(d, rid + '.html')
+        if rid in LICMAP:
+            html_text = enrich_page(html_text, rid, a.css_base, a.out)
+        open(lp, 'w', encoding='utf-8').write(html_text)
         made += 1
     rep = {'candidates': len(cand), 'batch': len(batch), 'written': made,
            'skipped_duplicate': skipped_dup, 'skipped_thin': skipped_thin,
