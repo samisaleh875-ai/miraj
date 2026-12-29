@@ -8,6 +8,18 @@ function get(n){
     .catch(function(){ LOADED[n]=[]; return []; });
   return BUSY[n];
 }
+function esc(s){
+  return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function norm(s){
+  return String(s==null?'':s).toLowerCase()
+    .replace(/[\u064B-\u065F\u0670\u0640]/g,'')
+    .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')
+    .replace(/[ؤئ]/g,function(c){return c==='ؤ'?'و':'ي';})
+    .replace(/[^\w\u0600-\u06FF]+/g,' ').replace(/\s+/g,' ').trim();
+}
 function box(){
   if(BOX && document.body.contains(BOX)) return BOX;
   BOX=document.getElementById('mj-sr');
@@ -20,14 +32,17 @@ var READ=null;
 try{fetch('/miraj/readable-ids.json').then(function(r){return r.json()}).then(function(a){if(a&&a.length){READ={};for(var i=0;i<a.length;i++)READ[a[i]]=1;if(LAST)run(LAST)}}).catch(function(){})}catch(e){}
 function rOk(id){return !READ||READ[id]}
 function match(q){
-  return (IDX||[]).filter(function(b){ if(!rOk(b[0]))return false; return (b[1]&&String(b[1]).toLowerCase().indexOf(q)>-1)||(b[2]&&String(b[2]).toLowerCase().indexOf(q)>-1); });
+  return (IDX||[]).filter(function(b){ if(!rOk(b[0]))return false; return (b[1]&&norm(b[1]).indexOf(q)>-1)||(b[2]&&norm(b[2]).indexOf(q)>-1); });
 }
 function render(v,q){
   var all=match(q), hits=all.slice(0,40);
   var done=Object.keys(LOADED).length;
-  var h='<h2 style="margin:8px 0 14px;font-size:20px">نتائج «'+v+'» — '+all.length+(done<PARTS?' (لسه بيبحث في باقي الفهرس…)':'')+'</h2>';
+  var h='<h2 style="margin:8px 0 14px;font-size:20px">نتائج «'+esc(v)+'» — '+all.length+(done<PARTS?' (لسه بيبحث في باقي الفهرس…)':'')+'</h2>';
   if(!hits.length) h+='<p style="opacity:.75">مفيش نتائج. جرّب كلمة تانية.</p>';
-  h+=hits.map(function(b){ return '<a href="/miraj/book/'+encodeURIComponent(b[0])+'.html" style="display:block;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08);color:#e9d8a6;text-decoration:none">'+b[1]+' <span style="opacity:.6;font-size:13px">— '+(b[2]||'')+'</span></a>'; }).join('');
+  h+=hits.map(function(b){
+    var id=encodeURIComponent(String(b[0]==null?'':b[0]));
+    return '<a href="/miraj/book/'+id+'.html" style="display:block;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08);color:#e9d8a6;text-decoration:none">'+esc(b[1])+' <span style="opacity:.6;font-size:13px">— '+esc(b[2]||'')+'</span></a>';
+  }).join('');
   box().innerHTML=h;
 }
 function more(v,q,n){
@@ -38,7 +53,7 @@ function more(v,q,n){
 }
 function run(v){
   v=(v||'').trim(); if(v.length<2){ if(BOX) BOX.innerHTML=''; LAST=''; return; }
-  LAST=v; var q=v.toLowerCase();
+  LAST=v; var q=norm(v);
   if(LOADED[1]){ render(v,q); more(v,q,2); return; }
   get(1).then(function(){ if(LAST!==v) return; render(v,q); more(v,q,2); });
 }
