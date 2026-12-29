@@ -18,6 +18,15 @@ def main():
     out = sys.argv[1] if len(sys.argv) > 1 else 'out'
     pages = [p for p in glob.glob(os.path.join(out, 'book', '*'))
              if os.path.isfile(os.path.join(p, 'index.html')) or (p.endswith('.html') and os.path.isfile(p))]
+    # صفحات قسم «كتب أجنبية معاصرة» صفحة بيانات ورخصة بس — مالهاش نص يُقرأ على الموقع.
+    def _has_text(p):
+        fp = os.path.join(p, 'index.html') if os.path.isdir(p) else p
+        try:
+            with open(fp, encoding='utf-8', errors='ignore') as fh:
+                return 'licbox' not in fh.read()
+        except Exception:
+            return True
+    pages = [p for p in pages if _has_text(p)]
     n = len(pages)
     if not n:
         print('مفيش صفحات كتب في %s/book — مش هكتب رقم' % out)
