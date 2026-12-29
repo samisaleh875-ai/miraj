@@ -1,0 +1,75 @@
+name: publish-v2-home
+
+# ينشر تصميم preview-v2 كصفحة رئيسية حيّة لمِعراج.
+# بياخد gh-overlay/preview-v2/index.html، يثبّت ROOT على /miraj/preview-v2/،
+# يضيف سطر «آخر تحديث للبيانات» + لينك «كيف نعدّ؟»، ويكتبه في gh-overlay/index.html
+# عشان gh-pages ينسخه فوق الجذر. ومفيش أي لمسة على صفحات الكتب.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: بناء gh-overlay/index.html
+        run: |
+          set -euo pipefail
+          python3 - <<'PYEOF'
+          import re, urllib.request, sys
+
+          src = open("gh-overlay/preview-v2/index.html", encoding="utf-8").read()
+          print("المصدر:", len(src), "حرف")
+
+          # ١) تثبيت ROOT على مجلد preview-v2 (البيانات والصور هناك)
+          pat = re.compile(r"var ROOT\s*=\s*\(function\s*\(\)\s*\{.*?\}\)\(\);", re.S)
+          m = pat.search(src)
+          if not m:
+              sys.exit("ROOT block not found")
+          src = src[:m.start()] + "var ROOT = '/miraj/preview-v2/';" + src[m.end():]
+          print("ROOT مثبّت")
+
+          # ٢) سطر آخر تحديث + لينك كيف نعدّ، تحت شريط الأرقام مباشرة
+          i = src.find("'<section class=\"statsbar-wrap\">")
+          if i < 0:
+              sys.exit("statsbar not found")
+          END = "'</div></section>';"
+          j = src.find(END, i)
+          if j < 0:
+              sys.exit("statsbar end not found")
+          extra = ("'</div></section>' + "
+                   "'<p class=\"mj-updated\" style=\"text-align:center;font-size:15px;opacity:.85;"
+                   "margin:10px auto 0;max-width:760px\">"
+                   "آخر تحديث للبيانات: ٢٩ ديسمبر ٢٠٢٦ · "
+                   "<a href=\"/miraj/how-we-count.html\">كيف نعدّ؟</a></p>';")
+          src = src[:j] + extra + src[j+len(END):]
+          print("سطر التحديث مضاف")
+
+          open("gh-overlay/index.html", "w", encoding="utf-8").write(src)
+          print("اتكتب gh-overlay/index.html:", len(src), "حرف")
+
+          # ٣) صفحة «كيف نعدّ؟»
+          u = "https://samisaleh875-ai.github.io/miraj-preview-licenses/how-we-count.html"
+          h = urllib.request.urlopen(u).read().decode("utf-8", "replace")
+          h = h.replace("https://samisaleh875-ai.github.io/miraj-preview-licenses/",
+                        "https://samisaleh875-ai.github.io/miraj/")
+          h = h.replace('href="/miraj-preview-licenses/', 'href="/miraj/')
+          open("gh-overlay/how-we-count.html", "w", encoding="utf-8").write(h)
+          print("اتكتب gh-overlay/how-we-count.html:", len(h), "حرف")
+          PYEOF
+          grep -c "var ROOT = '/miraj/preview-v2/'" gh-overlay/index.html
+          grep -c "كيف نعدّ؟" gh-overlay/index.html
+
+      - name: الكوميت
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A gh-overlay/index.html gh-overlay/how-we-count.html
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "الرئيسية: تصميم preview-v2 بقى هو الحيّ + سطر آخر تحديث + كيف نعدّ"
+          git push
