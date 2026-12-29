@@ -1100,6 +1100,17 @@ jobs:
           mkdir -p out/img
           cp -f gh-overlay/img/hero-art.svg out/img/hero-art.svg
           cp -f gh-overlay/miraj-hero.css out/miraj-hero.css
+      - name: روابط كلاودفلير تتحول لروابط جيت هاب — مِعراج على Pages بس
+        run: |
+          set -euo pipefail
+          n=0
+          while IFS= read -r f; do
+            sed -i 's|https://miraj-7ng\.pages\.dev|https://samisaleh875-ai.github.io/miraj|g' "$f"
+            n=$((n+1))
+          done < <(grep -rl 'pages\.dev' out 2>/dev/null || true)
+          echo "ملفات اتحولت من كلاودفلير: $n"
+          left=$(grep -rl 'miraj-7ng\.pages\.dev' out 2>/dev/null | wc -l)
+          echo "باقي صفحات فيها كلاودفلير: $left"
       - name: بوابة النشر — أي رفض = مفيش نشر
         run: |
           set -euo pipefail
