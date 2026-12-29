@@ -22,7 +22,8 @@ permissions:
 
 concurrency:
   group: miraj-gh-pages
-  cancel-in-progress: false
+  # إلغاء أي بناء أقدم عند وصول commit أحدث، حتى لا يرفع بناء قديم حزمة Pages.
+  cancel-in-progress: true
 
 jobs:
   build:
