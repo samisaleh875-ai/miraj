@@ -3,17 +3,10 @@ name: gh-pages
 # ينشر مِعراج من مرآة الشجرة الحيّة (tree-live/*.tar*) على GitHub Pages تحت /miraj/
 # المرآة اتجمعت محليًا من الموقع الحيّ قبل وقف الطلبات، ومرفوعة في المستودع نفسه.
 on:
-  # كل تحديث يشغّل البناء والفحوصات فقط؛ لا نشر تلقائي على الموقع الحي.
+  # كل دفعة إلى main تُبنى وتُختبر ثم تُنشر تلقائيًا عند نجاح بوابة الجودة.
   push:
     branches: [main]
-  # النشر لا يبدأ إلا بتشغيل يدوي صريح بعد مراجعة النتيجة.
   workflow_dispatch:
-    inputs:
-      approve_deploy:
-        description: "أوافق على نشر النسخة التي اجتازت الفحوصات إلى GitHub Pages"
-        required: true
-        type: boolean
-        default: false
 
 permissions:
   contents: read
@@ -1103,8 +1096,7 @@ jobs:
           echo "ملفات اتحولت من كلاودفلير: $n"
           left=$(grep -rl 'miraj-7ng\.pages\.dev' out 2>/dev/null | wc -l)
           echo "باقي صفحات فيها كلاودفلير: $left"
-      - name: بوابة النشر — تقرير مش بوابة
-        continue-on-error: true
+      - name: بوابة الجودة — يمنع النشر عند فشل أي اختبار
         run: |
           set -euo pipefail
           # محاكاة GitHub Pages على المسار الحقيقي /miraj/ بدل تقديم الملفات من جذر الخادم.
@@ -1124,14 +1116,13 @@ jobs:
           name: gate-report
           path: gate.json
           if-no-files-found: ignore
-      # رفع حزمة Pages هو ما يطلق مسار النشر الداخلي في GitHub.
-      # لذلك لا تُرفع الحزمة إلا في تشغيل يدوي مع موافقة صريحة.
+      # لا تُرفع حزمة Pages إلا إذا نجح البناء وفحص الجودة.
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
 
   deploy:
-    # لا نشر تلقائي: يلزم تشغيل يدوي واختيار الموافقة صراحةً.
+    # النشر تلقائي بعد نجاح build وبوابة الجودة فقط.
     needs: build
     runs-on: ubuntu-latest
     environment:
