@@ -137,3 +137,15 @@
 @media(prefers-reduced-motion:reduce){
   .hero *{scroll-behavior:auto!important;transition:none!important}
 }
+
+
+/* تحسين الوصول بلوحة المفاتيح واللمس */
+.hero .shortcuts a{min-height:44px;}
+.hero .hsearch input,.hero .hsearch button{min-height:48px;}
+.hero .shortcuts a:focus-visible,.hero .hsearch input:focus-visible,.hero .hsearch button:focus-visible{
+  outline:3px solid #f0cf8b!important;
+  outline-offset:3px!important;
+  box-shadow:0 0 0 5px rgba(240,207,139,.18)!important;
+}
+@media(max-width:760px){.hero .shortcuts a{min-height:42px}}
+@media(forced-colors:active){.hero .shortcuts a:focus-visible,.hero .hsearch :focus-visible{outline:2px solid Highlight!important}}
