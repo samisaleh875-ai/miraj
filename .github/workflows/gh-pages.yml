@@ -1096,6 +1096,26 @@ jobs:
           echo "ملفات اتحولت من كلاودفلير: $n"
           left=$(grep -rl 'miraj-7ng\.pages\.dev' out 2>/dev/null | wc -l)
           echo "باقي صفحات فيها كلاودفلير: $left"
+      - name: توحيد مسار وِثاق — إزالة /index/ من اللينكات
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import glob
+          n = 0
+          for f in glob.glob('out/**/*.html', recursive=True):
+              try:
+                  s = open(f, encoding='utf-8').read()
+              except Exception:
+                  continue
+              if '/miraj/withaq/index/' not in s:
+                  continue
+              o = s
+              s = s.replace('/miraj/withaq/index/', '/miraj/withaq/')
+              if s != o:
+                  open(f, 'w', encoding='utf-8').write(s)
+                  n += 1
+          print('pages fixed:', n)
+          PY
       - name: بوابة الجودة — يمنع النشر عند فشل أي اختبار
         run: |
           set -euo pipefail
