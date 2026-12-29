@@ -827,7 +827,6 @@ jobs:
           for c in picked: print('  غلاف:', c['id'], 'white=', c['w'], 'sd=', c['sd'], 'orange=', c['o'])
           PY
       - name: بوابة النشر — أي رفض = مفيش نشر
-        continue-on-error: true
         run: |
           set -euo pipefail
           python3 -m http.server 8099 --directory out --bind 127.0.0.1 &
