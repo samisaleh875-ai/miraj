@@ -4,44 +4,62 @@
 Dry run:  python3 fix_miraj_links.py /path/to/out
 Apply:    python3 fix_miraj_links.py /path/to/out --apply
 
-Rules (measured against the live site, 2026-12-30):
-  /sections.html        -> /sections/          (live 200)
-  /libraries.html       -> /libraries/         (live 200)
-  /search.html          -> /search/            (live 200)
-  /periodicals.html     -> /cat/dawriyat/      (live 200; /periodicals/ itself is 404)
-  /documentary.html     -> /withaq/documentaries/  (live 200)
-  /qiraa                -> /library/           (live 200; /qiraa and /qiraa/ are 404)
-  /pdf                  -> /library/           (live 200; /pdf and /pdf/ are 404)
-  /assets/css/app.css, /assets/js/*.js, /assets/img/*  -> remove the tag (files never existed on the site)
+Every replacement target was HTTP-checked on the live site on 2026-12-30 and returns 200.
+Targets keep the /miraj/ prefix on purpose: the bare host serves a different site
+(/sections/ exists at the host root but is NOT Miraj's sections page).
+
+Rules:
+  1. /miraj/book/<id>/            -> /miraj/book/<id>        (book pages are files; the slash 404s)
+  2. /withaq/withaq/...           -> /withaq/...             (double prefix, 404)
+  3. /sections.html               -> /miraj/sections/
+     /libraries.html              -> /miraj/libraries/
+     /search.html                 -> /miraj/search/
+     /periodicals.html            -> /miraj/cat/dawriyat/    (/periodicals/ itself is 404)
+     /documentary.html            -> /miraj/withaq/documentary.html
+  4. /qiraa, /qiraa/, /pdf, /pdf/ (and the /miraj/ forms) -> /miraj/library/   (all 404)
+  5. <link>/<script>/<img> pointing at /assets/css|js|img/ -> removed (never existed)
 """
 import os, re, sys
 
-SIMPLE = {
-    "/sections.html": "/sections/",
-    "/libraries.html": "/libraries/",
-    "/search.html": "/search/",
-    "/periodicals.html": "/cat/dawriyat/",
-    "/documentary.html": "/withaq/documentaries/",
-    "/qiraa": "/library/",
-    "/pdf": "/library/",
-}
+RULES = [
+    ("/sections.html", "/miraj/sections/"),
+    ("/libraries.html", "/miraj/libraries/"),
+    ("/search.html", "/miraj/search/"),
+    ("/periodicals.html", "/miraj/cat/dawriyat/"),
+    ("/documentary.html", "/miraj/withaq/documentary.html"),
+    ("/miraj/qiraa/", "/miraj/library/"),
+    ("/miraj/qiraa", "/miraj/library/"),
+    ("/miraj/pdf/", "/miraj/library/"),
+    ("/miraj/pdf", "/miraj/library/"),
+    ("/qiraa/", "/miraj/library/"),
+    ("/qiraa", "/miraj/library/"),
+    ("/pdf/", "/miraj/library/"),
+    ("/pdf", "/miraj/library/"),
+]
 
+BOOKSLASH = re.compile(r'(href\s*=\s*["\'])(/miraj/book/[^"\'/]+)/+(["\'])', re.I)
 TAG = re.compile(r'<(?:link|script|img)\b[^>]*(?:href|src)\s*=\s*["\'][^"\']*(?:\.\./|\./|/)?assets/(?:css|js|img)/[^"\']*["\'][^>]*>(?:</script>)?', re.I)
 HREF = re.compile(r'(href\s*=\s*["\'])([^"\']*?)(["\'])', re.I)
 
-JSFIX = [
-    ("/documentary.html?id=", "/withaq/documentary.html?id="),
-]
 
 def fix_text(t):
     changed = 0
-    for bad, good in JSFIX:
-        n = t.count(bad)
-        if n:
-            t = t.replace(bad, good)
-            changed += n
+
+    # 1. trailing slash on book links
+    t, n = BOOKSLASH.subn(r'\1\2\3', t)
+    changed += n
+
+    # 2. collapse the double withaq prefix
+    n = t.count("/withaq/withaq/")
+    if n:
+        t = t.replace("/withaq/withaq/", "/withaq/")
+        changed += n
+
+    # 3. drop dead /assets/ tags
     t, n = TAG.subn("", t)
     changed += n
+
+    # 4. rewrite the dead paths
     def repl(m):
         nonlocal changed
         url = m.group(2)
@@ -49,25 +67,32 @@ def fix_text(t):
         if "#" in url:
             url, frag = url.split("#", 1)
             frag = "#" + frag
-        for bad, good in SIMPLE.items():
+        for bad, good in RULES:
             bare = bad.lstrip("/")
-            if url == bad or url.endswith(bad) or url == bare or url.endswith("/" + bare) or url.lstrip("./") == bare:
+            if url == bad or url == bare or url.endswith(bad) or url.endswith("/" + bare):
                 changed += 1
                 return m.group(1) + good + frag + m.group(3)
         return m.group(0)
+
     t = HREF.sub(repl, t)
     return t, changed
+
 
 def main():
     root = sys.argv[1]
     apply = "--apply" in sys.argv
-    total_files = 0
-    total_changes = 0
+    files = changes = 0
     touched = []
     for dp, dn, fn in os.walk(root):
         for f in fn:
-            if not f.lower().endswith((".html", ".htm")):
+            low = f.lower()
+            if low.endswith((".html", ".htm")):
+                pass
+            elif "." in low:
                 continue
+            else:
+                # extensionless files are HTML pages on this site (e.g. /miraj/book/<id>)
+                pass
             p = os.path.join(dp, f)
             try:
                 s = open(p, encoding="utf-8", errors="surrogateescape").read()
@@ -75,16 +100,16 @@ def main():
                 continue
             new, n = fix_text(s)
             if n:
-                total_files += 1
-                total_changes += n
+                files += 1
+                changes += n
                 touched.append((os.path.relpath(p, root), n))
                 if apply:
                     with open(p, "w", encoding="utf-8", errors="surrogateescape") as fh:
                         fh.write(new)
-    mode = "APPLIED" if apply else "DRY RUN"
-    print(f"{mode}: {total_changes} changes in {total_files} files")
-    for rel, n in sorted(touched, key=lambda x: -x[1])[:15]:
+    print(f"{'APPLIED' if apply else 'DRY RUN'}: {changes} changes in {files} files")
+    for rel, n in sorted(touched, key=lambda x: -x[1])[:12]:
         print(f"  {n:5d}  {rel}")
+
 
 if __name__ == "__main__":
     main()
