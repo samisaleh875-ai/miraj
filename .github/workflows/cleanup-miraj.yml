@@ -1,0 +1,128 @@
+name: cleanup-redirects
+# One-shot: delete every redirect-stub page in this repo and repoint internal links at the
+# page each stub was sending visitors to, so nothing is left linking at a 404.
+on:
+  push:
+    paths:
+      - '.github/workflows/cleanup-miraj.yml'
+permissions:
+  contents: write
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: scan + delete + repoint
+        run: |
+          set -eu
+          python3 - <<'PYEOF'
+          import pathlib, re, posixpath, json
+          from urllib.parse import urljoin, urlsplit, urlunsplit
+
+          ROOT = pathlib.Path('.')
+          HOST = 'https://h'
+          stubs = {}
+
+          def page_url(p):
+              rel = p.as_posix()
+              if rel.endswith('index.html'):
+                  return '/' + rel[:-len('index.html')]
+              return '/' + rel
+
+          for p in ROOT.rglob('*.html'):
+              if '.git' in p.parts:
+                  continue
+              try:
+                  s = p.read_text(encoding='utf-8', errors='surrogateescape')
+              except Exception:
+                  continue
+              if len(s) > 3000:
+                  continue
+              m = re.search(r'http-equiv=["\']refresh["\'][^>]*content=["\'][^"\']*url=([^"\'>\s]+)', s, re.I)
+              t = m.group(1).strip() if m else None
+              if not t:
+                  m2 = re.search(r'location\.replace\(\s*["\']([^"\']+)["\']', s)
+                  if m2:
+                      t = m2.group(1).strip()
+              if not t:
+                  continue
+              body = re.search(r'<body[^>]*>(.*?)</body>', s, re.S | re.I)
+              txt = re.sub(r'<[^>]+>', '', body.group(1)).strip() if body else ''
+              if len(txt) > 400:
+                  continue
+              url = page_url(p)
+              stubs[url] = urljoin(HOST + url, t)
+
+          print('redirect stubs found:', len(stubs))
+          json.dump(stubs, open('/tmp/stubs.json', 'w'))
+
+          removed = 0
+          for url in stubs:
+              rel = url.lstrip('/')
+              cand = ROOT / rel / 'index.html' if url.endswith('/') else ROOT / rel
+              if cand.exists():
+                  cand.unlink()
+                  removed += 1
+          print('files removed:', removed)
+
+          ATTR = re.compile(r'(\b(?:href|src|action)\s*=\s*["\'])([^"\']+)(["\'])', re.I)
+          changed = 0
+          files = 0
+          for p in list(ROOT.rglob('*')):
+              if not p.is_file() or '.git' in p.parts:
+                  continue
+              if p.suffix.lower() not in ('.html', '.htm', '.js', '.json', '.xml', '.css', '.txt'):
+                  continue
+              try:
+                  s = p.read_text(encoding='utf-8', errors='surrogateescape')
+              except Exception:
+                  continue
+              base = HOST + page_url(p) if p.suffix.lower() in ('.html', '.htm') else HOST + '/' + p.as_posix()
+              o = s
+              def repl(m):
+                  global changed
+                  raw = m.group(2)
+                  if raw.startswith(('#', 'mailto:', 'tel:', 'javascript:', 'data:')):
+                      return m.group(0)
+                  parts = urlsplit(raw)
+                  if parts.scheme and 'samisaleh875-ai.github.io' not in parts.netloc:
+                      return m.group(0)
+                  frag = ('#' + parts.fragment) if parts.fragment else ''
+                  joined = urljoin(base, raw)
+                  jp = urlsplit(joined)
+                  if jp.path not in stubs:
+                      return m.group(0)
+                  tgt = urlsplit(stubs[jp.path])
+                  newpath = tgt.path + (('#' + tgt.fragment) if tgt.fragment else '') + frag
+                  if tgt.scheme:
+                      newpath = tgt.scheme + '://' + tgt.netloc + newpath
+                  elif raw.startswith('/'):
+                      newpath = newpath
+                  else:
+                      bd = posixpath.dirname(urlsplit(base).path) or '/'
+                      newpath = posixpath.relpath(tgt.path or '/', bd)
+                      if tgt.path.endswith('/') and not newpath.endswith('/'):
+                          newpath += '/'
+                      if tgt.fragment:
+                          newpath += '#' + tgt.fragment
+                      if frag:
+                          newpath += frag
+                  changed += 1
+                  return m.group(1) + newpath + m.group(3)
+              s = ATTR.sub(repl, s)
+              if s != o:
+                  p.write_text(s, encoding='utf-8', errors='surrogateescape')
+                  files += 1
+          print('internal links repointed:', changed, 'in', files, 'files')
+          PYEOF
+          git config user.name 'instinct-cleanup'
+          git config user.email 'agent@instinct.com'
+          git add -A
+          git commit -m 'cleanup: remove redirect pages and repoint internal links at their targets'
+          git push origin HEAD:refs/heads/main
+      - name: summary
+        if: always()
+        run: git log --oneline -1
