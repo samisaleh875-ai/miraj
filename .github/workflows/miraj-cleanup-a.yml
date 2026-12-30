@@ -1,0 +1,38 @@
+name: miraj-cleanup-a
+# One-shot: drop the dead snapshot copy and the duplicated nested site tree.
+on:
+  push:
+    paths:
+      - '.github/workflows/miraj-cleanup-a.yml'
+permissions:
+  contents: write
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: delete dead copies
+        run: |
+          set -euo pipefail
+          for d in live-snapshot-2026-12-18 site/site; do
+            if [ -d "$d" ]; then
+              n=$(find "$d" -type f | wc -l)
+              git rm -r -q "$d"
+              echo "removed $d ($n files)"
+            else
+              echo "absent $d"
+            fi
+          done
+          git config user.name 'instinct-cleanup'
+          git config user.email 'agent@instinct.com'
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to commit"; else
+            git commit -m 'cleanup: drop dead snapshot and duplicated nested site tree'
+            git push origin HEAD
+          fi
+          git rm -q .github/workflows/miraj-cleanup-a.yml
+          git commit -m 'chore: drop one-shot cleanup workflow'
+          git push origin HEAD
+          echo done
