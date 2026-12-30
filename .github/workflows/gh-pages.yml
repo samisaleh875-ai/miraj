@@ -1116,6 +1116,11 @@ jobs:
                   n += 1
           print('pages fixed:', n)
           PY
+      - name: تصحيح اللينكات المكسورة في الشجرة المبنية (fix_miraj_links)
+        run: |
+          set -euo pipefail
+          python3 tools/fix_miraj_links.py out
+          python3 tools/fix_miraj_links.py out --apply
       - name: بوابة الجودة — يمنع النشر عند فشل أي اختبار
         run: |
           set -euo pipefail
