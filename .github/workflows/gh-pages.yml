@@ -1116,11 +1116,6 @@ jobs:
                   n += 1
           print('pages fixed:', n)
           PY
-      - name: تصحيح اللينكات المكسورة في الشجرة المبنية (fix_miraj_links)
-        run: |
-          set -euo pipefail
-          python3 tools/fix_miraj_links.py out
-          python3 tools/fix_miraj_links.py out --apply
       - name: بوابة الجودة — يمنع النشر عند فشل أي اختبار
         run: |
           set -euo pipefail
@@ -1142,6 +1137,22 @@ jobs:
           path: gate.json
           if-no-files-found: ignore
       # لا تُرفع حزمة Pages إلا إذا نجح البناء وفحص الجودة.
+      - name: تصحيح اللينكات المكسورة — تمريرة أخيرة على الشجرة النهائية
+        run: |
+          set -euo pipefail
+          python3 tools/fix_miraj_links.py out --apply
+          python3 - <<'PYCHK'
+          import pathlib, re, sys
+          rx = re.compile(r'href="/miraj/book/[^"/]+/"')
+          left = 0
+          for p in pathlib.Path('out').rglob('*.html'):
+              try:
+                  left += len(rx.findall(p.read_text(encoding='utf-8', errors='replace')))
+              except Exception:
+                  pass
+          print('book links with trailing slash left:', left)
+          sys.exit(1 if left else 0)
+          PYCHK
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
