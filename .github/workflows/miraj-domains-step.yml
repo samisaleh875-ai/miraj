@@ -1,0 +1,127 @@
+name: miraj-domains-step
+# One-shot: install gh-build/fix-old-domains.py and run it in the build before Pages upload.
+on:
+  push:
+    paths:
+      - '.github/workflows/miraj-domains-step.yml'
+permissions:
+  contents: write
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: write the rewrite script
+        run: |
+          set -euo pipefail
+          mkdir -p gh-build
+          cat > gh-build/fix-old-domains.py <<'PYEOF'
+          #!/usr/bin/env python3
+          """Rewrite every old Cloudflare Pages domain in a built tree to its live GitHub Pages path.
+
+          Usage: python3 gh-build/fix-old-domains.py out
+          API paths (…/api/…) are never rewritten.
+          """
+          import os
+          import pathlib
+          import sys
+
+          MAP = [
+              ('miraj-7ng.pages.dev', 'samisaleh875-ai.github.io/miraj'),
+              ('rawafed-dio.pages.dev', 'samisaleh875-ai.github.io/rawafed'),
+              ('rawabti.pages.dev', 'samisaleh875-ai.github.io/rawabti'),
+              ('bawsala-tools.pages.dev', 'samisaleh875-ai.github.io/bawsala-tools'),
+              ('mashro3ak.pages.dev', 'samisaleh875-ai.github.io/mashro3ak'),
+              ('sanad-c19.pages.dev', 'samisaleh875-ai.github.io/rawafed/sanad'),
+              ('eshtaghal-min-elbait.pages.dev', 'samisaleh875-ai.github.io/eshtaghal-min-elbait'),
+              ('withaq-ez4.pages.dev', 'samisaleh875-ai.github.io/withaq'),
+              ('sami-links.pages.dev', 'samisaleh875-ai.github.io/rawabti'),
+              ('sami-apps.pages.dev/', 'samisaleh875-ai.github.io/sami-apps/'),
+              ('sami-apps.pages.dev', 'samisaleh875-ai.github.io/apps/'),
+              ('mawso3at-alshatranj.pages.dev', 'samisaleh875-ai.github.io/shatranj'),
+          ]
+
+          EXT = {'.html', '.htm', '.js', '.json', '.xml', '.css', '.txt', '.webmanifest', '.svg', '.md'}
+
+
+          def rewrite(s):
+              total = 0
+              for old, new in MAP:
+                  out, i = [], 0
+                  while True:
+                      j = s.find(old, i)
+                      if j < 0:
+                          out.append(s[i:])
+                          break
+                      out.append(s[i:j])
+                      after = s[j + len(old): j + len(old) + 30]
+                      if after.startswith('/api/') or after.startswith('/functions/'):
+                          out.append(old)
+                      else:
+                          out.append(new)
+                          total += 1
+                      i = j + len(old)
+                  s = ''.join(out)
+              return s, total
+
+
+          def main(root):
+              files = changed = refs = 0
+              for dirpath, _dirs, names in os.walk(root):
+                  for nm in names:
+                      p = pathlib.Path(dirpath) / nm
+                      if p.suffix.lower() not in EXT:
+                          continue
+                      try:
+                          s = p.read_text(encoding='utf-8')
+                      except Exception:
+                          continue
+                      files += 1
+                      new, n = rewrite(s)
+                      if new != s:
+                          p.write_text(new, encoding='utf-8')
+                          changed += 1
+                          refs += n
+              print('old-domain rewrite: files', files, '| changed', changed, '| refs', refs)
+
+
+          if __name__ == '__main__':
+              main(sys.argv[1] if len(sys.argv) > 1 else 'out')
+          PYEOF
+          python3 -c "import ast;ast.parse(open('gh-build/fix-old-domains.py').read())" && echo "script ok"
+      - name: add the build step
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib
+          p = pathlib.Path('.github/workflows/gh-pages.yml')
+          s = p.read_text(encoding='utf-8')
+          anchor = '      - uses: actions/upload-pages-artifact@v3'
+          step = (
+              '      - name: دومينات قديمة — كلها تتحول لمسارات جيت هاب\n'
+              '        run: python3 gh-build/fix-old-domains.py out\n'
+          )
+          if 'fix-old-domains.py' in s:
+              print('step already present')
+          else:
+              n = s.count(anchor)
+              assert n == 1, f'anchor count = {n}'
+              s = s.replace(anchor, step + anchor, 1)
+              assert '\t' not in step
+              p.write_text(s, encoding='utf-8')
+              print('step inserted')
+          PY
+          python3 -c "import yaml;yaml.safe_load(open('.github/workflows/gh-pages.yml'));print('yaml ok')"
+          git config user.name 'instinct-cleanup'
+          git config user.email 'agent@instinct.com'
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to commit"; else
+            git commit -m 'build: rewrite every old Cloudflare domain in out/ before Pages upload'
+            git push origin HEAD
+          fi
+          git rm -q .github/workflows/miraj-domains-step.yml
+          git commit -m 'chore: drop one-shot domains workflow'
+          git push origin HEAD
+          echo done
