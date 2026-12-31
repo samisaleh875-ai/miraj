@@ -111,11 +111,10 @@ jobs:
                   open(f,'w',encoding='utf-8').write(s2.replace('</body>', SNIP+'</body>',1)); n+=1
           print('بحث في المتصفح: اتحقن في', n, 'صفحة')
           PY2
-          for d in search library sections authors series shelf app libraries; do
-            if [ ! -e "out/$d/index.html" ] && [ ! -e "out/$d.html" ]; then
-              mkdir -p "out/$d"; cp out/index.html "out/$d/index.html"
-            fi
-          done
+          # ٣١ ديسمبر ٢٠٢٦: الحلقة القديمة كانت بتنسخ index.html في ٨ مسارات ناقصة
+          # (library · sections · series · shelf · app · search)، فكل مسار كان بيرجّع
+          # نفس صفحة الرئيسية بالبايت. اتشالت: الصفحات الحقيقية بتتولّد تحت من البيانات،
+          # واللي ملهاش بيانات (السلاسل · رفّي) اتشال من التنقل بدل ما يتكرّر.
 
           # ١) صفحات الموقع الحقيقية من site/ — الغلاف والأقسام والمؤلفين والكتب
           if [ -d site ]; then
@@ -138,6 +137,7 @@ jobs:
           # ٢ب) صفحة «مختارات مِعراج» بدل لينك الأكثر قراءة اللي كان ٤٠٤
           python3 gh-build/make-most-read.py out
           python3 gh-build/make-missing-pages.py out
+          python3 gh-build/make-core-pages.py out
           python3 gh-build/fix-sitemaps.py out
           python3 - <<'PY4'
           import glob, re
