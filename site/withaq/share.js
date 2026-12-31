@@ -23,7 +23,7 @@
     var q = isFilm() ? location.search : '';
     var c = document.querySelector('link[rel="canonical"]');
     if (c && c.href && /^https:\/\//.test(c.href) && !/[?#]/.test(c.href)) return c.href + q;
-    return location.origin + location.pathname.replace(/index\.html$/, '') + q;
+    return location.origin + location.pathname.replace(new RegExp('index\\.html$'), '') + q;
   }
   var BRAND = /^(وِثاق|مشكاة|withaq|mishkat)$/i;
   function pageTitle() {
