@@ -327,7 +327,7 @@ html[data-std-theme="sky"] .stdhdr{--std-brand:#17607e;background:#17607e!import
 
   /* 2) الفهرس */
   var idx = $('stdIndex');
-  if (idx) idx.addEventListener('click', function () { if (C.index) location.href = C.index; });
+  if (idx) idx.addEventListener('click', function () { location.href = C.index || '/quran/'; });
 
   /* 3) الألوان — قايمة الألوان، والاختيار محفوظ */
   var STDATTR = 'data-std-theme';
@@ -394,17 +394,17 @@ html[data-std-theme="sky"] .stdhdr{--std-brand:#17607e;background:#17607e!import
   var inst = $('stdInstall');
   if (inst) inst.addEventListener('click', function () {
     if (deferred) { deferred.prompt(); deferred = null; return; }
-    if (C.install) location.href = C.install;
+    location.href = C.install || '/apps.html';
   });
 
   /* 7) البحث */
   var form = $('stdSearchForm');
   if (form) {
-    form.action = C.search || location.pathname;
+    form.action = C.search || '/search.html';
     form.addEventListener('submit', function (e) {
       var q = ($('stdQ').value || '').trim();
       if (!q) { e.preventDefault(); var qf=$('stdQ'); if(qf) qf.focus(); return; }
-      form.action = (C.search || location.pathname) + '?q=' + encodeURIComponent(q);
+      form.action = (C.search || '/search.html') + '?q=' + encodeURIComponent(q);
     });
   }
 
