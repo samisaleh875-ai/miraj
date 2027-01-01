@@ -1153,6 +1153,30 @@ jobs:
           print('book links with trailing slash left:', left)
           sys.exit(1 if left else 0)
           PYCHK
+      - name: عدّاد الموقع — حقن العنصر القياسي في الرئيسية (زوار + اليوم)
+        run: |
+          set -uo pipefail
+          python3 - <<'PYCNT' || true
+          import pathlib, re
+          KEY = 'miraj'
+          SNIP = ('<script>(function(){var K="%s";var el=document.getElementById("sami-counter");'
+                  'if(!el){el=document.createElement("div");el.id="sami-counter";el.className="rf-counts";'
+                  'el.setAttribute("aria-live","polite");(document.querySelector("footer")||document.body).appendChild(el);}'
+                  'function ar(n){return String(n).replace(/[0-9]/g,function(c){return "٠١٢٣٤٥٦٧٨٩"[+c];});}'
+                  'fetch("https://sami-counters.samisaleh875.workers.dev/api/count?site="+K+"&hit=1",{cache:"no-store"})'
+                  '.then(function(r){return r.json();}).then(function(d){var v=d.real||d.views||0,t=d.today||0;'
+                  'el.textContent="زوار الموقع "+ar(v)+" · اليوم "+ar(t);}).catch(function(){});})();</script>') % KEY
+          n = 0
+          for name in ('index.html',):
+              p = pathlib.Path('out')/name
+              if not p.is_file(): continue
+              s = p.read_text(encoding='utf-8')
+              if 'sami-counter' in s: continue
+              if '</body>' in s:
+                  s = s.replace('</body>', SNIP + '</body>', 1)
+                  p.write_text(s, encoding='utf-8'); n += 1
+          print('عدّاد محقون في:', n)
+          PYCNT
       - name: محاكاة — لو site/ كله كسب على المرآة، إيه اللي هيتغيّر؟ (تقرير فقط)
         run: |
           set -uo pipefail
