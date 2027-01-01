@@ -1153,6 +1153,44 @@ jobs:
           print('book links with trailing slash left:', left)
           sys.exit(1 if left else 0)
           PYCHK
+      - name: محاكاة — لو site/ كله كسب على المرآة، إيه اللي هيتغيّر؟ (تقرير فقط)
+        run: |
+          set -uo pipefail
+          python3 - <<'PYSIM'
+          import hashlib, os, pathlib, difflib
+          out=pathlib.Path('out'); site=pathlib.Path('site')
+          NOISE=('name="build"','fresh-check.js','sami-theme-apply','sami-color-icon','<base href','rel="canonical"','og:url','hreflang','data-build','/counts.json/c.js','manifest','<script','<meta','<link')
+          changed=[]; real=[]; only_repo=[]
+          for root,dirs,files in os.walk(site):
+              for fn in files:
+                  sp=pathlib.Path(root)/fn
+                  rel=sp.relative_to(site)
+                  op=out/rel
+                  if not op.is_file():
+                      only_repo.append(str(rel)); continue
+                  try:
+                      a=sp.read_bytes(); b=op.read_bytes()
+                  except Exception: continue
+                  if hashlib.sha256(a).hexdigest()==hashlib.sha256(b).hexdigest(): continue
+                  changed.append(str(rel))
+                  if rel.suffix in ('.js','.css') and max(len(a),len(b))<3_000_000:
+                      try:
+                          al=a.decode('utf-8','replace').splitlines(); bl=b.decode('utf-8','replace').splitlines()
+                          d=[l for l in difflib.unified_diff(bl,al,lineterm='',n=0) if l.startswith(('+','-')) and not l.startswith(('+++','---'))]
+                          keep=[l for l in d if l[1:].strip() and not any(x in l for x in NOISE)]
+                          if keep: real.append((str(rel),len(keep),keep[0][:120]))
+                      except Exception: pass
+          print(f'محاكاة site/ يكسب: هيتغيّر {len(changed)} ملف · منها {len(real)} ملف فيه فرق حقيقي (مش ضوضاء) · ملفات في site/ ومش في out/: {len(only_repo)}')
+          for r in real[:40]: print('REAL', r[0], r[1], r[2])
+          pathlib.Path('/tmp/site-wins.txt').write_text('\n'.join(changed),encoding='utf-8')
+          PYSIM
+      - name: ارفع قايمة ملفات المحاكاة
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-wins
+          path: /tmp/site-wins.txt
+          if-no-files-found: ignore
       - name: جرد — هل كل ملف في out/ مطابق لمصدره في المستودع؟ (وضع تقرير)
         run: |
           set -uo pipefail
