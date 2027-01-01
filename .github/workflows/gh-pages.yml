@@ -1204,11 +1204,17 @@ jobs:
           name: mirror-wins
           path: /tmp/mirror-wins.txt
           if-no-files-found: ignore
-      - name: share.js — نسخة المستودع تكسب (المرآة فيها regex مكسور)
+      - name: ملفات مصدرية تكسب على المرآة (share.js · sami-themes.css · withaq/sami-icons.css)
         run: |
           set -euo pipefail
-          test -f site/withaq/share.js
-          cp site/withaq/share.js out/withaq/share.js
+          for f in withaq/share.js sami-themes.css withaq/sami-icons.css; do
+            test -f "site/$f"
+            mkdir -p "out/$(dirname "$f")"
+            cp -f "site/$f" "out/$f"
+            echo "كسب: $f"
+          done
+          # فحص: بدائل color-mix (كروم ١٠٩) لازم تكون موجودة
+          grep -q 'background:transparent;background:color-mix' out/withaq/sami-icons.css || { echo '::error::بدائل color-mix راحت من withaq/sami-icons.css'; exit 1; }
           python3 - <<'PYSH'
           import re,sys
           s=open('out/withaq/share.js',encoding='utf-8').read()
