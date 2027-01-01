@@ -709,9 +709,14 @@ html[data-mj-theme="light"] .appbar{background:linear-gradient(180deg,rgba(217,1
       if (a && d && typeof d.views === 'number') a.textContent = String(d.views).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
       if (b && d && typeof d.installs === 'number') b.textContent = String(d.installs);
     }
+    /* ١ يناير ٢٠٢٧: الفوتر كان بيقرا counters.json القديم (آخر تحديث ٢١ ديسمبر) — ٤١٥
+       بينما الـAPI ٤٧٩. بقى الـAPI هو المصدر، والملف fallback بس لو الـAPI فشل. */
+    function showFromJson() {
+      try { fetch('/miraj/counters.json?ts=' + Date.now()).then(function (r) { return r.json(); }).then(show).catch(function () {}); } catch (e) {}
+    }
     try {
-      fetch('/miraj/counters.json?ts=' + Date.now()).then(function (r) { return r.json(); }).then(show).catch(function () {});
-    } catch (e) {}
+      fetch(SVC + '?site=' + SITE, { mode: 'cors' }).then(function (r) { return r.json(); }).then(show).catch(showFromJson);
+    } catch (e) { showFromJson(); }
     try {
       if (!sessionStorage.getItem('mj2-seen')) { sessionStorage.setItem('mj2-seen', '1'); hit('view'); }
     } catch (e) { hit('view'); }
