@@ -1171,7 +1171,7 @@ jobs:
               p = pathlib.Path('out')/name
               if not p.is_file(): continue
               s = p.read_text(encoding='utf-8')
-              if 'sami-counter' in s: continue
+              if 'id="sami-counter"' in s: continue
               if '</body>' in s:
                   s = s.replace('</body>', SNIP + '</body>', 1)
                   p.write_text(s, encoding='utf-8'); n += 1
