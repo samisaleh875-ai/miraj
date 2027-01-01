@@ -1286,6 +1286,28 @@ jobs:
           print('broken regex left:', bool(bad))
           sys.exit(1 if bad else 0)
           PYSH
+      - name: سنة الحقوق — من تاريخ الجهاز، مش ثابتة (١ يناير ٢٠٢٧)
+        run: |
+          set -euo pipefail
+          python3 - <<'PYYEAR'
+          import glob, re, datetime
+          AR = "٠١٢٣٤٥٦٧٨٩"
+          y = "".join(AR[int(c)] for c in str(datetime.date.today().year))
+          YR = re.compile(r"(©[^<>\n]{0,60}?)(٢٠\d{2}|20\d{2})")
+          snip = open("scripts/sami-year.html", encoding="utf-8").read().strip()
+          n = 0
+          for p in glob.glob("out/**/*.html", recursive=True):
+              s = open(p, encoding="utf-8").read()
+              if "©" not in s:
+                  continue
+              s2 = YR.sub(lambda m: m.group(1) + y, s)
+              if 'id="sami-year"' not in s2 and "</body>" in s2:
+                  s2 = s2.replace("</body>", snip + "\n</body>", 1)
+              if s2 != s:
+                  open(p, "w", encoding="utf-8").write(s2)
+                  n += 1
+          print("سنة الحقوق:", y, "— اتظبطت في", n, "صفحة")
+          PYYEAR
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
