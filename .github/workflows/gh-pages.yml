@@ -1153,6 +1153,18 @@ jobs:
           print('book links with trailing slash left:', left)
           sys.exit(1 if left else 0)
           PYCHK
+      - name: share.js — نسخة المستودع تكسب (المرآة فيها regex مكسور)
+        run: |
+          set -euo pipefail
+          test -f site/withaq/share.js
+          cp site/withaq/share.js out/withaq/share.js
+          python3 - <<'PYSH'
+          import re,sys
+          s=open('out/withaq/share.js',encoding='utf-8').read()
+          bad=re.search(r'replace\(/miraj/withaq', s)
+          print('broken regex left:', bool(bad))
+          sys.exit(1 if bad else 0)
+          PYSH
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
