@@ -21,8 +21,6 @@ html[dir="rtl"] .si-btn:hover .si-dir,html[dir="rtl"] .si-btn:focus-visible .si-
     box-shadow:0 8px 26px rgba(0,0,0,.16);backdrop-filter:blur(6px)}
 @media (max-width:700px){
   .si-bar{flex-direction:row;inset-inline:12px;left:12px;right:12px;bottom:12px;justify-content:space-between;gap:2px;padding:5px}
-  /* الفاب فوق الشريط السفلي — قبل كده كانوا متراكبين ٥٢×١٩ بكسل على ٣٩٠ */
-  .si-fab{bottom:calc(env(safe-area-inset-bottom,0px) + 39px)}
   body{padding-bottom:78px}
 }
 /* أيقونة الألوان الأربعة */
@@ -57,3 +55,6 @@ html[dir="rtl"] .si-btn:hover .si-dir,html[dir="rtl"] .si-btn:focus-visible .si-
   background:transparent;background:color-mix(in srgb,currentColor 6%,#fff);box-shadow:0 4px 16px rgba(0,0,0,.18)}
 .si-fab .si-btn{width:44px;height:44px;min-width:44px;border-radius:14px}
 .si-fab .si-btn .si{width:24px;height:24px}
+
+/* الفاب فوق الشريط السفلي على الموبايل — التراكب كان ٥٢×١٩ بكسل (٩٨٨ بكسل²). القاعدة لازم تيجي بعد قاعدة .si-fab الأساسية. */
+@media (max-width:700px){.si-fab{bottom:calc(env(safe-area-inset-bottom,0px) + 39px)}}
