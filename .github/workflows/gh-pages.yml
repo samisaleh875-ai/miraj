@@ -1171,7 +1171,9 @@ jobs:
               p = pathlib.Path('out')/name
               if not p.is_file(): continue
               s = p.read_text(encoding='utf-8')
-              if 'id="sami-counter"' in s: continue
+              # ١ يناير ٢٠٢٧: صفحات فيها عدّاد مِعراج الأصلي (#ftrCounts) — الحقن كان بيضيف
+              # عدّاد تاني جنبه، فيبقى في الصفحة عدّادين. العدّاد الأصلي بقى بيقرا من الـAPI.
+              if 'id="sami-counter"' in s or 'id="ftrCounts"' in s: continue
               if '</body>' in s:
                   s = s.replace('</body>', SNIP + '</body>', 1)
                   p.write_text(s, encoding='utf-8'); n += 1
