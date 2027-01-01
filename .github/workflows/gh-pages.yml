@@ -1153,6 +1153,57 @@ jobs:
           print('book links with trailing slash left:', left)
           sys.exit(1 if left else 0)
           PYCHK
+      - name: جرد — هل كل ملف في out/ مطابق لمصدره في المستودع؟ (وضع تقرير)
+        run: |
+          set -uo pipefail
+          python3 - <<'PYAUD'
+          import hashlib, os, pathlib, sys
+          out = pathlib.Path('out')
+          def h(p):
+              return hashlib.sha256(p.read_bytes()).hexdigest()
+          checked = same = 0
+          mismatch = []
+          mirror_only = 0
+          for root, dirs, files in os.walk(out):
+              for fn in files:
+                  p = pathlib.Path(root) / fn
+                  rel = p.relative_to(out)
+                  src = None
+                  for cand in (pathlib.Path('site') / rel, pathlib.Path('gh-overlay') / rel, pathlib.Path(rel)):
+                      if cand.is_file():
+                          src = cand
+                          break
+                  if src is None:
+                      mirror_only += 1
+                      continue
+                  checked += 1
+                  try:
+                      if h(p) == h(src):
+                          same += 1
+                      else:
+                          mismatch.append((str(rel), src.stat().st_size, p.stat().st_size))
+                  except Exception as e:
+                      mismatch.append((str(rel), -1, -1))
+          print(f'ملفات لها مصدر في المستودع: {checked} · مطابقة: {same} · مختلفة: {len(mismatch)} · مرآة فقط: {mirror_only}')
+          mismatch.sort()
+          for m in mismatch[:60]:
+              print('DIFF', m[0], 'src', m[1], 'out', m[2])
+          pathlib.Path('/tmp/mirror-wins.txt').write_text('\n'.join(m[0] for m in mismatch), encoding='utf-8')
+          try:
+              with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as f:
+                  f.write(f"### جرد المرآة\n- لها مصدر: {checked}\n- مطابقة: {same}\n- مختلفة: {len(mismatch)}\n- مرآة فقط: {mirror_only}\n")
+                  for m in mismatch[:200]:
+                      f.write(f"- `{m[0]}` (src {m[1]} · out {m[2]})\n")
+          except Exception:
+              pass
+          PYAUD
+      - name: ارفع قايمة الملفات المختلفة
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mirror-wins
+          path: /tmp/mirror-wins.txt
+          if-no-files-found: ignore
       - name: share.js — نسخة المستودع تكسب (المرآة فيها regex مكسور)
         run: |
           set -euo pipefail
