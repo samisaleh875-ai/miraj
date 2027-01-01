@@ -1,0 +1,65 @@
+name: seo-guard
+
+# حارس robots/noindex — تقرير فقط، مايمنعش نشر.
+# طلب سامي: كل حاجة تنزل مباشر، والحُرّاس تراقب وتبلّغ. الخطوة دي ما بتفشلش البناء أبدًا.
+# السبب: robots.txt بـDisallow: / أو noindex على صفحة حية بيخرج الموقع من نتائج البحث
+# (حصل ٣١ ديسمبر ونزل الموقع من البحث أسبوع).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  seo-guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: فحص robots و noindex — تقرير فقط
+        run: |
+          set -uo pipefail
+          fail=0
+          if [ -f robots.txt ]; then
+            if grep -qE '^[[:space:]]*Disallow:[[:space:]]*/[[:space:]]*$' robots.txt; then
+              echo "::warning file=robots.txt::robots.txt فيه Disallow: / — الموقع كله بيخرج من نتائج البحث"
+              fail=1
+            fi
+            if ! grep -qE '^[[:space:]]*Allow:[[:space:]]*/[[:space:]]*$' robots.txt; then
+              echo "::warning file=robots.txt::robots.txt مفيهوش Allow: /"
+              fail=1
+            fi
+            if ! grep -qiE '^[[:space:]]*Sitemap:[[:space:]]*https?://' robots.txt; then
+              echo "::warning file=robots.txt::robots.txt مفيهوش سطر Sitemap"
+              fail=1
+            fi
+          else
+            echo "::warning::robots.txt مش موجود في المستودع"
+            fail=1
+          fi
+          P1="name=['\"]robots['\"][^>]*noindex"
+          P2="content=['\"][^'\"]*noindex[^'\"]*['\"][^>]*name=['\"]robots"
+          BAD=$(grep -rIlE "($P1|$P2)" . --include='*.html' --exclude-dir=.git 2>/dev/null || true)
+          ALLOW=".github/seo-noindex-allow.txt"
+          if [ -n "$BAD" ] && [ -f "$ALLOW" ]; then
+            KEEP=""
+            for f in $BAD; do
+              rel="${f#./}"
+              grep -qxF "$rel" "$ALLOW" || KEEP="$KEEP $f"
+            done
+            BAD="$KEEP"
+          fi
+          if [ -n "$(echo $BAD | tr -d ' ')" ]; then
+            echo "::warning::صفحات فيها noindex على موقع حي — شيل الميتا، أو ضيف المسار بالحرف في $ALLOW لو مقصودة:"
+            for f in $BAD; do echo "  - ${f#./}"; done
+            fail=1
+          fi
+          echo "عدد الصفحات المفحوصة: $(find . -name '*.html' -not -path './.git/*' | wc -l)"
+          if [ "$fail" = "1" ]; then
+            echo "seo-guard: فيه مخالفات فوق — تقرير فقط، النشر مش متوقف."
+          else
+            echo "seo-guard: نضيف — Allow: / · Sitemap موجود · صفر noindex."
+          fi
+          exit 0
