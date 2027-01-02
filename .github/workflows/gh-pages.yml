@@ -1335,11 +1335,16 @@ jobs:
           set -euo pipefail
           # مصدر واحد للحقيقة: الملفات اللي بنصلحها في المستودع بتغلب المرآة دائمًا.
           # أي ملف جديد بنصلحه يتضاف للسطر ده. مفيش نسخ للمستودع كله، ومفيش حذف.
-          for f in about.html assets/js/pages.js assets/js/core.js assets/js/about-counts.js data/meta.json; do
+          for f in about.html assets/js/pages.js assets/js/core.js assets/js/about-counts.js data/meta.json site/libraries/index.html home/index.html; do
             [ -f "$f" ] || { echo "ناقص في المستودع: $f"; exit 1; }
-            mkdir -p "out/$(dirname "$f")"
-            cp -f "$f" "out/$f"
-            echo "فوق المرآة: $f"
+            dest="$f"
+            case "$f" in
+              site/*) dest="${f#site/}" ;;
+              home/index.html) dest="index.html" ;;
+            esac
+            mkdir -p "out/$(dirname "$dest")"
+            cp -f "$f" "out/$dest"
+            echo "فوق المرآة: $f → out/$dest"
           done
           # أرقام «عن المكتبة» تتحدّث من counts.json وقت العرض
           python3 scripts/inject-about-counts.py out/about/index.html out/about.html || true
