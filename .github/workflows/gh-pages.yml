@@ -1330,6 +1330,33 @@ jobs:
                   n += 1
           print("سطر الحقوق والصدقة:", n, "صفحة")
           PYYEAR
+      - name: ملفات المستودع المصلَّحة — قائمة صريحة فوق المرآة
+        run: |
+          set -euo pipefail
+          # مصدر واحد للحقيقة: الملفات اللي بنصلحها في المستودع بتغلب المرآة دائمًا.
+          # أي ملف جديد بنصلحه يتضاف للسطر ده. مفيش نسخ للمستودع كله، ومفيش حذف.
+          for f in about.html assets/js/pages.js assets/js/core.js assets/js/about-counts.js data/meta.json; do
+            [ -f "$f" ] || { echo "ناقص في المستودع: $f"; exit 1; }
+            mkdir -p "out/$(dirname "$f")"
+            cp -f "$f" "out/$f"
+            echo "فوق المرآة: $f"
+          done
+          # أرقام «عن المكتبة» تتحدّث من counts.json وقت العرض
+          for page in out/about/index.html out/about.html; do
+            [ -f "$page" ] || continue
+            if ! grep -q 'about-counts.js' "$page"; then
+              python3 - "$page" <<'PY3'
+import sys
+p=sys.argv[1]
+s=open(p,encoding='utf-8').read()
+tag='<script src="/miraj/assets/js/about-counts.js?v=1" defer></script>'
+s=s.replace('</body>', tag+'\n</body>',1) if '</body>' in s else s+tag
+open(p,'w',encoding='utf-8').write(s)
+PY3
+              echo "حُقن about-counts.js في $page"
+            fi
+          done
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
