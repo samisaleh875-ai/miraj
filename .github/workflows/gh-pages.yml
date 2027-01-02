@@ -1286,27 +1286,49 @@ jobs:
           print('broken regex left:', bool(bad))
           sys.exit(1 if bad else 0)
           PYSH
-      - name: سنة الحقوق — من تاريخ الجهاز، مش ثابتة (١ يناير ٢٠٢٧)
+      - name: 'سطر الحقوق — ٢٠٢٦ ثابتة + سطر الصدقة (١ يناير ٢٠٢٧)'
         run: |
           set -euo pipefail
           python3 - <<'PYYEAR'
-          import glob, re, datetime
-          AR = "٠١٢٣٤٥٦٧٨٩"
-          y = "".join(AR[int(c)] for c in str(datetime.date.today().year))
-          YR = re.compile(r"(©[^<>\n]{0,60}?)(٢٠\d{2}|20\d{2})")
-          snip = open("scripts/sami-year.html", encoding="utf-8").read().strip()
+          import glob, re
+          YEAR = "٢٠٢٦"
+          LINE = "© {name} " + YEAR + " — إشراف: سامي صالح"
+          SADAQA = '<p class="sadaqa">صدقة جارية عن سامي صالح ووالديه وإخوته وأخواته وأبنائهم</p>'
+          SADAQA_EN = '<p class="sadaqa">Ongoing charity on behalf of Sami Saleh, his parents, his siblings and their children.</p>'
+          EN_LINE = "© {name} 2026 — Supervised by Sami Saleh"
+          ATTR = re.compile(r"©[^\n]{0,140}?جميع الحقوق محفوظة")
+          ATTR2 = re.compile(r"©[^\n]{0,140}?إشراف: سامي صالح")
+          ATTR_EN = re.compile(r"©[^\n]{0,90}?(?:All rights reserved|Sami Saleh)\.?")
+          OLD_SADAQA = re.compile(r'<p class="sadaqa">[^<]*</p>')
+          SCRIPT = re.compile(r'\s*<script id="sami-year">.*?</script>', re.S)
           n = 0
           for p in glob.glob("out/**/*.html", recursive=True):
               s = open(p, encoding="utf-8").read()
               if "©" not in s:
                   continue
-              s2 = YR.sub(lambda m: m.group(1) + y, s)
-              if 'id="sami-year"' not in s2 and "</body>" in s2:
-                  s2 = s2.replace("</body>", snip + "\n</body>", 1)
+              rel = p.replace("\\", "/")
+              withaq = "/withaq/" in rel
+              name = "وِثاق" if withaq else "مِعراج"
+              en = bool(re.search(r'<html[^>]*lang="en"', s, re.I))
+              s2 = SCRIPT.sub("", s)
+              if en:
+                  s2 = ATTR_EN.sub(EN_LINE.format(name=("Withaq" if withaq else "Miraj")), s2)
+                  s2 = ATTR2.sub(EN_LINE.format(name=("Withaq" if withaq else "Miraj")), s2)
+              else:
+                  s2 = ATTR.sub(LINE.format(name=name), s2)
+                  s2 = ATTR2.sub(LINE.format(name=name), s2)
+              if not withaq:
+                  sada = SADAQA_EN if en else SADAQA
+                  if OLD_SADAQA.search(s2):
+                      s2 = OLD_SADAQA.sub(lambda m: sada, s2, count=1)
+                  elif 'class="sadaqa"' not in s2:
+                      m = re.search(r"<[^>]+[^<]*©[^<]*إشراف: سامي صالح[^<]*</[^>]+>", s2)
+                      if m:
+                          s2 = s2[:m.end()] + "\n" + (SADAQA_EN if en else SADAQA) + s2[m.end():]
               if s2 != s:
                   open(p, "w", encoding="utf-8").write(s2)
                   n += 1
-          print("سنة الحقوق:", y, "— اتظبطت في", n, "صفحة")
+          print("سطر الحقوق والصدقة:", n, "صفحة")
           PYYEAR
       - uses: actions/upload-pages-artifact@v3
         with:
