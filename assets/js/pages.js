@@ -77,7 +77,7 @@
       }
       var lh = $('#libStrip');
       if (lh) {
-        MJ.getJSON('/data/libraries.json', function (e2, libs) {
+        MJ.getJSON('/miraj/data/libraries.json', function (e2, libs) {
           if (e2 || !libs) return;
           var out = '', i2, n2 = Math.min(6, libs.length);
           for (i2 = 0; i2 < n2; i2++) out += libCard(libs[i2]);
@@ -108,7 +108,7 @@
   }
 
   if (page === 'libraries') {
-    MJ.getJSON('/data/libraries.json', function (e, libs) {
+    MJ.getJSON('/miraj/data/libraries.json', function (e, libs) {
       var host = $('#libs');
       if (e || !libs) {
         if (host) host.innerHTML = '<div class="empty"><svg class="icon"><use href="#i-info"></use></svg>تعذّر تحميل قائمة المكتبات.</div>';
