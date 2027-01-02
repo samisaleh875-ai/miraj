@@ -1342,20 +1342,7 @@ jobs:
             echo "فوق المرآة: $f"
           done
           # أرقام «عن المكتبة» تتحدّث من counts.json وقت العرض
-          for page in out/about/index.html out/about.html; do
-            [ -f "$page" ] || continue
-            if ! grep -q 'about-counts.js' "$page"; then
-              python3 - "$page" <<'PY3'
-import sys
-p=sys.argv[1]
-s=open(p,encoding='utf-8').read()
-tag='<script src="/miraj/assets/js/about-counts.js?v=1" defer></script>'
-s=s.replace('</body>', tag+'\n</body>',1) if '</body>' in s else s+tag
-open(p,'w',encoding='utf-8').write(s)
-PY3
-              echo "حُقن about-counts.js في $page"
-            fi
-          done
+          python3 scripts/inject-about-counts.py out/about/index.html out/about.html || true
 
       - uses: actions/upload-pages-artifact@v3
         with:
