@@ -1,5 +1,6 @@
 (function(){
-var PARTS=16, IDX=[], LOADED={}, BOX=null, LAST='', BUSY={};
+if(window.MJ_OWN_SEARCH) return;
+var PARTS=1, IDX=[], LOADED={}, BOX=null, LAST='', BUSY={};
 function url(n){ return n===1?'/miraj/books-index.json':'/miraj/books-index-'+n+'.json'; }
 function get(n){
   if(BUSY[n]) return BUSY[n];
@@ -49,7 +50,7 @@ function more(v,q,n){
   if(n>PARTS) return;
   if(LAST!==v) return;
   if(match(q).length>=40) return;
-  get(n).then(function(){ if(LAST!==v) return; render(v,q); more(v,q,n+1); });
+  get(n).then(function(l){ if(LAST!==v) return; if(!l||!l.length) return; render(v,q); more(v,q,n+1); });
 }
 function run(v){
   v=(v||'').trim(); if(v.length<2){ if(BOX) BOX.innerHTML=''; LAST=''; return; }
