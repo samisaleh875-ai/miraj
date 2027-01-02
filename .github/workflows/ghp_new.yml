@@ -29,6 +29,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: تنزيل tree-live من Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [ ! -d tree-live ]; then
+            gh release download tree-live-v1 -p tree-live.tar -D /tmp
+            tar xf /tmp/tree-live.tar
+          fi
+
       - name: فك الشجرة (الإضافات الأول، بعدين المرآة الحيّة فوقها)
         run: |
           set -euo pipefail
@@ -1138,3 +1148,4 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
