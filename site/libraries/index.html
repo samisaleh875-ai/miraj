@@ -127,12 +127,24 @@
     more.textContent='اعرض المزيد ('+ar(Math.max(0,current.length-shown))+' باقي)';
     info.textContent='عرض '+ar(shown)+' من '+ar(current.length)+' مصدرًا';
     empty.hidden=current.length!==0;
+    watchMore();
   }
   function apply(){
     data=data||[]; current=data.filter(match);
     render(true);
   }
   more.addEventListener('click',function(){ render(false); });
+  // تحميل تدريجي: أول ما زرار «المزيد» يقرب من الشاشة بيجيب الدفعة اللي بعده (٣٦ كل مرة)
+  var moreIO=null;
+  function watchMore(){
+    if(!window.IntersectionObserver) return;
+    if(!moreIO){
+      moreIO=new IntersectionObserver(function(es){
+        for(var i=0;i<es.length;i++){ if(es[i].isIntersecting && !more.hidden) render(false); }
+      },{rootMargin:'600px 0px'});
+    }
+    moreIO.disconnect(); moreIO.observe(more);
+  }
   [q,ft,fc,fa].forEach(function(el){ el.addEventListener(el===q?'input':'change', apply); });
   function syncFilters(d){ if(!ft) return; var counts={},i; for(i=0;i<d.length;i++){ var t=d[i].type||''; counts[t]=(counts[t]||0)+1; } [].forEach.call(ft.options,function(o){ if(!o.value) return; var base=o.getAttribute('data-base')||o.textContent.replace(/\s*\([^)]*\)\s*$/,''); o.setAttribute('data-base',base); o.textContent=base+' ('+ar(counts[o.value]||0)+')'; }); }
   fetch('/data/libraries.json').then(function(r){return r.json();}).then(function(d){ data=d; syncFilters(d); apply(); var el=document.getElementById('libCount'); if(el){ var cs={},n=0,arCount=0,i; for(i=0;i<d.length;i++){ cs[d[i].country]=1; if(d[i].has_arabic) arCount++; } for(i in cs){ if(cs.hasOwnProperty(i)) n++; } el.textContent=ar(d.length)+' مصدرًا في '+ar(n)+' دولة · '+ar(arCount)+' فيها محتوى عربي'; } })
