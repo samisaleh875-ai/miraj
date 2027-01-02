@@ -1,0 +1,28 @@
+name: move-tree-live
+# يُشغَّل يدويًا مرة واحدة: ينقل tree-live إلى Release ثم يزيله من الفرع
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  move:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: انقل وتحقق ثم احذف
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test -d tree-live
+          grep -q "tree-live-v1" .github/workflows/gh-pages.yml || { echo "::error::أضف خطوة التنزيل إلى gh-pages.yml أولًا"; exit 1; }
+          tar cf /tmp/tree-live.tar tree-live
+          gh release create tree-live-v1 /tmp/tree-live.tar --title "tree-live" --notes "أرشيفات يعتمد عليها نشر الموقع. لا تحذف هذا الإصدار."
+          mkdir /tmp/check
+          gh release download tree-live-v1 -p tree-live.tar -D /tmp/check
+          cmp /tmp/tree-live.tar /tmp/check/tree-live.tar
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -rq tree-live
+          git commit -qm "نقل tree-live إلى Release: tree-live-v1"
+          git push
