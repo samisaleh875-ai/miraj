@@ -181,7 +181,7 @@
   };
 
   MJ.meta = function (cb) {
-    MJ.getJSON('/data/meta.json', function (e, m) {
+    MJ.getJSON('/miraj/data/meta.json', function (e, m) {
       if (e) { cb(e); return; }
       MJ.metaData = m;
       cb(null, m);
